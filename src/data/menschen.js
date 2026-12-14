@@ -1,12 +1,14 @@
 import a11Raw from '../../menschen_a1_1_vocabulary.json';
 import a12Raw from '../../menschen_a1_2_vocabulary.json';
 import a21Raw from '../../menchen-a2.1-lernwortchatz.json';
+import b11Raw from '../../menschen_b1_1_vocabulary.json';
 
 // Raw JSON per book id — single source of truth for lektionen + metadata.
 const RAW_BY_BOOK = {
   'a1.1': a11Raw,
   'a1.2': a12Raw,
   'a2.1': a21Raw,
+  'b1.1': b11Raw,
 };
 
 // Book definitions
@@ -68,6 +70,25 @@ export const BOOKS = [
     lektionKeys: Object.keys(a21Raw.lektionen),
     lektionCount: Object.keys(a21Raw.lektionen).length,
   },
+  {
+    id: 'b1.1',
+    key: 'b1.1',
+    label: 'Menschen B1.1',
+    shortLabel: 'B1.1',
+    title: b11Raw.metadata.book,
+    publisher: b11Raw.metadata.publisher,
+    isbn: b11Raw.metadata.isbn,
+    levels: b11Raw.metadata.levels,
+    total: b11Raw.metadata.total_words,
+    note: b11Raw.metadata.note,
+    color: '#e11d48',
+    color2: '#f97316',
+    gradient: 'linear-gradient(135deg,#e11d48 0%,#f43f5e 45%,#f97316 100%)',
+    accent: '#e11d48',
+    coverIcon: 'book',
+    lektionKeys: Object.keys(b11Raw.lektionen),
+    lektionCount: Object.keys(b11Raw.lektionen).length,
+  },
 ];
 
 // Lektion metadata (title/theme) keyed by `${book}::${lektion}` — book-scoped
@@ -102,16 +123,20 @@ const ID_BASE = {
   // A2.1 currently 883 words (70001-70883), merged 2026-10-16. IDs shift when
   // per-Lektion appends happen — db.js migrates A2.1 progress via lexical keys.
   'a2.1': 70001,
+  // B1.1 added 2026-12-14: 914 words (90001-90914), above A2.1's range.
+  'b1.1': 90001,
 };
 const idCounters = {
   'a1.1': ID_BASE['a1.1'],
   'a1.2': ID_BASE['a1.2'],
   'a2.1': ID_BASE['a2.1'],
+  'b1.1': ID_BASE['b1.1'],
 };
 const rawMap = {
   'a1.1': a11Raw.lektionen,
   'a1.2': a12Raw.lektionen,
   'a2.1': a21Raw.lektionen,
+  'b1.1': b11Raw.lektionen,
 };
 
 export const ALL_MENSCHEN_WORDS = [];

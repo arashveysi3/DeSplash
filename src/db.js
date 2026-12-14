@@ -510,7 +510,7 @@ export async function initDB() {
     }
     // Safety cleanup: remove obsolete words that are not in new set for any book (but keep custom)
     const newIds = new Set(ALL_MENSCHEN_WORDS.map(w=> w.id));
-    const obsoleteWords = workingWords.filter(w => w.isCustom!==1 && (w.book==='a1.1' || w.book==='a1.2' || w.book==='a2.1') && !newIds.has(w.id));
+    const obsoleteWords = workingWords.filter(w => w.isCustom!==1 && (w.book==='a1.1' || w.book==='a1.2' || w.book==='a2.1' || w.book==='b1.1') && !newIds.has(w.id));
     if (obsoleteWords.length) await db.words.bulkDelete(obsoleteWords.map(w=> w.id));
   } else {
     // If one of the replacements happened, ensure the other book's missing words are still handled (already done in each block)
