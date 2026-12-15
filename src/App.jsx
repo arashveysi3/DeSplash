@@ -30,7 +30,7 @@ import WeakTab from './components/tabs/WeakTab.jsx';
 import BoardTab from './components/tabs/BoardTab.jsx';
 import ProfileTab from './components/tabs/ProfileTab.jsx';
 import AdminTab from './components/tabs/AdminTab.jsx';
-import { speakGerman } from './utils/speak.js';
+import { speakGerman, primeSpeech } from './utils/speak.js';
 import { playCorrect, playIncorrect, playPackComplete, playQuizComplete, playGameWin, playGameOver, playMatchPair, playXp, playStreak, playTap, primeAudio } from './utils/sounds.js';
 
 // --- helpers: shuffle & vocab presentation ---
@@ -924,6 +924,7 @@ export default function App() {
   }, [buildDiktatOptions, quizScopeWords, quizBook]);
 
   const startQuiz = (mode, count=10) => {
+    primeSpeech(); // iOS: unlock TTS inside the tap, autoplay comes later
     primeAudio();
     playTap();
     if (mode === 'match') { startMatchGame(); return; }
