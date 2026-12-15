@@ -4,7 +4,9 @@ import { RELATIONS } from '../data/relations.js';
 import { relationPoolForBook, buildRelationQuestion } from './relations.js';
 
 test('relations dataset: size, unique words, real triples', () => {
-  assert.ok(RELATIONS.length >= 120, `only ${RELATIONS.length}`);
+  assert.ok(RELATIONS.length >= 300, `only ${RELATIONS.length}`);
+  const b1 = RELATIONS.filter((r) => r.level === 'B1').length;
+  assert.ok(b1 >= 100, `only ${b1} B1`);
   const words = RELATIONS.map((r) => r.word.toLowerCase());
   assert.equal(new Set(words).size, words.length, 'duplicate word');
   for (const r of RELATIONS) {
@@ -19,7 +21,7 @@ test('relations dataset: size, unique words, real triples', () => {
 test('trap question: correct + trap + 2 fillers, unique', () => {
   let seed = 42;
   const rnd = () => { seed = (seed * 1103515245 + 12345) % 2147483648; return seed / 2147483648; };
-  for (const entry of RELATIONS.slice(0, 40)) {
+  for (const entry of RELATIONS) {
     const q = buildRelationQuestion(entry, RELATIONS, rnd);
     assert.equal(q.options.length, 4, entry.word);
     assert.equal(new Set(q.options.map((o) => o.toLowerCase())).size, 4, entry.word);
