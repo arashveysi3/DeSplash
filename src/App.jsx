@@ -6,6 +6,7 @@ import { sm2, qualityFromLabel, XP_MAP, QUIZ_XP, GAME_XP } from './srs';
 import { calcQuizReport } from './utils/analytics.js';
 import { todayKey, dayStartOf, buildExposureIndex, partitionPool, orderFallback, orderReviewPool, takeUpTo, selectGameSet } from './utils/selection.js';
 import { baseGerman, filterSingleWordPool, buildDiktatQuestion } from './utils/diktat.js';
+import { relationPoolForBook, buildRelationQuestion } from './utils/relations.js';
 import { getVocabStatus } from './utils/vocabStatus.js';
 import { examBookOf, EXAM_BOOKS, EXAM_DIKTATION_COUNT, BOOK_EXAM_COUNTS, grammarBankForBook, vocabBankForBook, readingThreeForBook, readingTwoForBook } from './data/exam.js';
 import { prepareExamQuestions, selectBookQuestions, scoreExam, analyzeExam, getExamBonusGrant, toExamAttemptEntries, readExamBest, writeExamBest, EXAM_MODE_COUNTS } from './utils/exam.js';
@@ -257,6 +258,8 @@ export default function App() {
   const [diktatKind, setDiktatKind] = useState('find-correct');
   const [diktatCorrect, setDiktatCorrect] = useState('');
   const [diktatHint, setDiktatHint] = useState(null); // { en, fa } for find-correct
+  // Gegenteil & Synonym: current trap question { kind, options, correct, trap, entry }
+  const [relationQ, setRelationQ] = useState(null);
   // choice interaction states (correct/wrong behavior + animations)
   const [choiceEliminated, setChoiceEliminated] = useState(new Set());
   const [choiceCorrectLocked, setChoiceCorrectLocked] = useState(false);
@@ -824,7 +827,30 @@ export default function App() {
     const vocabPool = (mode === 'satz' ? pool : filterVocabForGames(pool));
     let basePool = vocabPool.length >= 4 ? vocabPool : pool;
     // Diktat-Check: strictly single-word items only (no multi-word, article ignored)
-    if (mode === 'diktat') {
+    if (mode === 'relation') {
+      // Scope: book level gates the relations pool; selected Lektionen
+      // prefer entries whose word appears in the scoped vocabulary.
+      const relPool = relationPoolForBook(quizBook);
+      const scopeWords = new Set(quizScopeWords.map((w) => baseGerman(w).toLowerCase()));
+      const inScope = relPool.filter((r) => scopeWords.has(r.word.toLowerCase()));
+      const chosen = shuffleArray(inScope.length >= Math.min(count, 5) ? inScope : relPool).slice(0, count);
+      return chosen.map((r) => {
+        const match = allWords.find((w) => baseGerman(w).toLowerCase() === r.word.toLowerCase());
+        return {
+          id: match ? match.id : `rel-${r.word}`,
+          german: r.word,
+          article: match?.article || '',
+          meaning_en: r.en || match?.meaning_en || '',
+          meaning_fa: r.fa || match?.meaning_fa || '',
+          example: match?.example || '',
+          lektion: match?.lektion || r.level,
+          book: match?.book || quizBook,
+          level: match?.level || r.level,
+          relation: r,
+        };
+      });
+    }
+    if (mode === 'diktat' || mode === 'hoerdiktat') {
       const single = filterSingleWordPool(basePool);
       basePool = single.length >= 4 ? single : filterSingleWordPool(pool);
       if (basePool.length < 4) return [];
@@ -862,7 +888,7 @@ export default function App() {
     //    never lead every quiz (Spielen/Sortieren repeat bug).
     const picked = takeUpTo(out, orderFallback(capped), count);
     return shuffleArray(picked);
-  }, [quizScopeWords, progressMap, quizMode, selectionCtx]);
+  }, [quizScopeWords, progressMap, quizMode, selectionCtx, quizBook, allWords]);
 
   const buildChoiceOptions = useCallback((word, pool) => {
     const correct = { en: word.meaning_en || word.english, fa: word.meaning_fa || '', id: word.id };
@@ -871,13 +897,31 @@ export default function App() {
     return { correct, opts }
   }, []);
 
-  const buildDiktatOptions = useCallback((word, pool) => {
+  const buildDiktatOptions = useCallback((word, pool, kind) => {
     // App-source only: target + fillers come from the scoped word pool,
     // misspellings are local orthographic variants (see utils/diktat.js).
     const singlePool = filterSingleWordPool(pool && pool.length ? pool : quizScopeWords);
-    const q = buildDiktatQuestion(word, singlePool.length >= 4 ? singlePool : filterSingleWordPool(pool || []));
+    const q = buildDiktatQuestion(word, singlePool.length >= 4 ? singlePool : filterSingleWordPool(pool || []), kind ? { kind } : {});
     return q;
   }, [quizScopeWords]);
+
+  // Shared setup for the tile-tap spelling/relation modes.
+  const setupTileQuestion = useCallback((mode, w) => {
+    if (!w) return;
+    if (mode === 'diktat' || mode === 'hoerdiktat') {
+      const dq = buildDiktatOptions(w, quizScopeWords, mode === 'hoerdiktat' ? 'find-correct' : undefined);
+      setDiktatOptions(dq.options);
+      setDiktatKind(dq.kind);
+      setDiktatCorrect(dq.correct);
+      setDiktatHint(mode === 'diktat' && dq.kind === 'find-correct' ? { en: w.meaning_en || w.english || '', fa: w.meaning_fa || '' } : null);
+    }
+    if (mode === 'relation' && w.relation) {
+      const rq = buildRelationQuestion(w.relation, relationPoolForBook(quizBook));
+      setRelationQ(rq);
+      setDiktatOptions(rq.options);
+      setDiktatCorrect(rq.correct);
+    }
+  }, [buildDiktatOptions, quizScopeWords, quizBook]);
 
   const startQuiz = (mode, count=10) => {
     primeAudio();
@@ -918,15 +962,9 @@ export default function App() {
       const { opts } = buildChoiceOptions(q[0], quizScopeWords);
       setChoiceOptions(opts);
     }
-    if (mode === 'diktat' && q[0]) {
-      const dq = buildDiktatOptions(q[0], quizScopeWords);
-      setDiktatOptions(dq.options);
-      setDiktatKind(dq.kind);
-      setDiktatCorrect(dq.correct);
-      setDiktatHint(dq.kind === 'find-correct' ? { en: q[0].meaning_en || q[0].english || '', fa: q[0].meaning_fa || '' } : null);
-    }
+    if ((mode === 'diktat' || mode === 'hoerdiktat' || mode === 'relation') && q[0]) setupTileQuestion(mode, q[0]);
     setTimeout(()=> setChoiceTransition('idle'), 560);
-    setTimeout(()=> { if ((mode==='dictation' || mode==='mixed') && q[0]) { const w=q[0]; if (mode==='dictation' || (mode==='mixed' && !w.article)) speakGerman(w.german); } }, 300);
+    setTimeout(()=> { if (mode==='hoerdiktat' && q[0]) speakGerman(baseGerman(q[0])); if ((mode==='dictation' || mode==='mixed') && q[0]) { const w=q[0]; if (mode==='dictation' || (mode==='mixed' && !w.article)) speakGerman(w.german); } }, 300);
   };
 
   const currentQuizWord = quizQueue[quizIdx] || null;
@@ -935,7 +973,7 @@ export default function App() {
     primeAudio();
     if (!currentQuizWord) return;
     // Diktat-Check + 4-Choice use direct tile taps (no Check button).
-    if (quizMode === 'diktat' || quizMode === 'choice') return;
+    if (quizMode === 'diktat' || quizMode === 'hoerdiktat' || quizMode === 'relation' || quizMode === 'choice') return;
     // idempotency guard: prevent double processing of same quiz index
     if (quizSubmitLockRef.current) return;
     if (quizProcessedIdxRef.current === quizIdx && quizFeedback) return;
@@ -1085,15 +1123,10 @@ export default function App() {
       const { opts } = buildChoiceOptions(w, quizScopeWords);
       setChoiceOptions(opts);
     }
-    if (quizMode === 'diktat' && w) {
-      const dq = buildDiktatOptions(w, quizScopeWords);
-      setDiktatOptions(dq.options);
-      setDiktatKind(dq.kind);
-      setDiktatCorrect(dq.correct);
-      setDiktatHint(dq.kind === 'find-correct' ? { en: w.meaning_en || w.english || '', fa: w.meaning_fa || '' } : null);
-    }
+    if ((quizMode === 'diktat' || quizMode === 'hoerdiktat' || quizMode === 'relation') && w) setupTileQuestion(quizMode, w);
     const isArtikelNext = quizMode==='artikel' || (quizMode==='mixed' && w.article && nextIdx %2===0);
-    if (!isArtikelNext && quizMode !== 'fa' && quizMode !== 'choice' && quizMode !== 'diktat') setTimeout(()=> speakGerman(w.german), 250);
+    if (quizMode === 'hoerdiktat') setTimeout(()=> speakGerman(baseGerman(w)), 250);
+    else if (!isArtikelNext && quizMode !== 'fa' && quizMode !== 'choice' && quizMode !== 'diktat' && quizMode !== 'relation') setTimeout(()=> speakGerman(w.german), 250);
   };
 
   // === Final Mock Exams (per book: A1.1, A1.2, A2.1) ===
@@ -1410,19 +1443,23 @@ export default function App() {
   // Same interaction pattern as 4-Choice: wrong => gray eliminated (retry),
   // correct => green lock + auto-advance. First-try determines correctness.
   const handleDiktatSelect = async (picked) => {
-    if (!currentQuizWord || quizMode !== 'diktat') return;
+    if (!currentQuizWord || !['diktat', 'hoerdiktat', 'relation'].includes(quizMode)) return;
     if (choiceTransition === 'exiting' || choiceCorrectLocked) return;
     const pickedDe = typeof picked === 'object' ? (picked.de || picked.text || picked.en) : picked;
     if (!pickedDe || choiceEliminated.has(pickedDe)) return;
     if (choiceProcessedRef.current) return;
     const isCorrect = pickedDe === diktatCorrect;
-    const xpAdd = isCorrect ? QUIZ_XP.diktat : 0;
+    const xpAdd = isCorrect ? (QUIZ_XP[quizMode] || QUIZ_XP.diktat) : 0;
     if (!isCorrect) {
       primeAudio();
       playIncorrect();
       choiceWrongRef.current += 1;
       setChoiceEliminated(prev => { const s = new Set(prev); s.add(pickedDe); return s; });
-      setToast(diktatKind === 'find-error' ? `"${pickedDe}" ist richtig geschrieben — weiter suchen` : `"${pickedDe}" ist falsch — try another`);
+      setToast(quizMode === 'relation'
+        ? (relationQ && pickedDe === relationQ.trap
+          ? (relationQ.kind === 'gegenteil' ? `"${pickedDe}" ist das Synonym — Gegenteil gesucht!` : `"${pickedDe}" ist das Gegenteil — Synonym gesucht!`)
+          : `"${pickedDe}" passt nicht — weiter suchen`)
+        : diktatKind === 'find-error' ? `"${pickedDe}" ist richtig geschrieben — weiter suchen` : `"${pickedDe}" ist falsch — try another`);
       setTimeout(()=> setToast(null), 1100);
       return;
     }
@@ -1434,7 +1471,7 @@ export default function App() {
     setChoiceCorrectLocked(true);
     setChoiceCorrectEn(pickedDe);
     const firstTry = choiceWrongRef.current === 0;
-    const cAttempt = { wordId: currentQuizWord.id, book: currentQuizWord.book || null, lektion: currentQuizWord.lektion || null, correct: firstTry, xp: xpAdd, mode: 'diktat' };
+    const cAttempt = { wordId: currentQuizWord.id, book: currentQuizWord.book || null, lektion: currentQuizWord.lektion || null, correct: firstTry, xp: xpAdd, mode: quizMode };
     quizDetailRef.current = [...quizDetailRef.current, cAttempt];
     primeAudio();
     playCorrect();
@@ -1443,12 +1480,14 @@ export default function App() {
     const prev = progressMap[currentQuizWord.id] || { interval:0, repetition:0, ease:2.5, due:0, lapses:0 };
     const next = sm2(prev, q);
     if (!firstTry) setWeakIds(s=> { const n=new Set(s); n.add(currentQuizWord.id); return n; });
-    if (authToken && authUser) {
-      setProgressMap(m=> ({...m, [currentQuizWord.id]: {id: currentQuizWord.id, level: currentQuizWord.level, book: currentQuizWord.book, lektion: currentQuizWord.lektion, ...next }}));
-      try { await saveProgressOne({ id: currentQuizWord.id, level: currentQuizWord.level, book: currentQuizWord.book, lektion: currentQuizWord.lektion, ...next }); } catch {}
-    } else {
-      await db.progress.put({ id: currentQuizWord.id, level: currentQuizWord.level, book: currentQuizWord.book, lektion: currentQuizWord.lektion, ...next });
-      setProgressMap(m=> ({...m, [currentQuizWord.id]: {id: currentQuizWord.id, ...next }}));
+    if (!String(currentQuizWord.id).startsWith('rel-')) {
+      if (authToken && authUser) {
+        setProgressMap(m=> ({...m, [currentQuizWord.id]: {id: currentQuizWord.id, level: currentQuizWord.level, book: currentQuizWord.book, lektion: currentQuizWord.lektion, ...next }}));
+        try { await saveProgressOne({ id: currentQuizWord.id, level: currentQuizWord.level, book: currentQuizWord.book, lektion: currentQuizWord.lektion, ...next }); } catch {}
+      } else {
+        await db.progress.put({ id: currentQuizWord.id, level: currentQuizWord.level, book: currentQuizWord.book, lektion: currentQuizWord.lektion, ...next });
+        setProgressMap(m=> ({...m, [currentQuizWord.id]: {id: currentQuizWord.id, ...next }}));
+      }
     }
     if (xpAdd > 0) {
       const latest = await applyLearningXp(xpAdd, 1);
@@ -1504,11 +1543,8 @@ export default function App() {
         quizProcessedIdxRef.current = -1;
         const w = quizQueue[nextIdx];
         if (w) {
-          const dq = buildDiktatOptions(w, quizScopeWords);
-          setDiktatOptions(dq.options);
-          setDiktatKind(dq.kind);
-          setDiktatCorrect(dq.correct);
-          setDiktatHint(dq.kind === 'find-correct' ? { en: w.meaning_en || w.english || '', fa: w.meaning_fa || '' } : null);
+          setupTileQuestion(quizMode, w);
+          if (quizMode === 'hoerdiktat') setTimeout(()=> speakGerman(baseGerman(w)), 350);
           setChoiceAnimKey(k=>k+1);
           setQuestionFade(false);
           setChoiceTransition('returning');
@@ -1518,7 +1554,7 @@ export default function App() {
           setChoiceTransition('idle');
         }
       }, 400);
-    }, 900);
+    }, quizMode === 'diktat' ? 900 : 1900);
   };
 
   const insertUmlaut = (ch) => setQuizAnswer(a=> a + ch);
@@ -2189,7 +2225,7 @@ export default function App() {
             <LernenTab selectedBook={selectedBook} setSelectedBook={setSelectedBook} selectedLektions={selectedLektions} setSelectedLektions={setSelectedLektions} selectedBookMeta={selectedBookMeta} scopeWords={scopeWords} weakForScope={weakForScope} studyQueue={studyQueue} packSize={packSize} setPackSize={setPackSize} packWords={packWords} packIdx={packIdx} packAnswers={packAnswers} showPackSummary={showPackSummary} flipped={flipped} setFlipped={setFlipped} listening={listening} setListening={setListening} transcript={transcript} setTranscript={setTranscript} handlePackSwipe={handlePackSwipe} handlePackRate={handlePackRate} startNewPack={startNewPack} savePack={savePack} isSavingPack={isSavingPack} progressMap={progressMap} setActiveKey={setActiveKey} onDiscard={handleDiscardPack} />
           )}
           {activeKey === 'quiz' && (
-              <QuizTab quizBook={quizBook} setQuizBook={setQuizBook} quizLektions={quizLektions} setQuizLektions={setQuizLektions} quizBookMeta={quizBookMeta} quizMode={quizMode} setQuizMode={setQuizMode} quizStarted={quizStarted} setQuizStarted={setQuizStarted} quizScopeWords={quizScopeWords} quizScopeStatus={quizScopeStatus} weakIds={weakIds} allWords={allWords} startQuiz={startQuiz} quizQueue={quizQueue} quizIdx={quizIdx} currentQuizWord={currentQuizWord} choiceOptions={choiceOptions} choicePick={choicePick} setChoicePick={setChoicePick} quizAnswer={quizAnswer} setQuizAnswer={setQuizAnswer} quizArtikelChoice={quizArtikelChoice} setQuizArtikelChoice={setQuizArtikelChoice} quizFeedback={quizFeedback} setQuizFeedback={setQuizFeedback} quizScore={quizScore} submitQuiz={submitQuiz} nextQuiz={nextQuiz} insertUmlaut={insertUmlaut} choiceEliminated={choiceEliminated} choiceCorrectLocked={choiceCorrectLocked} choiceCorrectEn={choiceCorrectEn} choiceTransition={choiceTransition} questionFade={questionFade} choiceAnimKey={choiceAnimKey} quizSubmitting={quizSubmitting} handleChoiceSelect={handleChoiceSelect} matchBoard={matchBoard} matchMatched={matchMatched} matchMoves={matchMoves} matchDone={matchDone} matchXp={matchXp} handleMatchPick={handleMatchPick} startMatchGame={startMatchGame} matchStarted={matchStarted} setMatchStarted={setMatchStarted} matchFadingIds={matchFadingIds} matchShakeIds={matchShakeIds} matchWrongIds={matchWrongIds} matchHiddenIds={matchHiddenIds} sprintActive={sprintActive} setSprintActive={setSprintActive} sprintQueue={sprintQueue} sprintIdx={sprintIdx} sprintOptions={sprintOptions} sprintTime={sprintTime} sprintScore={sprintScore} sprintFeedback={sprintFeedback} handleSprintPick={handleSprintPick} startSprintGame={startSprintGame} satzQueue={satzQueue} satzIdx={satzIdx} setSatzIdx={setSatzIdx} satzBuilt={satzBuilt} setSatzBuilt={setSatzBuilt} satzPool={satzPool} setSatzPool={setSatzPool} satzFeedback={satzFeedback} setSatzFeedback={setSatzFeedback} satzScore={satzScore} satzActive={satzActive} setSatzActive={setSatzActive} handleSatzPick={handleSatzPick} handleSatzRemove={handleSatzRemove} checkSatz={checkSatz} startSatzGame={startSatzGame} rainQueue={rainQueue} rainIdx={rainIdx} rainOptions={rainOptions} rainTime={rainTime} rainLives={rainLives} rainScore={rainScore} rainFeedback={rainFeedback} rainActive={rainActive} setRainActive={setRainActive} handleRainPick={handleRainPick} startRainGame={startRainGame} lastQuizReport={lastQuizReport} showQuizReport={showQuizReport} setShowQuizReport={setShowQuizReport} onRetakeQuiz={retakeQuiz} onPracticeLektion={practiceReportLektion} onPracticeWeak={goWeakFromReport} onGoToBook={goBookFromQuiz} diktatOptions={diktatOptions} diktatKind={diktatKind} diktatCorrect={diktatCorrect} diktatHint={diktatHint} handleDiktatSelect={handleDiktatSelect} />
+              <QuizTab quizBook={quizBook} setQuizBook={setQuizBook} quizLektions={quizLektions} setQuizLektions={setQuizLektions} quizBookMeta={quizBookMeta} quizMode={quizMode} setQuizMode={setQuizMode} quizStarted={quizStarted} setQuizStarted={setQuizStarted} quizScopeWords={quizScopeWords} quizScopeStatus={quizScopeStatus} weakIds={weakIds} allWords={allWords} startQuiz={startQuiz} quizQueue={quizQueue} quizIdx={quizIdx} currentQuizWord={currentQuizWord} choiceOptions={choiceOptions} choicePick={choicePick} setChoicePick={setChoicePick} quizAnswer={quizAnswer} setQuizAnswer={setQuizAnswer} quizArtikelChoice={quizArtikelChoice} setQuizArtikelChoice={setQuizArtikelChoice} quizFeedback={quizFeedback} setQuizFeedback={setQuizFeedback} quizScore={quizScore} submitQuiz={submitQuiz} nextQuiz={nextQuiz} insertUmlaut={insertUmlaut} choiceEliminated={choiceEliminated} choiceCorrectLocked={choiceCorrectLocked} choiceCorrectEn={choiceCorrectEn} choiceTransition={choiceTransition} questionFade={questionFade} choiceAnimKey={choiceAnimKey} quizSubmitting={quizSubmitting} handleChoiceSelect={handleChoiceSelect} matchBoard={matchBoard} matchMatched={matchMatched} matchMoves={matchMoves} matchDone={matchDone} matchXp={matchXp} handleMatchPick={handleMatchPick} startMatchGame={startMatchGame} matchStarted={matchStarted} setMatchStarted={setMatchStarted} matchFadingIds={matchFadingIds} matchShakeIds={matchShakeIds} matchWrongIds={matchWrongIds} matchHiddenIds={matchHiddenIds} sprintActive={sprintActive} setSprintActive={setSprintActive} sprintQueue={sprintQueue} sprintIdx={sprintIdx} sprintOptions={sprintOptions} sprintTime={sprintTime} sprintScore={sprintScore} sprintFeedback={sprintFeedback} handleSprintPick={handleSprintPick} startSprintGame={startSprintGame} satzQueue={satzQueue} satzIdx={satzIdx} setSatzIdx={setSatzIdx} satzBuilt={satzBuilt} setSatzBuilt={setSatzBuilt} satzPool={satzPool} setSatzPool={setSatzPool} satzFeedback={satzFeedback} setSatzFeedback={setSatzFeedback} satzScore={satzScore} satzActive={satzActive} setSatzActive={setSatzActive} handleSatzPick={handleSatzPick} handleSatzRemove={handleSatzRemove} checkSatz={checkSatz} startSatzGame={startSatzGame} rainQueue={rainQueue} rainIdx={rainIdx} rainOptions={rainOptions} rainTime={rainTime} rainLives={rainLives} rainScore={rainScore} rainFeedback={rainFeedback} rainActive={rainActive} setRainActive={setRainActive} handleRainPick={handleRainPick} startRainGame={startRainGame} lastQuizReport={lastQuizReport} showQuizReport={showQuizReport} setShowQuizReport={setShowQuizReport} onRetakeQuiz={retakeQuiz} onPracticeLektion={practiceReportLektion} onPracticeWeak={goWeakFromReport} onGoToBook={goBookFromQuiz} diktatOptions={diktatOptions} diktatKind={diktatKind} diktatCorrect={diktatCorrect} diktatHint={diktatHint} handleDiktatSelect={handleDiktatSelect} relationQ={relationQ} />
           )}
           {activeKey === 'exam' && (
               <ExamTab examStarted={examStarted} examQuestions={examQuestions} examIdx={examIdx} examPicks={examPicks} examResult={examResult} examBest={examBest} examMode={examMode} examBook={examBook} examFinishing={examFinishing} onStartExam={startExam} onExamBook={setExamBook} onExamPick={handleExamPick} onExamNav={handleExamNav} onRetakeExam={retakeExam} onExitExam={exitExam} onPracticeWeak={() => setActiveKey('weak')} onGoToBooks={() => setActiveKey('books')} />
