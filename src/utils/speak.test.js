@@ -17,7 +17,7 @@ globalThis.window = {
 };
 globalThis.SpeechSynthesisUtterance = class { constructor(text) { this.text = text; } };
 
-const { speakGerman, primeSpeech, isSpeechUnlocked } = await import('./speak.js');
+const { speakGerman, primeSpeech, isSpeechUnlocked, buildTtsUrl } = await import('./speak.js');
 
 test('prime unlocks with silent utterance', () => {
   primeSpeech();
@@ -42,4 +42,9 @@ test('cancel race: speaking -> delayed speak, not same tick', async () => {
   assert.equal(spoken.length, before); // waited after cancel
   await new Promise((r) => setTimeout(r, 120));
   assert.equal(spoken.at(-1).text, 'langsam');
+});
+
+test('buildTtsUrl encodes text and rate for Edge neural endpoint', () => {
+  assert.equal(buildTtsUrl('Guten Morgen!', 0.55), '/api/tts?text=Guten%20Morgen!&rate=0.55');
+  assert.equal(buildTtsUrl('schön'), '/api/tts?text=sch%C3%B6n&rate=0.9');
 });

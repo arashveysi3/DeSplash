@@ -227,6 +227,6 @@
 /* Gegenteil & Synonym triangle */
 .qz-triangle { font-size: 15px; letter-spacing: .01em; }
 
-/* Hör-Diktat: big tap-to-hear (iOS needs a tap to unlock voice) */
-.qz-big-play { font-size: 16px !important; padding: 16px 28px !important; min-height: 56px; border-width: 2px !important; }
+/* Hör-Diktat tap-to-hear: slightly emphasised, normal compact size */
+.qz-big-play { font-size: 12px !important; padding: 9px 16px !important; min-height: 38px; }
 .qz-big-play:active { transform: scale(0.97); }

@@ -1,20 +1,41 @@
-// German TTS, hardened for iOS Safari:
-// - speechSynthesis only unlocks inside a user gesture; autoplay from
-//   setTimeout (question change) is silently dropped until primed.
-// - cancel() immediately followed by speak() drops the new utterance on iOS.
+// German TTS: Microsoft Edge neural voice (de-DE-KatjaNeural) via /api/tts,
+// falling back to built-in speechSynthesis on any failure.
+// iOS Safari notes:
+// - Audio/speech only unlocks inside a user gesture; autoplay from setTimeout
+//   (question change) is silently dropped until primed by a tap.
+// - One reused HTMLAudioElement: an element unlocked in a gesture may play
+//   later without a gesture, a fresh element may not.
+// - cancel() immediately followed by speak() drops the utterance on iOS.
 // - getVoices() is empty on first call; voices arrive via 'voiceschanged'.
-// - Safari can garbage-collect an utterance with no JS reference, and can
-//   leave the synth in a paused state that needs resume().
 
 let cachedVoices = [];
 let unlocked = false;
 let currentUtterance = null;
 let speakSeq = 0;
 let keepAlive = null;
+let audioEl = null;
+let fetchAbort = null;
+const audioCache = new Map(); // "rate|text" -> blob URL
+
+const SILENT_WAV =
+  'data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YQAAAAA=';
 
 function synth() {
   if (typeof window === 'undefined') return null;
   return 'speechSynthesis' in window ? window.speechSynthesis : null;
+}
+
+function edgeAvailable() {
+  return (
+    typeof window !== 'undefined' &&
+    typeof Audio !== 'undefined' &&
+    typeof fetch !== 'undefined' &&
+    /^https?:$/.test(window.location?.protocol || '')
+  );
+}
+
+export function buildTtsUrl(text, rate = 0.9) {
+  return `/api/tts?text=${encodeURIComponent(text)}&rate=${rate}`;
 }
 
 function refreshVoices() {
@@ -44,11 +65,28 @@ export function isSpeechUnlocked() {
   return unlocked;
 }
 
-// Call synchronously inside a tap/click handler. Speaks a silent primer
-// utterance, which is what iOS counts as the unlocking gesture.
+function getAudioEl() {
+  if (!audioEl && typeof Audio !== 'undefined') {
+    audioEl = new Audio();
+    audioEl.preload = 'auto';
+  }
+  return audioEl;
+}
+
+// Call synchronously inside a tap/click handler. Primes both the audio
+// element (silent clip) and speechSynthesis (silent utterance), which is
+// what iOS counts as the unlocking gesture.
 export function primeSpeech() {
+  if (unlocked) return;
+  const el = getAudioEl();
+  if (el) {
+    try {
+      el.src = SILENT_WAV;
+      el.play()?.catch(() => { /* ignore */ });
+    } catch { /* ignore */ }
+  }
   const s = synth();
-  if (!s || unlocked) return;
+  if (!s) { unlocked = true; return; }
   refreshVoices();
   try { s.resume(); } catch { /* ignore */ }
   try {
@@ -86,11 +124,9 @@ function stopKeepAlive() {
   if (keepAlive) { clearInterval(keepAlive); keepAlive = null; }
 }
 
-export function speakGerman(text, rate = 0.9) {
+function speakSynth(text, rate, seq) {
   const s = synth();
   if (!s || !text) return false;
-  const seq = ++speakSeq;
-  unlocked = true;
   try { s.resume(); } catch { /* ignore */ }
 
   const doSpeak = () => {
@@ -120,5 +156,50 @@ export function speakGerman(text, rate = 0.9) {
   } else {
     doSpeak();
   }
+  return true;
+}
+
+async function speakEdge(text, rate, seq) {
+  const el = getAudioEl();
+  if (!el) throw new Error('no audio element');
+  const key = `${rate}|${text}`;
+  let url = audioCache.get(key);
+  if (!url) {
+    fetchAbort?.abort();
+    fetchAbort = typeof AbortController !== 'undefined' ? new AbortController() : null;
+    const timer = setTimeout(() => fetchAbort?.abort(), 8000);
+    try {
+      const res = await fetch(buildTtsUrl(text, rate), { signal: fetchAbort?.signal });
+      if (!res.ok) throw new Error(`tts ${res.status}`);
+      const blob = await res.blob();
+      if (!blob.size) throw new Error('empty tts audio');
+      url = URL.createObjectURL(blob);
+      if (audioCache.size > 200) {
+        const [oldKey, oldUrl] = audioCache.entries().next().value;
+        URL.revokeObjectURL(oldUrl);
+        audioCache.delete(oldKey);
+      }
+      audioCache.set(key, url);
+    } finally {
+      clearTimeout(timer);
+    }
+  }
+  if (seq !== speakSeq) return; // superseded by a newer speak
+  el.pause();
+  el.src = url;
+  el.currentTime = 0;
+  await el.play();
+}
+
+export function speakGerman(text, rate = 0.9) {
+  if (!text) return false;
+  const seq = ++speakSeq;
+  unlocked = true;
+  // Stop whatever is currently playing before starting the new word.
+  try { audioEl?.pause(); } catch { /* ignore */ }
+  if (!edgeAvailable()) return speakSynth(text, rate, seq);
+  speakEdge(text, rate, seq).catch(() => {
+    if (seq === speakSeq) speakSynth(text, rate, seq);
+  });
   return true;
 }

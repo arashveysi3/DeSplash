@@ -532,7 +532,7 @@ export default function QuizTab(props) {
                     <>
                       <p className="qz-prompt">👂 Tippe auf ▶ und hör genau hin — Bedeutung kommt nach der Antwort.</p>
                       <div className="qz-satz-tools">
-                        <button className="speak-button qz-big-play" onClick={() => speakGerman(diktatCorrect || currentQuizWord.german)}><Icon name="sound" size={22} /> ▶ Wort anhören</button>
+                        <button className="speak-button qz-big-play" onClick={() => speakGerman(diktatCorrect || currentQuizWord.german)}><Icon name="sound" size={16} /> ▶ Wort anhören</button>
                         <button className="speak-button" onClick={() => speakGerman(diktatCorrect || currentQuizWord.german, 0.55)}><Icon name="sound" size={16} /> Langsam</button>
                       </div>
                     </>
