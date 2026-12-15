@@ -224,3 +224,5 @@
   .qz-rain-word, .qz-q, .qz-feedback.bad { animation: none !important; opacity: 1 !important; transform: none !important; }
   .qz-q { transition: none !important; }
 }
+/* Gegenteil & Synonym triangle */
+.qz-triangle { font-size: 15px; letter-spacing: .01em; }

@@ -13,6 +13,8 @@ const MODE_TOP = {
   choice: '4-CHOICE',
   fa: 'DE → فارسی',
   diktat: 'DIKTAT-CHECK',
+  hoerdiktat: 'HÖR-DIKTAT',
+  relation: 'GEGENTEIL & SYNONYM',
 };
 
 const MODES = [
@@ -22,6 +24,8 @@ const MODES = [
   { key: 'diktat', title: 'Diktat-Check', desc: 'Falsche Schreibweise finden', xp: `+${QUIZ_XP.diktat} XP`, icon: 'search' },
   { key: 'mixed', title: 'Gemischt', desc: 'Diktat & Artikel abwechselnd', xp: '+8–12 XP', icon: 'book' },
   { key: 'choice', title: '4-Choice', desc: 'Bedeutung aus 4 Optionen wählen', xp: `+${QUIZ_XP.choice} XP`, icon: 'quiz' },
+  { key: 'hoerdiktat', title: 'Hör-Diktat', desc: 'Hören & richtige Schreibweise wählen', xp: `+${QUIZ_XP.hoerdiktat} XP`, icon: 'sound' },
+  { key: 'relation', title: 'Gegenteil & Synonym', desc: 'Achtung Falle: Synonym ≠ Gegenteil', xp: `+${QUIZ_XP.relation} XP`, icon: 'arrow' },
 ];
 
 export default function QuizTab(props) {
@@ -46,7 +50,7 @@ export default function QuizTab(props) {
     rainQueue, rainIdx, rainOptions, rainTime, rainLives, rainScore, rainFeedback, rainActive, setRainActive, handleRainPick, startRainGame,
     setQuizFeedback,
     // Diktat-Check: German spelling 4-choice (single word, article ignored)
-    diktatOptions, diktatKind, diktatCorrect, diktatHint, handleDiktatSelect,
+    diktatOptions, diktatKind, diktatCorrect, diktatHint, handleDiktatSelect, relationQ,
     // completion report (Issue #2)
     lastQuizReport, showQuizReport, setShowQuizReport, onRetakeQuiz, onPracticeLektion, onPracticeWeak, onGoToBook,
   } = props;
@@ -226,6 +230,8 @@ export default function QuizTab(props) {
           <p className="qz-info"><b>Dictation:</b> Hear German → type exact word (<b>ä ö ü Ä Ö Ü ß</b> strict). <b>+{QUIZ_XP.dictation} XP</b>.</p>
           <p className="qz-info"><b>Artikel:</b> Pick <span style={{ color: genderColor('der'), fontWeight: 700 }}>der</span> / <span style={{ color: genderColor('die'), fontWeight: 700 }}>die</span> / <span style={{ color: genderColor('das'), fontWeight: 700 }}>das</span>. <b>+{QUIZ_XP.artikel} XP</b>.</p>
           <p className="qz-info"><b>فارسی:</b> See German → type Persian meaning exactly. <b>+{QUIZ_XP.fa} XP</b>.</p>
+          <p className="qz-info green"><b>Hör-Diktat NEW:</b> Hear the word (replay + slow replay), pick the correct spelling from 4. Meaning stays hidden until you answer. <b>+{QUIZ_XP.hoerdiktat} XP</b>.</p>
+          <p className="qz-info blue"><b>Gegenteil &amp; Synonym NEW:</b> „groß → Gegenteil?" — careful, <b>riesig</b> (the synonym) is in the options as a trap. Know the direction, not just the word family. <b>+{QUIZ_XP.relation} XP</b>.</p>
         </div>
 
         <section className="games-strip">
@@ -287,7 +293,7 @@ export default function QuizTab(props) {
   } else {
     topLabel = `${MODE_TOP[quizMode]} · ${quizIdx + 1} VON ${quizQueue.length} · ${quizScore.correct}/${quizScore.total} RICHTIG`;
     topProgress = quizQueue.length ? (quizIdx / quizQueue.length) * 100 : 0;
-    topTone = quizMode === 'diktat' ? 'green' : 'yellow';
+    topTone = ['diktat', 'hoerdiktat', 'relation'].includes(quizMode) ? 'green' : 'yellow';
     topXp = quizScore.xp;
     topHud = [<span key="scope" className="qz-chip">{quizBookMeta?.label}{quizLektions.length ? ` · ${quizLektions.join(', ')}` : ' · Ganzes Buch'}</span>];
   }
@@ -510,15 +516,33 @@ export default function QuizTab(props) {
             </>
           ) : null}
         </>
-      ) : quizMode === 'diktat' ? (
+      ) : ['diktat', 'hoerdiktat', 'relation'].includes(quizMode) ? (
         <>
           {currentQuizWord && (
             <>
               <div className="question-wrap qz-tight">
-                <span className="eyebrow">{diktatKind === 'find-error' ? 'DIKTAT-CHECK — Welches ist FALSCH geschrieben?' : 'DIKTAT-CHECK — Welches ist RICHTIG geschrieben?'}</span>
-                <p className="qz-qmeta">Frage {quizIdx + 1}/{quizQueue.length} · Einzelwort · ohne Artikel · {currentQuizWord.lektion}</p>
+                <span className="eyebrow">{quizMode === 'hoerdiktat'
+                  ? 'HÖR-DIKTAT — Welches Wort hörst du?'
+                  : quizMode === 'relation'
+                    ? (relationQ?.kind === 'synonym' ? 'SYNONYM — Welches Wort bedeutet fast dasselbe?' : 'GEGENTEIL — Welches Wort ist das Gegenteil?')
+                    : diktatKind === 'find-error' ? 'DIKTAT-CHECK — Welches ist FALSCH geschrieben?' : 'DIKTAT-CHECK — Welches ist RICHTIG geschrieben?'}</span>
+                <p className="qz-qmeta">Frage {quizIdx + 1}/{quizQueue.length} · {quizMode === 'relation' ? `${currentQuizWord.relation?.level || ''} · Achtung: Falle in den Optionen` : `Einzelwort · ohne Artikel · ${currentQuizWord.lektion}`}</p>
                 <div className={`qz-q ${questionFade ? 'qz-q-fading' : ''}`}>
-                  {diktatKind === 'find-correct' ? (
+                  {quizMode === 'hoerdiktat' ? (
+                    <>
+                      <p className="qz-prompt">👂 Hör genau hin — Bedeutung kommt nach der Antwort.</p>
+                      <div className="qz-satz-tools">
+                        <button className="speak-button" onClick={() => speakGerman(diktatCorrect || currentQuizWord.german)}><Icon name="sound" size={16} /> Nochmal hören</button>
+                        <button className="speak-button" onClick={() => speakGerman(diktatCorrect || currentQuizWord.german, 0.55)}><Icon name="sound" size={16} /> Langsam</button>
+                      </div>
+                    </>
+                  ) : quizMode === 'relation' ? (
+                    <>
+                      <h1>{currentQuizWord.german}</h1>
+                      <p className="qz-prompt">{relationQ?.kind === 'synonym' ? '→ Synonym gesucht (≠ Gegenteil!)' : '→ Gegenteil gesucht (≠ Synonym!)'}</p>
+                      <button className="speak-button" onClick={() => speakGerman(currentQuizWord.german)}><Icon name="sound" size={16} /> Anhören</button>
+                    </>
+                  ) : diktatKind === 'find-correct' ? (
                     <>
                       <p className="qz-prompt">{diktatHint?.en || currentQuizWord.meaning_en || currentQuizWord.english}</p>
                       {diktatHint?.fa && <p className="qz-sub-fa">{diktatHint.fa}</p>}
@@ -563,8 +587,18 @@ export default function QuizTab(props) {
               </div>
               {choiceCorrectLocked && (
                 <div className="qz-feedback ok">
-                  <span className="qz-fb-line"><Icon name="check" size={14} />{diktatKind === 'find-error' ? `Fehler gefunden! Richtig: „${currentQuizWord.german}"` : `Richtig: „${diktatCorrect}"`} +{QUIZ_XP.diktat} XP</span>
-                  {diktatKind === 'find-error'
+                  <span className="qz-fb-line"><Icon name="check" size={14} />{quizMode === 'relation'
+                    ? `${relationQ?.kind === 'synonym' ? 'Synonym' : 'Gegenteil'}: „${diktatCorrect}"`
+                    : diktatKind === 'find-error' ? `Fehler gefunden! Richtig: „${currentQuizWord.german}"` : `Richtig: „${diktatCorrect}"`} +{QUIZ_XP[quizMode] || QUIZ_XP.diktat} XP</span>
+                  {quizMode === 'relation' && currentQuizWord.relation ? (
+                    <span className="qz-fb-sub st qz-triangle">{currentQuizWord.relation.word} = {currentQuizWord.relation.synonym} ≠ {currentQuizWord.relation.gegenteil}
+                      {(currentQuizWord.meaning_en || currentQuizWord.meaning_fa) ? ` · ${currentQuizWord.meaning_en || ''}${currentQuizWord.meaning_fa ? ` · ${currentQuizWord.meaning_fa}` : ''}` : ''}</span>
+                  ) : quizMode === 'hoerdiktat' ? (
+                    <>
+                      <span className="qz-fb-sub st">{currentQuizWord.meaning_en || currentQuizWord.english || ''}{currentQuizWord.meaning_fa ? ` · ${currentQuizWord.meaning_fa}` : ''}</span>
+                      {currentQuizWord.example && <span className="qz-fb-sub">„{currentQuizWord.example}"</span>}
+                    </>
+                  ) : diktatKind === 'find-error'
                     ? <span className="qz-fb-sub">{currentQuizWord.meaning_en || currentQuizWord.english || ''}</span>
                     : <span className="qz-fb-sub">{currentQuizWord.lektion} · {currentQuizWord.meaning_en || currentQuizWord.english || ''}</span>}
                 </div>
