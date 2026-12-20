@@ -28,6 +28,15 @@ const MODES = [
   { key: 'relation', title: 'Gegenteil & Synonym', desc: 'Achtung Falle: Synonym ≠ Gegenteil', xp: `+${QUIZ_XP.relation} XP`, icon: 'arrow' },
 ];
 
+// "I don't know" — counts as not known (Again/weak), reveals the answer.
+function DontKnow({ onClick, disabled }) {
+  return (
+    <div className="qz-actions qz-dontknow-row">
+      <button type="button" className="btn light qz-dontknow" disabled={disabled} onClick={onClick}>Weiß ich nicht · نمی‌دونم</button>
+    </div>
+  );
+}
+
 export default function QuizTab(props) {
   const {
     quizBook, setQuizBook, quizLektions, setQuizLektions, quizBookMeta,
@@ -45,7 +54,7 @@ export default function QuizTab(props) {
     // sprint
     sprintActive, setSprintActive, sprintQueue, sprintIdx, sprintOptions, sprintTime, sprintScore, sprintFeedback, handleSprintPick, startSprintGame,
     // satz
-    satzQueue, satzIdx, setSatzIdx, satzBuilt, setSatzBuilt, satzPool, setSatzPool, satzFeedback, setSatzFeedback, satzScore, satzActive, setSatzActive, handleSatzPick, handleSatzRemove, checkSatz, startSatzGame,
+    satzQueue, satzIdx, setSatzIdx, satzBuilt, setSatzBuilt, satzPool, setSatzPool, satzFeedback, setSatzFeedback, satzScore, satzActive, setSatzActive, handleSatzPick, handleSatzRemove, checkSatz, giveUpSatz, giveUpMatch, startSatzGame,
     // rain
     rainQueue, rainIdx, rainOptions, rainTime, rainLives, rainScore, rainFeedback, rainActive, setRainActive, handleRainPick, startRainGame,
     setQuizFeedback,
@@ -358,6 +367,7 @@ export default function QuizTab(props) {
               })}
             </div>
           </div>
+          {!matchDone && <DontKnow onClick={giveUpMatch} />}
           {matchDone && (
             <div className="qz-done">
               <div style={{ display: 'flex', justifyContent: 'center' }}><PartyPopper size={28} aria-hidden="true" style={{ color: '#3fa970' }} /></div>
@@ -407,6 +417,7 @@ export default function QuizTab(props) {
                   })}
                 </div>
               )}
+              {!sprintFeedback && <DontKnow onClick={() => handleSprintPick(null)} />}
             </>
           ) : null}
         </>
@@ -452,6 +463,7 @@ export default function QuizTab(props) {
               ) : null}
               {!satzFeedback?.correct && (
                 <div className="qz-actions">
+                  <button className="btn light qz-dontknow" onClick={giveUpSatz}>Weiß ich nicht · نمی‌دونم</button>
                   <button className="btn dark" disabled={satzBuilt.length === 0} onClick={checkSatz} style={satzFeedback && !satzFeedback.correct ? { background: '#dc2626' } : undefined}>{satzFeedback && !satzFeedback.correct ? 'Nochmal versuchen →' : 'Prüfen'}</button>
                 </div>
               )}
@@ -513,6 +525,7 @@ export default function QuizTab(props) {
                   })}
                 </div>
               )}
+              {!rainFeedback && <DontKnow onClick={() => handleRainPick(null)} />}
             </>
           ) : null}
         </>
@@ -585,8 +598,9 @@ export default function QuizTab(props) {
                   );
                 })}
               </div>
+              {!choiceCorrectLocked && <DontKnow onClick={() => handleDiktatSelect(null, true)} />}
               {choiceCorrectLocked && (
-                <div className="qz-feedback ok">
+                <div className={`qz-feedback ${quizFeedback?.dontKnow ? 'bad' : 'ok'}`}>
                   <span className="qz-fb-line"><Icon name="check" size={14} />{quizMode === 'relation'
                     ? `${relationQ?.kind === 'synonym' ? 'Synonym' : 'Gegenteil'}: „${diktatCorrect}"`
                     : diktatKind === 'find-error' ? `Fehler gefunden! Richtig: „${currentQuizWord.german}"` : `Richtig: „${diktatCorrect}"`} +{QUIZ_XP[quizMode] || QUIZ_XP.diktat} XP</span>
@@ -632,7 +646,10 @@ export default function QuizTab(props) {
                     </div>
                   )}
                   {!quizFeedback ? (
-                    <div className="qz-actions"><button className="btn dark qz-btn-block" disabled={!!quizSubmitting || !quizArtikelChoice} onClick={submitQuiz}>Prüfen</button></div>
+                    <>
+                      <div className="qz-actions"><button className="btn dark qz-btn-block" disabled={!!quizSubmitting || !quizArtikelChoice} onClick={() => submitQuiz()}>Prüfen</button></div>
+                      <DontKnow disabled={!!quizSubmitting} onClick={() => submitQuiz(true)} />
+                    </>
                   ) : (
                     <div className="qz-actions"><button className="btn dark qz-btn-block" onClick={nextQuiz}>{quizIdx + 1 >= quizQueue.length ? 'Abschließen' : 'Weiter'}</button></div>
                   )}
@@ -680,6 +697,10 @@ export default function QuizTab(props) {
                       );
                     })}
                   </div>
+                  {!choiceCorrectLocked && <DontKnow onClick={() => handleChoiceSelect(null, true)} />}
+                  {choiceCorrectLocked && quizFeedback?.dontKnow && (
+                    <div className="qz-feedback bad"><span className="qz-fb-line"><CircleX size={14} aria-hidden="true" />Richtig war: {choiceCorrectEn}</span></div>
+                  )}
                 </>
               ) : quizMode === 'fa' ? (
                 <>
@@ -694,7 +715,8 @@ export default function QuizTab(props) {
                       <div className="search-box">
                         <input value={quizAnswer} onChange={(e) => setQuizAnswer(e.target.value)} placeholder="فارسی را تایپ کنید..." onKeyDown={(e) => { if (e.key === 'Enter' && !quizSubmitting) submitQuiz(); }} autoFocus />
                       </div>
-                      <button className="btn dark qz-btn-block" disabled={!!quizSubmitting || !quizAnswer.trim()} onClick={submitQuiz}>Prüfen</button>
+                      <button className="btn dark qz-btn-block" disabled={!!quizSubmitting || !quizAnswer.trim()} onClick={() => submitQuiz()}>Prüfen</button>
+                      <DontKnow disabled={!!quizSubmitting} onClick={() => submitQuiz(true)} />
                     </div>
                   ) : (
                     <>
@@ -728,7 +750,8 @@ export default function QuizTab(props) {
                         ))}
                         <button className="btn small light" onClick={() => setQuizAnswer('')}>Leeren</button>
                       </div>
-                      <button className="btn dark qz-btn-block" disabled={!!quizSubmitting || !quizAnswer.trim()} onClick={submitQuiz}>Prüfen</button>
+                      <button className="btn dark qz-btn-block" disabled={!!quizSubmitting || !quizAnswer.trim()} onClick={() => submitQuiz()}>Prüfen</button>
+                      <DontKnow disabled={!!quizSubmitting} onClick={() => submitQuiz(true)} />
                     </div>
                   ) : (
                     <>

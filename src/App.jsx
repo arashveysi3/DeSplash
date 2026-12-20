@@ -970,7 +970,7 @@ export default function App() {
 
   const currentQuizWord = quizQueue[quizIdx] || null;
 
-  const submitQuiz = async () => {
+  const submitQuiz = async (dontKnow = false) => {
     primeAudio();
     if (!currentQuizWord) return;
     // Diktat-Check + 4-Choice use direct tile taps (no Check button).
@@ -991,6 +991,8 @@ export default function App() {
     const isFaQ = quizMode==='fa';
     let correct = false;
     let xpAdd = 0;
+    if (dontKnow) { correct = false; xpAdd = 0; }
+    else
     if (isChoiceQ) {
       const correctAns = currentQuizWord.meaning_en || currentQuizWord.english;
       // choicePick is now object {en,fa} or string (backward compat)
@@ -1319,16 +1321,16 @@ export default function App() {
   }, []);
 
   // Direct choice selection handler (new 4-choice behavior: correct => green + transition, wrong => gray eliminated)
-  const handleChoiceSelect = async (opt) => {
+  const handleChoiceSelect = async (opt, dontKnow = false) => {
     if (!currentQuizWord || quizMode !== 'choice') return;
     if (choiceTransition === 'exiting' || choiceCorrectLocked) return;
-    const pickedEn = typeof opt === 'object' ? opt.en : opt;
-    if (choiceEliminated.has(pickedEn)) return;
+    const pickedEn = dontKnow ? null : (typeof opt === 'object' ? opt.en : opt);
+    if (!dontKnow && choiceEliminated.has(pickedEn)) return;
     if (choiceProcessedRef.current) return;
     const correctEn = currentQuizWord.meaning_en || currentQuizWord.english;
-    const isCorrect = pickedEn === correctEn;
+    const isCorrect = !dontKnow && pickedEn === correctEn;
     const xpAdd = isCorrect ? QUIZ_XP.choice : 0;
-    if (!isCorrect) {
+    if (!isCorrect && !dontKnow) {
       primeAudio();
       playIncorrect();
       choiceWrongRef.current += 1;
@@ -1347,14 +1349,15 @@ export default function App() {
     setChoiceCorrectLocked(true);
     setChoiceCorrectEn(correctEn);
     // record one attempt per question: correct only if solved at first try (Issue #2)
-    const firstTry = choiceWrongRef.current === 0;
+    const firstTry = !dontKnow && choiceWrongRef.current === 0;
     const cAttempt = { wordId: currentQuizWord.id, book: currentQuizWord.book || null, lektion: currentQuizWord.lektion || null, correct: firstTry, xp: xpAdd, mode: 'choice' };
     quizDetailRef.current = [...quizDetailRef.current, cAttempt];
     primeAudio();
-    playCorrect();
-    if (xpAdd >= 8) setTimeout(()=> playXp(), 160);
-    // SM2 & XP persistence (idempotent)
-    const q = qualityFromLabel('Good');
+    if (isCorrect) { playCorrect(); if (xpAdd >= 8) setTimeout(()=> playXp(), 160); } else playIncorrect();
+    // SM2 & XP persistence (idempotent). "Weiß ich nicht" and
+    // not-first-try answers count as Again, never as known.
+    const q = qualityFromLabel(firstTry ? 'Good' : 'Again');
+    if (!firstTry) setWeakIds(s=> { const n=new Set(s); n.add(currentQuizWord.id); return n; });
     const prev = progressMap[currentQuizWord.id] || { interval:0, repetition:0, ease:2.5, due:0, lapses:0 };
     const next = sm2(prev, q);
     if (authToken && authUser) {
@@ -1375,10 +1378,10 @@ export default function App() {
         if (useOnline && username) submitOnlineScore(username, latest.xp).then(b=>{ if(b) setOnlineBoard(b);}).catch(()=>{});
       }
     }
-    setQuizScore(sc=> ({ correct: sc.correct+1, total: sc.total+1, xp: sc.xp + xpAdd }));
+    setQuizScore(sc=> ({ correct: sc.correct + (isCorrect ? 1 : 0), total: sc.total+1, xp: sc.xp + xpAdd }));
     // keep quizFeedback null for choice — we use choiceCorrectLocked UI instead, but set a minimal feedback for scoring on finish
-    setQuizFeedback({ correct: true, expected: currentQuizWord.german, expectedEn: correctEn, expectedFa: currentQuizWord.meaning_fa, xp: xpAdd });
-    setToast(`+${xpAdd} XP`);
+    setQuizFeedback({ correct: isCorrect, dontKnow, expected: currentQuizWord.german, expectedEn: correctEn, expectedFa: currentQuizWord.meaning_fa, xp: xpAdd });
+    setToast(isCorrect ? `+${xpAdd} XP` : `Richtig war: ${correctEn}`);
     setTimeout(()=> setToast(null), 1200);
     // transition to next question after visible green period
     setTimeout(()=> {
@@ -1399,7 +1402,7 @@ export default function App() {
           choiceProcessedRef.current = false;
           quizProcessedIdxRef.current = -1;
           // compute final score including this correct
-          const finalCorrect = quizScore.correct + 1;
+          const finalCorrect = quizScore.correct + (isCorrect ? 1 : 0);
           const finalTotal = quizScore.total + 1;
           const finalXp = quizScore.xp + xpAdd;
           const doneOk = finalCorrect > quizQueue.length / 2;
@@ -1443,15 +1446,15 @@ export default function App() {
   // Direct diktat selection handler (Diktat-Check: DE spelling 4-choice).
   // Same interaction pattern as 4-Choice: wrong => gray eliminated (retry),
   // correct => green lock + auto-advance. First-try determines correctness.
-  const handleDiktatSelect = async (picked) => {
+  const handleDiktatSelect = async (picked, dontKnow = false) => {
     if (!currentQuizWord || !['diktat', 'hoerdiktat', 'relation'].includes(quizMode)) return;
     if (choiceTransition === 'exiting' || choiceCorrectLocked) return;
-    const pickedDe = typeof picked === 'object' ? (picked.de || picked.text || picked.en) : picked;
-    if (!pickedDe || choiceEliminated.has(pickedDe)) return;
+    const pickedDe = dontKnow ? null : (typeof picked === 'object' ? (picked.de || picked.text || picked.en) : picked);
+    if (!dontKnow && (!pickedDe || choiceEliminated.has(pickedDe))) return;
     if (choiceProcessedRef.current) return;
-    const isCorrect = pickedDe === diktatCorrect;
+    const isCorrect = !dontKnow && pickedDe === diktatCorrect;
     const xpAdd = isCorrect ? (QUIZ_XP[quizMode] || QUIZ_XP.diktat) : 0;
-    if (!isCorrect) {
+    if (!isCorrect && !dontKnow) {
       primeAudio();
       playIncorrect();
       choiceWrongRef.current += 1;
@@ -1470,13 +1473,12 @@ export default function App() {
     setQuizSubmitting(true);
     quizProcessedIdxRef.current = quizIdx;
     setChoiceCorrectLocked(true);
-    setChoiceCorrectEn(pickedDe);
-    const firstTry = choiceWrongRef.current === 0;
+    setChoiceCorrectEn(diktatCorrect);
+    const firstTry = !dontKnow && choiceWrongRef.current === 0;
     const cAttempt = { wordId: currentQuizWord.id, book: currentQuizWord.book || null, lektion: currentQuizWord.lektion || null, correct: firstTry, xp: xpAdd, mode: quizMode };
     quizDetailRef.current = [...quizDetailRef.current, cAttempt];
     primeAudio();
-    playCorrect();
-    if (xpAdd >= 8) setTimeout(()=> playXp(), 160);
+    if (isCorrect) { playCorrect(); if (xpAdd >= 8) setTimeout(()=> playXp(), 160); } else playIncorrect();
     const q = qualityFromLabel(firstTry ? 'Good' : 'Again');
     const prev = progressMap[currentQuizWord.id] || { interval:0, repetition:0, ease:2.5, due:0, lapses:0 };
     const next = sm2(prev, q);
@@ -1501,10 +1503,10 @@ export default function App() {
       }
     }
     // Diktat counts every solved item (elimination retries don't inflate totals).
-    setQuizScore(sc=> ({ correct: sc.correct+1, total: sc.total+1, xp: sc.xp + xpAdd }));
+    setQuizScore(sc=> ({ correct: sc.correct + (isCorrect ? 1 : 0), total: sc.total+1, xp: sc.xp + xpAdd }));
     const bare = baseGerman(currentQuizWord);
-    setQuizFeedback({ correct: true, expected: bare, expectedEn: currentQuizWord.meaning_en || currentQuizWord.english, expectedFa: currentQuizWord.meaning_fa, xp: xpAdd });
-    setToast(`+${xpAdd} XP`);
+    setQuizFeedback({ correct: isCorrect, dontKnow, expected: bare, expectedEn: currentQuizWord.meaning_en || currentQuizWord.english, expectedFa: currentQuizWord.meaning_fa, xp: xpAdd });
+    setToast(isCorrect ? `+${xpAdd} XP` : `Richtig war: ${diktatCorrect}`);
     setTimeout(()=> setToast(null), 1200);
     setTimeout(()=> {
       setQuestionFade(true);
@@ -1522,7 +1524,7 @@ export default function App() {
           setQuizSubmitting(false);
           choiceProcessedRef.current = false;
           quizProcessedIdxRef.current = -1;
-          const finalCorrect = quizScore.correct + 1;
+          const finalCorrect = quizScore.correct + (isCorrect ? 1 : 0);
           const finalXp = quizScore.xp + xpAdd;
           const doneOk = finalCorrect > quizQueue.length / 2;
           if (doneOk) playQuizComplete(); else playGameOver();
@@ -1867,6 +1869,37 @@ export default function App() {
       setSatzScore(s=> ({ ...s, total: s.total+1 }));
       playIncorrect();
     }
+  };
+
+  const giveUpSatz = () => {
+    primeAudio();
+    const cur = satzQueue[satzIdx];
+    if (!cur || satzFeedback?.correct || satzFeedback?.dontKnow) return;
+    if (cur?.word) {
+      persistAttempts([{ sessionId: quizSessionRef.current || `${Date.now()}-satz`, timestamp: Date.now(), wordId: cur.word.id, book: cur.word.book || null, lektion: cur.word.lektion || null, correct: false, xp: 0, mode: 'satz' }]);
+    }
+    setSatzBuilt([...cur.tokens]);
+    setSatzPool([]);
+    setSatzFeedback({ correct: false, dontKnow: true, expected: cur.tokens.join(' '), xp: 0, perPos: cur.tokens.map(() => true), built: [...cur.tokens] });
+    setSatzScore(s=> ({ ...s, total: s.total+1 }));
+    playIncorrect();
+    setTimeout(()=> {
+      setSatzFeedback(null);
+      if (satzIdx +1 >= satzQueue.length) { setSatzActive(false); setQuizStarted(false); }
+      else { const ni = satzIdx +1; setSatzIdx(ni); setSatzBuilt([]); setSatzPool(satzQueue[ni].shuffled); }
+    }, 2200);
+  };
+
+  // Match Dash give up: reveal remaining pairs as not known, end game.
+  const giveUpMatch = () => {
+    primeAudio();
+    const remaining = [...new Map(matchBoard.filter((t) => !t.matched).map((t) => [t.pairId, t.word])).values()];
+    if (!remaining.length) return;
+    persistAttempts(remaining.map((w) => ({ sessionId: quizSessionRef.current || `${Date.now()}-match`, timestamp: Date.now(), wordId: w.id, book: w.book || null, lektion: w.lektion || null, correct: false, xp: 0, mode: 'match' })));
+    setWeakIds(prev => { const n = new Set(prev); remaining.forEach((w) => n.add(w.id)); return n; });
+    setMatchBoard((b) => b.map((t) => ({ ...t, flipped: true })));
+    setMatchDone(true);
+    playIncorrect();
   };
 
   // ===== NEW GAME: WortSturm — Word Rain =====
@@ -2226,7 +2259,7 @@ export default function App() {
             <LernenTab selectedBook={selectedBook} setSelectedBook={setSelectedBook} selectedLektions={selectedLektions} setSelectedLektions={setSelectedLektions} selectedBookMeta={selectedBookMeta} scopeWords={scopeWords} weakForScope={weakForScope} studyQueue={studyQueue} packSize={packSize} setPackSize={setPackSize} packWords={packWords} packIdx={packIdx} packAnswers={packAnswers} showPackSummary={showPackSummary} flipped={flipped} setFlipped={setFlipped} listening={listening} setListening={setListening} transcript={transcript} setTranscript={setTranscript} handlePackSwipe={handlePackSwipe} handlePackRate={handlePackRate} startNewPack={startNewPack} savePack={savePack} isSavingPack={isSavingPack} progressMap={progressMap} setActiveKey={setActiveKey} onDiscard={handleDiscardPack} />
           )}
           {activeKey === 'quiz' && (
-              <QuizTab quizBook={quizBook} setQuizBook={setQuizBook} quizLektions={quizLektions} setQuizLektions={setQuizLektions} quizBookMeta={quizBookMeta} quizMode={quizMode} setQuizMode={setQuizMode} quizStarted={quizStarted} setQuizStarted={setQuizStarted} quizScopeWords={quizScopeWords} quizScopeStatus={quizScopeStatus} weakIds={weakIds} allWords={allWords} startQuiz={startQuiz} quizQueue={quizQueue} quizIdx={quizIdx} currentQuizWord={currentQuizWord} choiceOptions={choiceOptions} choicePick={choicePick} setChoicePick={setChoicePick} quizAnswer={quizAnswer} setQuizAnswer={setQuizAnswer} quizArtikelChoice={quizArtikelChoice} setQuizArtikelChoice={setQuizArtikelChoice} quizFeedback={quizFeedback} setQuizFeedback={setQuizFeedback} quizScore={quizScore} submitQuiz={submitQuiz} nextQuiz={nextQuiz} insertUmlaut={insertUmlaut} choiceEliminated={choiceEliminated} choiceCorrectLocked={choiceCorrectLocked} choiceCorrectEn={choiceCorrectEn} choiceTransition={choiceTransition} questionFade={questionFade} choiceAnimKey={choiceAnimKey} quizSubmitting={quizSubmitting} handleChoiceSelect={handleChoiceSelect} matchBoard={matchBoard} matchMatched={matchMatched} matchMoves={matchMoves} matchDone={matchDone} matchXp={matchXp} handleMatchPick={handleMatchPick} startMatchGame={startMatchGame} matchStarted={matchStarted} setMatchStarted={setMatchStarted} matchFadingIds={matchFadingIds} matchShakeIds={matchShakeIds} matchWrongIds={matchWrongIds} matchHiddenIds={matchHiddenIds} sprintActive={sprintActive} setSprintActive={setSprintActive} sprintQueue={sprintQueue} sprintIdx={sprintIdx} sprintOptions={sprintOptions} sprintTime={sprintTime} sprintScore={sprintScore} sprintFeedback={sprintFeedback} handleSprintPick={handleSprintPick} startSprintGame={startSprintGame} satzQueue={satzQueue} satzIdx={satzIdx} setSatzIdx={setSatzIdx} satzBuilt={satzBuilt} setSatzBuilt={setSatzBuilt} satzPool={satzPool} setSatzPool={setSatzPool} satzFeedback={satzFeedback} setSatzFeedback={setSatzFeedback} satzScore={satzScore} satzActive={satzActive} setSatzActive={setSatzActive} handleSatzPick={handleSatzPick} handleSatzRemove={handleSatzRemove} checkSatz={checkSatz} startSatzGame={startSatzGame} rainQueue={rainQueue} rainIdx={rainIdx} rainOptions={rainOptions} rainTime={rainTime} rainLives={rainLives} rainScore={rainScore} rainFeedback={rainFeedback} rainActive={rainActive} setRainActive={setRainActive} handleRainPick={handleRainPick} startRainGame={startRainGame} lastQuizReport={lastQuizReport} showQuizReport={showQuizReport} setShowQuizReport={setShowQuizReport} onRetakeQuiz={retakeQuiz} onPracticeLektion={practiceReportLektion} onPracticeWeak={goWeakFromReport} onGoToBook={goBookFromQuiz} diktatOptions={diktatOptions} diktatKind={diktatKind} diktatCorrect={diktatCorrect} diktatHint={diktatHint} handleDiktatSelect={handleDiktatSelect} relationQ={relationQ} />
+              <QuizTab quizBook={quizBook} setQuizBook={setQuizBook} quizLektions={quizLektions} setQuizLektions={setQuizLektions} quizBookMeta={quizBookMeta} quizMode={quizMode} setQuizMode={setQuizMode} quizStarted={quizStarted} setQuizStarted={setQuizStarted} quizScopeWords={quizScopeWords} quizScopeStatus={quizScopeStatus} weakIds={weakIds} allWords={allWords} startQuiz={startQuiz} quizQueue={quizQueue} quizIdx={quizIdx} currentQuizWord={currentQuizWord} choiceOptions={choiceOptions} choicePick={choicePick} setChoicePick={setChoicePick} quizAnswer={quizAnswer} setQuizAnswer={setQuizAnswer} quizArtikelChoice={quizArtikelChoice} setQuizArtikelChoice={setQuizArtikelChoice} quizFeedback={quizFeedback} setQuizFeedback={setQuizFeedback} quizScore={quizScore} submitQuiz={submitQuiz} nextQuiz={nextQuiz} insertUmlaut={insertUmlaut} choiceEliminated={choiceEliminated} choiceCorrectLocked={choiceCorrectLocked} choiceCorrectEn={choiceCorrectEn} choiceTransition={choiceTransition} questionFade={questionFade} choiceAnimKey={choiceAnimKey} quizSubmitting={quizSubmitting} handleChoiceSelect={handleChoiceSelect} matchBoard={matchBoard} matchMatched={matchMatched} matchMoves={matchMoves} matchDone={matchDone} matchXp={matchXp} handleMatchPick={handleMatchPick} startMatchGame={startMatchGame} matchStarted={matchStarted} setMatchStarted={setMatchStarted} matchFadingIds={matchFadingIds} matchShakeIds={matchShakeIds} matchWrongIds={matchWrongIds} matchHiddenIds={matchHiddenIds} sprintActive={sprintActive} setSprintActive={setSprintActive} sprintQueue={sprintQueue} sprintIdx={sprintIdx} sprintOptions={sprintOptions} sprintTime={sprintTime} sprintScore={sprintScore} sprintFeedback={sprintFeedback} handleSprintPick={handleSprintPick} startSprintGame={startSprintGame} satzQueue={satzQueue} satzIdx={satzIdx} setSatzIdx={setSatzIdx} satzBuilt={satzBuilt} setSatzBuilt={setSatzBuilt} satzPool={satzPool} setSatzPool={setSatzPool} satzFeedback={satzFeedback} setSatzFeedback={setSatzFeedback} satzScore={satzScore} satzActive={satzActive} setSatzActive={setSatzActive} handleSatzPick={handleSatzPick} handleSatzRemove={handleSatzRemove} checkSatz={checkSatz} giveUpSatz={giveUpSatz} giveUpMatch={giveUpMatch} startSatzGame={startSatzGame} rainQueue={rainQueue} rainIdx={rainIdx} rainOptions={rainOptions} rainTime={rainTime} rainLives={rainLives} rainScore={rainScore} rainFeedback={rainFeedback} rainActive={rainActive} setRainActive={setRainActive} handleRainPick={handleRainPick} startRainGame={startRainGame} lastQuizReport={lastQuizReport} showQuizReport={showQuizReport} setShowQuizReport={setShowQuizReport} onRetakeQuiz={retakeQuiz} onPracticeLektion={practiceReportLektion} onPracticeWeak={goWeakFromReport} onGoToBook={goBookFromQuiz} diktatOptions={diktatOptions} diktatKind={diktatKind} diktatCorrect={diktatCorrect} diktatHint={diktatHint} handleDiktatSelect={handleDiktatSelect} relationQ={relationQ} />
           )}
           {activeKey === 'exam' && (
               <ExamTab examStarted={examStarted} examQuestions={examQuestions} examIdx={examIdx} examPicks={examPicks} examResult={examResult} examBest={examBest} examMode={examMode} examBook={examBook} examFinishing={examFinishing} onStartExam={startExam} onExamBook={setExamBook} onExamPick={handleExamPick} onExamNav={handleExamNav} onRetakeExam={retakeExam} onExitExam={exitExam} onPracticeWeak={() => setActiveKey('weak')} onGoToBooks={() => setActiveKey('books')} />

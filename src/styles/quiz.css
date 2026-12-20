@@ -230,3 +230,9 @@
 /* Hör-Diktat tap-to-hear: slightly emphasised, normal compact size */
 .qz-big-play { font-size: 12px !important; padding: 9px 16px !important; min-height: 38px; }
 .qz-big-play:active { transform: scale(0.97); }
+
+/* "Weiß ich nicht" — counts as not known, never a guess */
+.qz-dontknow-row { justify-content: center; margin-top: 10px; }
+.qz-dontknow { border: 1.5px dashed #c9c9d4 !important; color: #55556a !important; background: #fff !important; font-weight: 800; }
+.qz-dontknow:active { transform: scale(0.97); }
+.qz-dontknow.on { border-color: #dc2626 !important; color: #dc2626 !important; background: #fef2f2 !important; }

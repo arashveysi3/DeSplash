@@ -204,6 +204,11 @@ export default function FlashCard({ word, flipped, setFlipped, onSwipe, onRate, 
         </p>
       )}
 
+      {!flipped && (
+        <div className="qz-actions qz-dontknow-row">
+          <button type="button" className="btn light qz-dontknow" onClick={() => { setFlipped(true); speakGerman(word.german); setTimeout(() => onRate('Again'), 1400); }}>Weiß ich nicht · نمی‌دونم</button>
+        </div>
+      )}
       {flipped ? (
         <div className="rating-row">
           {['Again', 'Hard', 'Good', 'Easy'].map((b) => (

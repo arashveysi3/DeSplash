@@ -89,6 +89,9 @@ export default function ExamTab(props) {
           </div>
         </section>
 
+        <div className="qz-actions qz-dontknow-row">
+          <button type="button" className={`btn light qz-dontknow ${picked === 'Weiß ich nicht' ? 'on' : ''}`} onClick={() => { onExamPick && onExamPick('Weiß ich nicht'); if (!isLast) onExamNav && onExamNav('next'); }}>Weiß ich nicht · نمی‌دونم</button>
+        </div>
         <div className="ex-actions">
           <button type="button" className="btn dark" onClick={onRetakeExam}>
             <Icon name="refresh" size={16} /> Neu mischen &amp; erneut versuchen
@@ -254,6 +257,9 @@ export default function ExamTab(props) {
           </div>
         </section>
 
+        <div className="qz-actions qz-dontknow-row">
+          <button type="button" className={`btn light qz-dontknow ${picked === 'Weiß ich nicht' ? 'on' : ''}`} onClick={() => { onExamPick && onExamPick('Weiß ich nicht'); if (!isLast) onExamNav && onExamNav('next'); }}>Weiß ich nicht · نمی‌دونم</button>
+        </div>
         <div className="ex-actions">
           <button type="button" className="btn light" disabled={examIdx === 0} onClick={() => onExamNav && onExamNav('prev')}>
             Zurück
