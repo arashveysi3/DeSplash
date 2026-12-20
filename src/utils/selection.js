@@ -242,6 +242,97 @@ export function takeUpTo(eligibleWords, cappedOrdered, count) {
   return out;
 }
 
+/** Max share of a quiz that may be brand-new words while reviews exist. */
+export const NEW_WORD_SHARE = 0.4;
+/** Questions between a missed word and its same-session requeue. */
+export const REQUEUE_GAP = 3;
+
+/** True when a seen word's SRS due time has arrived (or was never set). */
+export function isDue(progress, now = Date.now()) {
+  if (!progress) return false;
+  const due = progress.due || 0;
+  return due === 0 || due <= now;
+}
+
+/**
+ * Weak-word severity weight for rotation sampling: more lapses, lower ease,
+ * longer overdue and poorer accuracy all raise the weight, but every weak
+ * word keeps a base weight so the same top-N does not lead every quiz.
+ */
+export function weakSeverityWeight(entry, progress, now = Date.now()) {
+  const lapses = progress?.lapses || 0;
+  const ease = progress?.ease ?? 2.5;
+  const overdueDays = progress?.due ? Math.max(0, (now - progress.due) / 86400000) : 0;
+  const acc = accuracyOf(entry?.exp?.correct, entry?.exp?.total);
+  const accuracyPenalty = acc === null ? 0 : Math.max(0, (WEAK_ACCURACY - acc) / 20);
+  return 1 + lapses * 1.5 + Math.max(0, 2.5 - ease) * 2 + Math.min(overdueDays, 14) * 0.25 + accuracyPenalty;
+}
+
+/**
+ * Rotate weak words by severity-weighted sampling without replacement
+ * (Efraimidis–Spirakis: key = rng()^(1/weight)). Severe words are likelier
+ * to be picked, but the set varies between quizzes. `rng` is injectable.
+ */
+export function orderWeakRotated(entries, progressMap = {}, now = Date.now(), rng = Math.random) {
+  return [...(entries || [])]
+    .map((e) => {
+      const weight = weakSeverityWeight(e, progressMap[e.w.id], now);
+      const r = Math.min(Math.max(rng(), Number.EPSILON), 1 - Number.EPSILON);
+      return { e, key: Math.pow(r, 1 / weight) };
+    })
+    .sort((a, b) => b.key - a.key)
+    .map(({ e }) => e);
+}
+
+/**
+ * Quiz set ordering (priority order; callers shuffle presentation):
+ *  1. weak words, severity-rotated (reinforcement first, not same top-N)
+ *  2. due/overdue seen words, most overdue first (SRS reviews)
+ *  3. new words, capped at NEW_WORD_SHARE of the quiz
+ *  4. not-yet-due seen words (fill only)
+ *  5. remaining new words (fill, so all-new scopes still fill the quiz)
+ * Eligibility/caps are partitionPool's job; this only orders eligible entries.
+ * @returns {Array} words in priority order
+ */
+export function orderQuizEntries(entries, { progressMap = {}, count = 10, now = Date.now(), rng = Math.random, shuffleFn } = {}) {
+  const shuffle = shuffleFn || ((arr) => arr);
+  const list = entries || [];
+  const weak = orderWeakRotated(list.filter((e) => e.status === 'weak'), progressMap, now, rng);
+  const seen = list.filter((e) => e.status !== 'weak' && e.status !== 'new');
+  const due = seen
+    .filter((e) => isDue(progressMap[e.w.id], now))
+    .sort((a, b) => (progressMap[a.w.id]?.due || 0) - (progressMap[b.w.id]?.due || 0));
+  const notDue = shuffle(seen.filter((e) => !isDue(progressMap[e.w.id], now)));
+  const fresh = shuffle(list.filter((e) => e.status === 'new'));
+  const newCap = Math.max(1, Math.ceil(count * NEW_WORD_SHARE));
+  return [
+    ...weak,
+    ...due,
+    ...fresh.slice(0, newCap),
+    ...notDue,
+    ...fresh.slice(newCap),
+  ].map((e) => e.w);
+}
+
+/**
+ * Requeue a missed word once, REQUEUE_GAP questions later (or at the end
+ * when the quiz is nearly over). The copy is flagged `__requeue` so the
+ * caller can record a recovered answer without undoing the first miss's
+ * SRS lapse/weak marking. Words already requeued this session (tracked in
+ * `requeuedIds`, mutated on success) and requeue copies never requeue again.
+ * @returns {{ queue: Array, requeued: boolean }}
+ */
+export function requeueMissed(queue, idx, word, requeuedIds, gap = REQUEUE_GAP) {
+  const q = queue || [];
+  if (!word || word.__requeue || (requeuedIds && requeuedIds.has(word.id))) {
+    return { queue: q, requeued: false };
+  }
+  if (requeuedIds) requeuedIds.add(word.id);
+  const insertAt = Math.min(idx + 1 + gap, q.length);
+  const next = [...q.slice(0, insertAt), { ...word, __requeue: true }, ...q.slice(insertAt)];
+  return { queue: next, requeued: true };
+}
+
 /**
  * Balanced game set: weak (reinforcement) + new (discovery) + rest, shuffled
  * for presentation variety. `shuffleFn` is injectable for deterministic tests.

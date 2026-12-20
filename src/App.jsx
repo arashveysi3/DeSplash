@@ -4,7 +4,7 @@ import { signup, login, fetchMe, logout, fetchUsers, deleteUser, fetchProgress, 
 import { getMilestoneForStreak } from './utils/streak.js';
 import { sm2, qualityFromLabel, XP_MAP, QUIZ_XP, GAME_XP } from './srs';
 import { calcQuizReport } from './utils/analytics.js';
-import { todayKey, dayStartOf, buildExposureIndex, partitionPool, orderFallback, orderReviewPool, takeUpTo, selectGameSet } from './utils/selection.js';
+import { todayKey, dayStartOf, buildExposureIndex, partitionPool, orderFallback, orderReviewPool, takeUpTo, selectGameSet, orderQuizEntries, requeueMissed } from './utils/selection.js';
 import { baseGerman, filterSingleWordPool, buildDiktatQuestion } from './utils/diktat.js';
 import { relationPoolForBook, buildRelationQuestion } from './utils/relations.js';
 import { getVocabStatus } from './utils/vocabStatus.js';
@@ -278,6 +278,8 @@ export default function App() {
   const quizDetailRef = useRef([]);
   const quizSessionRef = useRef(null);
   const choiceWrongRef = useRef(0);
+  // Words already requeued once this quiz session (missed-word repeat).
+  const requeuedIdsRef = useRef(new Set());
   // === A1 Mock Exam: standardized assessment, separate from XP farming ===
   // No fixed sets: every run samples a fresh mix from the banks
   // (110 Grammatik + 105 Wortschatz + 100 Lesen + generated Diktation),
@@ -833,11 +835,16 @@ export default function App() {
       const relPool = relationPoolForBook(quizBook);
       const scopeWords = new Set(quizScopeWords.map((w) => baseGerman(w).toLowerCase()));
       const inScope = relPool.filter((r) => scopeWords.has(r.word.toLowerCase()));
-      const chosen = shuffleArray(inScope.length >= Math.min(count, 5) ? inScope : relPool).slice(0, count);
-      return chosen.map((r) => {
+      const candidates = inScope.length >= Math.min(count, 5) ? inScope : relPool;
+      const seenIds = new Set();
+      const relWords = [];
+      for (const r of candidates) {
         const match = allWords.find((w) => baseGerman(w).toLowerCase() === r.word.toLowerCase());
-        return {
-          id: match ? match.id : `rel-${r.word}`,
+        const id = match ? match.id : `rel-${r.word}`;
+        if (seenIds.has(id)) continue;
+        seenIds.add(id);
+        relWords.push({
+          id,
           german: r.word,
           article: match?.article || '',
           meaning_en: r.en || match?.meaning_en || '',
@@ -847,8 +854,12 @@ export default function App() {
           book: match?.book || quizBook,
           level: match?.level || r.level,
           relation: r,
-        };
-      });
+        });
+      }
+      // Same due/weak/new ordering + daily caps as every other quiz mode.
+      const relPart = partitionPool(relWords, selectionCtx);
+      const relOrdered = orderQuizEntries(relPart.eligible, { progressMap, count, shuffleFn: shuffleArray });
+      return shuffleArray(takeUpTo(relOrdered, orderFallback(relPart.capped), count));
     }
     if (mode === 'diktat' || mode === 'hoerdiktat') {
       const single = filterSingleWordPool(basePool);
@@ -858,35 +869,13 @@ export default function App() {
     // Shared eligibility: words answered correctly today are capped (done for today),
     // strong words capped by appearance. Fallback tops up small pools.
     const { eligible, capped } = partitionPool(basePool, selectionCtx);
-    const byStatus = (s) => eligible.filter((e) => e.status === s).map((e) => e.w);
-    // Weak first for SET selection — severity order (lapses desc, ease asc, due asc).
-    const weak = eligible.filter((e) => e.status === 'weak').map((e) => e.w);
-    weak.sort((a,b)=>{
-      const pa = progressMap[a.id] || { lapses:0, ease:2.5, due:0 };
-      const pb = progressMap[b.id] || { lapses:0, ease:2.5, due:0 };
-      if (pb.lapses !== pa.lapses) return pb.lapses - pa.lapses;
-      if (pa.ease !== pb.ease) return pa.ease - pb.ease;
-      return (pa.due||Infinity) - (pb.due||Infinity);
-    });
-    // New/unseen outrank familiar; learning/strong shuffled for variety.
-    const fresh = shuffleArray(byStatus('new'));
-    const learning = shuffleArray(byStatus('learning'));
-    const strong = shuffleArray(byStatus('strong'));
-    let out = [...weak, ...fresh, ...learning, ...strong];
-    if (mode === 'artikel') {
-      out = out.filter(w => w.article);
-      if (out.length < count) {
-        const have = new Set(out.map((w) => w.id));
-        const rest = partitionPool(basePool.filter(w => w.article && !have.has(w.id)), selectionCtx);
-        const restWeak = rest.eligible.filter((e) => e.status === 'weak').map((e) => e.w);
-        const restOther = shuffleArray(rest.eligible.filter((e) => e.status !== 'weak').map((e) => e.w));
-        out = [...out, ...restWeak, ...restOther, ...orderFallback(rest.capped).map((e) => e.w)];
-      }
-    }
-    // 1) pick the SET upfront (eligible tiers first, capped fallback only when short),
-    // 2) then SHUFFLE presentation order so every start is fresh — same weak words
-    //    never lead every quiz (Spielen/Sortieren repeat bug).
-    const picked = takeUpTo(out, orderFallback(capped), count);
+    const elig = mode === 'artikel' ? eligible.filter((e) => e.w.article) : eligible;
+    const capd = mode === 'artikel' ? capped.filter((e) => e.w.article) : capped;
+    // Due-aware set selection: weak (severity-rotated) -> due/overdue reviews
+    // (most overdue first) -> new words capped at ~40% -> not-yet-due fill.
+    // Then SHUFFLE presentation order so every start is fresh.
+    const out = orderQuizEntries(elig, { progressMap, count, shuffleFn: shuffleArray });
+    const picked = takeUpTo(out, orderFallback(capd), count);
     return shuffleArray(picked);
   }, [quizScopeWords, progressMap, quizMode, selectionCtx, quizBook, allWords]);
 
@@ -946,6 +935,7 @@ export default function App() {
     quizSessionRef.current = `${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;
     quizDetailRef.current = [];
     choiceWrongRef.current = 0;
+    requeuedIdsRef.current = new Set();
     setLastQuizReport(null);
     setShowQuizReport(false);
     // reset choice-specific interaction state
@@ -969,6 +959,16 @@ export default function App() {
   };
 
   const currentQuizWord = quizQueue[quizIdx] || null;
+
+  // Missed-word repeat: a wrong / «Weiß ich nicht» answer requeues the word
+  // once, a few questions later in the same quiz. Returns the effective queue
+  // (auto-advance handlers must use it, their closure holds the old queue).
+  const maybeRequeueMissed = (word, missed) => {
+    if (!missed) return quizQueue;
+    const { queue, requeued } = requeueMissed(quizQueue, quizIdx, word, requeuedIdsRef.current);
+    if (requeued) setQuizQueue(queue);
+    return queue;
+  };
 
   const submitQuiz = async (dontKnow = false) => {
     primeAudio();
@@ -1016,20 +1016,28 @@ export default function App() {
       if (!correct) correct = ans.toLowerCase() === expNorm.toLowerCase() || ans.toLowerCase() === expFullNorm.toLowerCase();
       xpAdd = correct ? QUIZ_XP.dictation : 0;
     }
+    // Requeued repeat: a recovered correct answer ends the session loop with
+    // small XP, but must not undo the first miss — no SM2 write at all, so
+    // the lapse/weak marking and tomorrow-due from the miss stay in force.
+    const isRequeue = !!currentQuizWord.__requeue;
+    if (isRequeue) xpAdd = correct ? Math.min(xpAdd, 2) : 0;
     // record per-question attempt for the completion report (Issue #2)
-    const attempt = { wordId: currentQuizWord.id, book: currentQuizWord.book || null, lektion: currentQuizWord.lektion || null, correct, xp: xpAdd, mode: quizMode };
+    const attempt = { wordId: currentQuizWord.id, book: currentQuizWord.book || null, lektion: currentQuizWord.lektion || null, correct, xp: xpAdd, mode: quizMode, ...(isRequeue ? { requeue: true, recovered: correct } : {}) };
     quizDetailRef.current = [...quizDetailRef.current, attempt];
-    const q = qualityFromLabel(correct ? 'Good' : 'Again');
-    const prev = progressMap[currentQuizWord.id] || { interval:0, repetition:0, ease:2.5, due:0, lapses:0 };
-    const next = sm2(prev, q);
-    if (authToken && authUser) {
-      setProgressMap(m=> ({...m, [currentQuizWord.id]: {id: currentQuizWord.id, level: currentQuizWord.level, book: currentQuizWord.book, lektion: currentQuizWord.lektion, ...next }}));
-      try { await saveProgressOne({ id: currentQuizWord.id, level: currentQuizWord.level, book: currentQuizWord.book, lektion: currentQuizWord.lektion, ...next }); } catch {}
-    } else {
-      await db.progress.put({ id: currentQuizWord.id, level: currentQuizWord.level, book: currentQuizWord.book, lektion: currentQuizWord.lektion, ...next });
-      setProgressMap(m=> ({...m, [currentQuizWord.id]: {id: currentQuizWord.id, ...next }}));
+    if (!isRequeue) {
+      const q = qualityFromLabel(correct ? 'Good' : 'Again');
+      const prev = progressMap[currentQuizWord.id] || { interval:0, repetition:0, ease:2.5, due:0, lapses:0 };
+      const next = sm2(prev, q);
+      if (authToken && authUser) {
+        setProgressMap(m=> ({...m, [currentQuizWord.id]: {id: currentQuizWord.id, level: currentQuizWord.level, book: currentQuizWord.book, lektion: currentQuizWord.lektion, ...next }}));
+        try { await saveProgressOne({ id: currentQuizWord.id, level: currentQuizWord.level, book: currentQuizWord.book, lektion: currentQuizWord.lektion, ...next }); } catch {}
+      } else {
+        await db.progress.put({ id: currentQuizWord.id, level: currentQuizWord.level, book: currentQuizWord.book, lektion: currentQuizWord.lektion, ...next });
+        setProgressMap(m=> ({...m, [currentQuizWord.id]: {id: currentQuizWord.id, ...next }}));
+      }
     }
     if (!correct) setWeakIds(s=> { const n=new Set(s); n.add(currentQuizWord.id); return n; });
+    maybeRequeueMissed(currentQuizWord, !correct);
     if (xpAdd>0) {
       // XP only — streak credit lands when the quiz completion report persists
       // (finishQuizReport funnels through the shared streak layer).
@@ -1329,7 +1337,8 @@ export default function App() {
     if (choiceProcessedRef.current) return;
     const correctEn = currentQuizWord.meaning_en || currentQuizWord.english;
     const isCorrect = !dontKnow && pickedEn === correctEn;
-    const xpAdd = isCorrect ? QUIZ_XP.choice : 0;
+    const isRequeue = !!currentQuizWord.__requeue;
+    const xpAdd = isCorrect ? (isRequeue ? 2 : QUIZ_XP.choice) : 0;
     if (!isCorrect && !dontKnow) {
       primeAudio();
       playIncorrect();
@@ -1350,23 +1359,27 @@ export default function App() {
     setChoiceCorrectEn(correctEn);
     // record one attempt per question: correct only if solved at first try (Issue #2)
     const firstTry = !dontKnow && choiceWrongRef.current === 0;
-    const cAttempt = { wordId: currentQuizWord.id, book: currentQuizWord.book || null, lektion: currentQuizWord.lektion || null, correct: firstTry, xp: xpAdd, mode: 'choice' };
+    const cAttempt = { wordId: currentQuizWord.id, book: currentQuizWord.book || null, lektion: currentQuizWord.lektion || null, correct: firstTry, xp: xpAdd, mode: 'choice', ...(isRequeue ? { requeue: true, recovered: firstTry } : {}) };
     quizDetailRef.current = [...quizDetailRef.current, cAttempt];
     primeAudio();
     if (isCorrect) { playCorrect(); if (xpAdd >= 8) setTimeout(()=> playXp(), 160); } else playIncorrect();
     // SM2 & XP persistence (idempotent). "Weiß ich nicht" and
-    // not-first-try answers count as Again, never as known.
-    const q = qualityFromLabel(firstTry ? 'Good' : 'Again');
+    // not-first-try answers count as Again, never as known. A requeued
+    // repeat writes no SM2 at all: the first miss's lapse/weak stays.
     if (!firstTry) setWeakIds(s=> { const n=new Set(s); n.add(currentQuizWord.id); return n; });
-    const prev = progressMap[currentQuizWord.id] || { interval:0, repetition:0, ease:2.5, due:0, lapses:0 };
-    const next = sm2(prev, q);
-    if (authToken && authUser) {
-      setProgressMap(m=> ({...m, [currentQuizWord.id]: {id: currentQuizWord.id, level: currentQuizWord.level, book: currentQuizWord.book, lektion: currentQuizWord.lektion, ...next }}));
-      try { await saveProgressOne({ id: currentQuizWord.id, level: currentQuizWord.level, book: currentQuizWord.book, lektion: currentQuizWord.lektion, ...next }); } catch {}
-    } else {
-      await db.progress.put({ id: currentQuizWord.id, level: currentQuizWord.level, book: currentQuizWord.book, lektion: currentQuizWord.lektion, ...next });
-      setProgressMap(m=> ({...m, [currentQuizWord.id]: {id: currentQuizWord.id, ...next }}));
+    if (!isRequeue) {
+      const q = qualityFromLabel(firstTry ? 'Good' : 'Again');
+      const prev = progressMap[currentQuizWord.id] || { interval:0, repetition:0, ease:2.5, due:0, lapses:0 };
+      const next = sm2(prev, q);
+      if (authToken && authUser) {
+        setProgressMap(m=> ({...m, [currentQuizWord.id]: {id: currentQuizWord.id, level: currentQuizWord.level, book: currentQuizWord.book, lektion: currentQuizWord.lektion, ...next }}));
+        try { await saveProgressOne({ id: currentQuizWord.id, level: currentQuizWord.level, book: currentQuizWord.book, lektion: currentQuizWord.lektion, ...next }); } catch {}
+      } else {
+        await db.progress.put({ id: currentQuizWord.id, level: currentQuizWord.level, book: currentQuizWord.book, lektion: currentQuizWord.lektion, ...next });
+        setProgressMap(m=> ({...m, [currentQuizWord.id]: {id: currentQuizWord.id, ...next }}));
+      }
     }
+    const effectiveQueue = maybeRequeueMissed(currentQuizWord, !firstTry);
     if (xpAdd > 0) {
       // XP only — streak credit lands with the quiz completion report.
       const latest = await applyLearningXp(xpAdd, 1);
@@ -1388,7 +1401,7 @@ export default function App() {
       setQuestionFade(true);
       setChoiceTransition('exiting');
       setTimeout(async ()=> {
-        if (quizIdx +1 >= quizQueue.length) {
+        if (quizIdx +1 >= effectiveQueue.length) {
           // finish quiz
           setQuizFeedback(null);
           setQuizStarted(false);
@@ -1405,9 +1418,9 @@ export default function App() {
           const finalCorrect = quizScore.correct + (isCorrect ? 1 : 0);
           const finalTotal = quizScore.total + 1;
           const finalXp = quizScore.xp + xpAdd;
-          const doneOk = finalCorrect > quizQueue.length / 2;
+          const doneOk = finalCorrect > effectiveQueue.length / 2;
           if (doneOk) playQuizComplete(); else playGameOver();
-          setToast(`Quiz done: ${finalCorrect}/${quizQueue.length} • +${finalXp} XP`);
+          setToast(`Quiz done: ${finalCorrect}/${effectiveQueue.length} • +${finalXp} XP`);
           setTimeout(()=> setToast(null), 2200);
           finishQuizReport();
           return;
@@ -1425,7 +1438,7 @@ export default function App() {
         choiceProcessedRef.current = false;
         choiceWrongRef.current = 0;
         quizProcessedIdxRef.current = -1;
-        const w = quizQueue[nextIdx];
+        const w = effectiveQueue[nextIdx];
         if (w) {
           const { opts } = buildChoiceOptions(w, quizScopeWords);
           setChoiceOptions(opts);
@@ -1453,7 +1466,8 @@ export default function App() {
     if (!dontKnow && (!pickedDe || choiceEliminated.has(pickedDe))) return;
     if (choiceProcessedRef.current) return;
     const isCorrect = !dontKnow && pickedDe === diktatCorrect;
-    const xpAdd = isCorrect ? (QUIZ_XP[quizMode] || QUIZ_XP.diktat) : 0;
+    const isRequeue = !!currentQuizWord.__requeue;
+    const xpAdd = isCorrect ? (isRequeue ? 2 : (QUIZ_XP[quizMode] || QUIZ_XP.diktat)) : 0;
     if (!isCorrect && !dontKnow) {
       primeAudio();
       playIncorrect();
@@ -1475,15 +1489,16 @@ export default function App() {
     setChoiceCorrectLocked(true);
     setChoiceCorrectEn(diktatCorrect);
     const firstTry = !dontKnow && choiceWrongRef.current === 0;
-    const cAttempt = { wordId: currentQuizWord.id, book: currentQuizWord.book || null, lektion: currentQuizWord.lektion || null, correct: firstTry, xp: xpAdd, mode: quizMode };
+    const cAttempt = { wordId: currentQuizWord.id, book: currentQuizWord.book || null, lektion: currentQuizWord.lektion || null, correct: firstTry, xp: xpAdd, mode: quizMode, ...(isRequeue ? { requeue: true, recovered: firstTry } : {}) };
     quizDetailRef.current = [...quizDetailRef.current, cAttempt];
     primeAudio();
     if (isCorrect) { playCorrect(); if (xpAdd >= 8) setTimeout(()=> playXp(), 160); } else playIncorrect();
-    const q = qualityFromLabel(firstTry ? 'Good' : 'Again');
-    const prev = progressMap[currentQuizWord.id] || { interval:0, repetition:0, ease:2.5, due:0, lapses:0 };
-    const next = sm2(prev, q);
     if (!firstTry) setWeakIds(s=> { const n=new Set(s); n.add(currentQuizWord.id); return n; });
-    if (!String(currentQuizWord.id).startsWith('rel-')) {
+    // Requeued repeat: no SM2 write, first miss's lapse/weak stays in force.
+    if (!isRequeue && !String(currentQuizWord.id).startsWith('rel-')) {
+      const q = qualityFromLabel(firstTry ? 'Good' : 'Again');
+      const prev = progressMap[currentQuizWord.id] || { interval:0, repetition:0, ease:2.5, due:0, lapses:0 };
+      const next = sm2(prev, q);
       if (authToken && authUser) {
         setProgressMap(m=> ({...m, [currentQuizWord.id]: {id: currentQuizWord.id, level: currentQuizWord.level, book: currentQuizWord.book, lektion: currentQuizWord.lektion, ...next }}));
         try { await saveProgressOne({ id: currentQuizWord.id, level: currentQuizWord.level, book: currentQuizWord.book, lektion: currentQuizWord.lektion, ...next }); } catch {}
@@ -1492,6 +1507,7 @@ export default function App() {
         setProgressMap(m=> ({...m, [currentQuizWord.id]: {id: currentQuizWord.id, ...next }}));
       }
     }
+    const effectiveQueue = maybeRequeueMissed(currentQuizWord, !firstTry);
     if (xpAdd > 0) {
       const latest = await applyLearningXp(xpAdd, 1);
       setStats(latest);
@@ -1512,7 +1528,7 @@ export default function App() {
       setQuestionFade(true);
       setChoiceTransition('exiting');
       setTimeout(async ()=> {
-        if (quizIdx +1 >= quizQueue.length) {
+        if (quizIdx +1 >= effectiveQueue.length) {
           setQuizFeedback(null);
           setQuizStarted(false);
           setChoiceEliminated(new Set());
@@ -1526,9 +1542,9 @@ export default function App() {
           quizProcessedIdxRef.current = -1;
           const finalCorrect = quizScore.correct + (isCorrect ? 1 : 0);
           const finalXp = quizScore.xp + xpAdd;
-          const doneOk = finalCorrect > quizQueue.length / 2;
+          const doneOk = finalCorrect > effectiveQueue.length / 2;
           if (doneOk) playQuizComplete(); else playGameOver();
-          setToast(`Quiz done: ${finalCorrect}/${quizQueue.length} • +${finalXp} XP`);
+          setToast(`Quiz done: ${finalCorrect}/${effectiveQueue.length} • +${finalXp} XP`);
           setTimeout(()=> setToast(null), 2200);
           finishQuizReport();
           return;
@@ -1544,7 +1560,7 @@ export default function App() {
         choiceProcessedRef.current = false;
         choiceWrongRef.current = 0;
         quizProcessedIdxRef.current = -1;
-        const w = quizQueue[nextIdx];
+        const w = effectiveQueue[nextIdx];
         if (w) {
           setupTileQuestion(quizMode, w);
           if (quizMode === 'hoerdiktat') setTimeout(()=> speakGerman(baseGerman(w)), 350);

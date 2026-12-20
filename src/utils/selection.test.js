@@ -20,6 +20,12 @@ import {
   orderReviewPool,
   takeUpTo,
   selectGameSet,
+  isDue,
+  weakSeverityWeight,
+  orderWeakRotated,
+  orderQuizEntries,
+  requeueMissed,
+  NEW_WORD_SHARE,
 } from './selection.js';
 
 const DAY = '2026-09-24';
@@ -235,5 +241,114 @@ describe('selectGameSet', () => {
     ];
     const out = selectGameSet(entries, 3, (a) => a);
     assert.deepEqual(out.map((w) => w.id), [2, 3, 1]);
+  });
+});
+
+describe('orderQuizEntries (due-date aware quiz ordering)', () => {
+  const NOW = START + 12 * 3600000;
+  const entry = (id, status) => ({ w: word(id), status, exp: emptyExposure() });
+  const prog = (dueDaysAgo, extra = {}) => ({ repetition: 2, interval: 6, ease: 2.5, lapses: 0, due: NOW - dueDaysAgo * 86400000, ...extra });
+
+  it('isDue: past/unset due is due, future due is not, no progress is not', () => {
+    assert.equal(isDue(prog(1), NOW), true);
+    assert.equal(isDue({ due: 0 }, NOW), true);
+    assert.equal(isDue(prog(-2), NOW), false);
+    assert.equal(isDue(undefined, NOW), false);
+  });
+
+  it('due reviews come before new words, most overdue first', () => {
+    const entries = [entry(1, 'new'), entry(2, 'learning'), entry(3, 'learning'), entry(4, 'new')];
+    const progressMap = { 2: prog(1), 3: prog(5) };
+    const out = orderQuizEntries(entries, { progressMap, count: 10, now: NOW, rng: () => 0.5 });
+    assert.deepEqual(out.map((w) => w.id), [3, 2, 1, 4]);
+  });
+
+  it('weak words lead, then due, new capped at NEW_WORD_SHARE, not-yet-due fills before extra new', () => {
+    const entries = [
+      entry(1, 'weak'),
+      entry(2, 'learning'), // due
+      ...[10, 11, 12, 13, 14, 15].map((id) => entry(id, 'new')),
+      entry(3, 'strong'), // not yet due
+    ];
+    const progressMap = { 1: prog(0, { lapses: 2, ease: 1.6 }), 2: prog(2), 3: prog(-3) };
+    const out = orderQuizEntries(entries, { progressMap, count: 8, now: NOW, rng: () => 0.5 });
+    const picked = out.slice(0, 8).map((w) => w.id);
+    assert.equal(picked[0], 1);
+    assert.equal(picked[1], 2);
+    const newPicked = picked.filter((id) => id >= 10);
+    assert.equal(newPicked.length, Math.ceil(8 * NEW_WORD_SHARE) + 1); // cap 4 + 1 extra after not-due fill
+    assert.ok(picked.indexOf(3) < picked.indexOf(14), 'not-yet-due fill precedes over-cap new words');
+  });
+
+  it('all-new scope still fills the whole quiz', () => {
+    const entries = Array.from({ length: 12 }, (_, i) => entry(i + 1, 'new'));
+    const out = orderQuizEntries(entries, { progressMap: {}, count: 10, now: NOW, rng: () => 0.5 });
+    assert.equal(out.slice(0, 10).length, 10);
+    assert.equal(new Set(out.map((w) => w.id)).size, 12);
+  });
+});
+
+describe('weak rotation', () => {
+  const NOW = START + 12 * 3600000;
+  const entry = (id) => ({ w: word(id), status: 'weak', exp: emptyExposure() });
+
+  it('severity weight grows with lapses, low ease and overdue days', () => {
+    const mild = weakSeverityWeight(entry(1), { lapses: 0, ease: 2.5, due: NOW }, NOW);
+    const severe = weakSeverityWeight(entry(2), { lapses: 4, ease: 1.3, due: NOW - 7 * 86400000 }, NOW);
+    assert.ok(severe > mild * 3);
+    assert.ok(mild >= 1, 'every weak word keeps a base weight');
+  });
+
+  it('rotation varies the picked set instead of strict top-N', () => {
+    const entries = [1, 2, 3, 4, 5, 6].map(entry);
+    const progressMap = Object.fromEntries(entries.map((e, i) => [e.w.id, { lapses: 6 - i, ease: 1.3 + i * 0.2, due: NOW }]));
+    const picks = new Set();
+    for (let trial = 0; trial < 60; trial++) {
+      const top3 = orderWeakRotated(entries, progressMap, NOW).slice(0, 3).map((e) => e.w.id).sort().join(',');
+      picks.add(top3);
+    }
+    assert.ok(picks.size > 3, `expected varied weak sets, got ${picks.size}`);
+  });
+
+  it('severe words are still picked more often than mild ones', () => {
+    const entries = [entry(1), entry(2)];
+    const progressMap = {
+      1: { lapses: 6, ease: 1.3, due: NOW - 10 * 86400000 },
+      2: { lapses: 0, ease: 2.4, due: NOW },
+    };
+    let severeFirst = 0;
+    for (let trial = 0; trial < 200; trial++) {
+      if (orderWeakRotated(entries, progressMap, NOW)[0].w.id === 1) severeFirst += 1;
+    }
+    assert.ok(severeFirst > 140, `severe first ${severeFirst}/200`);
+    assert.ok(severeFirst < 200, 'mild word sometimes rotates in');
+  });
+});
+
+describe('requeueMissed', () => {
+  const q = () => [1, 2, 3, 4, 5, 6].map((id) => word(id));
+
+  it('reinserts the missed word a few questions later, flagged', () => {
+    const ids = new Set();
+    const { queue, requeued } = requeueMissed(q(), 0, word(1), ids);
+    assert.equal(requeued, true);
+    assert.deepEqual(queue.map((w) => w.id), [1, 2, 3, 4, 1, 5, 6]);
+    assert.equal(queue[4].__requeue, true);
+    assert.equal(queue[0].__requeue, undefined);
+  });
+
+  it('appends at the end when the quiz is nearly over', () => {
+    const { queue } = requeueMissed(q(), 5, word(6), new Set());
+    assert.deepEqual(queue.map((w) => w.id), [1, 2, 3, 4, 5, 6, 6]);
+  });
+
+  it('never requeues the same word twice in a session', () => {
+    const ids = new Set();
+    const first = requeueMissed(q(), 0, word(1), ids);
+    const second = requeueMissed(first.queue, 4, first.queue[4], ids);
+    assert.equal(second.requeued, false);
+    assert.equal(second.queue.length, first.queue.length);
+    const again = requeueMissed(first.queue, 0, word(1), ids);
+    assert.equal(again.requeued, false);
   });
 });
