@@ -209,8 +209,14 @@ main { min-width:0; }
 .activity-card { min-height:260px; border:0; border-radius:var(--radius-lg); padding:25px; text-align:left; color:white; cursor:pointer; position:relative; overflow:hidden; transition:.25s; }
 .activity-card:hover { transform:translateY(-3px); }
 .quiz-card { background:linear-gradient(135deg,#d8382f,#f06a2c); }.exam-card { background:linear-gradient(135deg,#263e6e,#4776a7); }
-.b11-home-card { display:block; width:100%; margin-top:15px; min-height:210px; background:linear-gradient(135deg,#1e6b4a,#3fa970); }
-.b11-home-card p { max-width:520px; }
+/* B1.1 home banner: normal flow (not the absolute-positioned activity-card
+   layout) so kicker/title/text/action can never overlap at any width. */
+.activity-card.b11-home-card { display:flex; flex-direction:column; align-items:flex-start; width:100%; margin-top:15px; min-height:0; background:linear-gradient(135deg,#1e6b4a,#3fa970); }
+.activity-card.b11-home-card > * { position:relative; z-index:1; }
+.activity-card.b11-home-card .activity-symbol { position:absolute; z-index:0; }
+.activity-card.b11-home-card h3 { margin:34px 0 8px; }
+.activity-card.b11-home-card p { max-width:520px; margin:0 0 20px; }
+.activity-card.b11-home-card .activity-action { position:static; margin-top:auto; }
 .activity-card::after { content:""; position:absolute; width:230px; height:230px; border:40px solid rgba(255,255,255,.07); border-radius:50%; right:-45px; top:-55px; }
 .activity-kicker { font-size:9px; font-weight:800; letter-spacing:.13em; opacity:.76; }
 .activity-symbol { position:absolute; top:24px; right:24px; width:48px; height:48px; display:grid; place-items:center; border-radius:15px; background:rgba(255,255,255,.14); }

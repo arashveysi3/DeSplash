@@ -59,6 +59,15 @@
 .b11-card-titles strong { font-size: 15px; line-height: 1.3; }
 .b11-card-titles small { font-size: 12px; color: var(--ink-soft); line-height: 1.4; }
 .b11-count { flex: none; font-size: 11px; font-weight: 800; color: var(--ink-soft); }
+.b11-card.is-done { border-color: rgba(22,163,74,.45); background: linear-gradient(0deg, rgba(22,163,74,.05), rgba(22,163,74,.05)), var(--white); }
+.b11-card.is-done .b11-lek-badge { background: #16a34a; }
+.b11-done-badge {
+  flex: none; display: inline-flex; align-items: center; gap: 5px;
+  background: #dcfce7; color: #14532d; border: 1px solid #86efac;
+  border-radius: 99px; padding: 4px 10px 4px 7px; font-size: 11px; font-weight: 800; white-space: nowrap;
+}
+.b11-done-badge svg { flex: none; }
+.b11-saved-note { display: flex; align-items: center; justify-content: center; gap: 6px; color: #15803d; font-weight: 800; font-size: 13px; margin: 8px 0 0; }
 .b11-chevron { flex: none; color: var(--ink-soft); transition: transform .2s; }
 .b11-card.open .b11-chevron { transform: rotate(180deg); }
 .b11-card-body { padding: 4px 18px 20px; border-top: 1px solid var(--line); }
@@ -217,6 +226,8 @@
   .b11-hero { padding: 22px 18px; }
   .b11-card-head { padding: 14px; gap: 8px; }
   .b11-count { display: none; }
+  .b11-done-badge { padding: 5px; }
+  .b11-done-badge > span { display: none; }
   .b11-card-body { padding: 4px 14px 16px; }
   .b11-drill { padding: 14px; }
   .b11-phrase-grid { grid-template-columns: 1fr; }

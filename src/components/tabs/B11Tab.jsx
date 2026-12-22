@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Volume2, Play, RotateCcw, Check, X, ChevronDown, Search, Headphones, BookOpen, PenLine, MessageSquareText, Sparkles, Eye, EyeOff } from 'lucide-react';
 import { speakGerman, primeSpeech } from '../../utils/speak.js';
+import { loadB11Done, recordB11Done, saveB11Done, countB11Done } from '../../utils/b11Progress.js';
 import '../../styles/b11.css';
 
 // Menschen B1.1 Studio — Kursbuch + Arbeitsbuch content (Lektion 1–12).
@@ -27,6 +28,17 @@ function shuffle(arr) {
 
 const normText = (s) => String(s ?? '').trim().replace(/[.,!?;:]/g, '').replace(/\s+/g, ' ');
 const answerLabel = (v) => (v === true ? 'richtig' : v === false ? 'falsch' : String(v));
+
+// Green check shown in list rows once an exercise/drill was completed.
+export function DoneBadge({ entry }) {
+  if (!entry) return null;
+  return (
+    <span className="b11-done-badge" title={`Erledigt · bestes Ergebnis ${entry.score}/${entry.total}`}>
+      <Check size={13} strokeWidth={3} />
+      <span>Erledigt{entry.total ? ` · ${entry.score}/${entry.total}` : ''}</span>
+    </span>
+  );
+}
 
 export function TtsButton({ text, rate = 0.9, label }) {
   if (!text) return null;
@@ -58,7 +70,7 @@ function LektionChips({ value, onChange }) {
 
 // ── Generic drill player: gap_fill / choose_form / true_false / matching /
 //    ordering / sentence_tiles / fix_mistake ─────────────────────────────
-export function DrillPlayer({ title, items, onClose }) {
+export function DrillPlayer({ title, items, onClose, onComplete }) {
   const [seed, setSeed] = useState(0);
   const [idx, setIdx] = useState(0);
   const [score, setScore] = useState(0);
@@ -105,7 +117,7 @@ export function DrillPlayer({ title, items, onClose }) {
     if (ok) setScore((s) => s + 1);
   };
   const next = () => {
-    if (idx + 1 >= items.length) { setDone(true); return; }
+    if (idx + 1 >= items.length) { setDone(true); onComplete?.(score, items.length); return; }
     setIdx(idx + 1); resetItem();
   };
   const canCheck =
@@ -135,6 +147,7 @@ export function DrillPlayer({ title, items, onClose }) {
       {done ? (
         <div className="b11-done">
           <strong>{score} / {items.length} richtig</strong>
+          {onComplete && <p className="b11-saved-note"><Check size={15} strokeWidth={3} /> Als erledigt gespeichert</p>}
           <p>{score === items.length ? 'Perfekt — alles richtig!' : score >= items.length * 0.7 ? 'Stark! Fast alles sitzt.' : 'Gut geübt — noch eine Runde macht es sicherer.'}</p>
           <div className="b11-actions">
             <button type="button" className="btn dark" onClick={restart}><RotateCcw size={16} /> Nochmal</button>
@@ -261,22 +274,26 @@ function RuleBook({ rule }) {
   );
 }
 
-function GrammarSection({ points, lektion }) {
+function GrammarSection({ points, lektion, doneMap, markDone }) {
   const [openId, setOpenId] = useState(null);
   const [drillId, setDrillId] = useState(null);
   const list = points.filter((p) => !lektion || p.lektion === lektion);
+  const doneCount = countB11Done(doneMap, list.map((p) => `grammar:${p.id}`));
   return (
+    <>
+      <p className="b11-section-note">{doneCount} von {list.length} Grammatik-Trainings erledigt.</p>
     <div className="b11-list">
       {list.map((p) => {
         const open = openId === p.id;
         return (
-          <article key={p.id} className={`b11-card ${open ? 'open' : ''}`}>
+          <article key={p.id} className={`b11-card ${open ? 'open' : ''} ${doneMap?.[`grammar:${p.id}`] ? 'is-done' : ''}`}>
             <button type="button" className="b11-card-head" onClick={() => setOpenId(open ? null : p.id)} aria-expanded={open}>
               <span className="b11-lek-badge">L{p.lektion}</span>
               <span className="b11-card-titles">
                 <strong>{p.title_de}</strong>
                 <small dir="rtl" lang="fa">{p.title_fa}</small>
               </span>
+              <DoneBadge entry={doneMap?.[`grammar:${p.id}`]} />
               <span className="b11-count">{p.drill_seeds?.length || 0} Übungen</span>
               <ChevronDown size={18} className="b11-chevron" />
             </button>
@@ -300,7 +317,7 @@ function GrammarSection({ points, lektion }) {
                 ))}
                 {p.note && <p className="b11-note">{p.note}</p>}
                 {drillId === p.id
-                  ? <DrillPlayer title={p.title_de} items={p.drill_seeds || []} onClose={() => setDrillId(null)} />
+                  ? <DrillPlayer title={p.title_de} items={p.drill_seeds || []} onClose={() => setDrillId(null)} onComplete={(score, total) => markDone(`grammar:${p.id}`, score, total)} />
                   : <button type="button" className="btn dark b11-start" onClick={() => setDrillId(p.id)}>
                       <Play size={16} /> Training starten ({p.drill_seeds?.length || 0})
                     </button>}
@@ -311,34 +328,36 @@ function GrammarSection({ points, lektion }) {
       })}
       {!list.length && <div className="b11-empty">Keine Grammatik für diese Lektion.</div>}
     </div>
+    </>
   );
 }
 
 // ── Exercises ─────────────────────────────────────────────────────────────
-function ExercisesSection({ exercises, lektion }) {
+function ExercisesSection({ exercises, lektion, doneMap, markDone }) {
   const [openId, setOpenId] = useState(null);
   const list = exercises.filter((e) => !lektion || e.lektion === lektion);
   const totalItems = list.reduce((n, e) => n + (e.items?.length || 0), 0);
   const playable = (e) => (e.items || []).filter((i) => i.answer != null);
   return (
     <>
-      <p className="b11-section-note">{list.length} Arbeitsbuch-Übungen · {totalItems} Aufgaben. Antworten sind aus dem Buch abgeleitet (kein Lösungsschlüssel im Buch). 10 Aufgaben brauchen die Buch-Audio-CD und sind hier nicht spielbar — ihre Antworten stehen nicht im Buch.</p>
+      <p className="b11-section-note">{countB11Done(doneMap, list.map((e) => `exercise:${e.id}`))} von {list.length} Übungen erledigt. {list.length} Arbeitsbuch-Übungen · {totalItems} Aufgaben. Antworten sind aus dem Buch abgeleitet (kein Lösungsschlüssel im Buch). 10 Aufgaben brauchen die Buch-Audio-CD und sind hier nicht spielbar — ihre Antworten stehen nicht im Buch.</p>
       <div className="b11-list">
         {list.map((e) => (
-          <article key={e.id} className={`b11-card ${openId === e.id ? 'open' : ''}`}>
+          <article key={e.id} className={`b11-card ${openId === e.id ? 'open' : ''} ${doneMap?.[`exercise:${e.id}`] ? 'is-done' : ''}`}>
             <button type="button" className="b11-card-head" onClick={() => setOpenId(openId === e.id ? null : e.id)} aria-expanded={openId === e.id}>
               <span className="b11-lek-badge">L{e.lektion}</span>
               <span className="b11-card-titles">
                 <strong>{e.title_de}</strong>
                 <small>{e.pattern}{e.vocab_theme ? ` · ${e.vocab_theme}` : ''}</small>
               </span>
+              <DoneBadge entry={doneMap?.[`exercise:${e.id}`]} />
               <span className="b11-count">{playable(e).length} Aufgaben</span>
               <ChevronDown size={18} className="b11-chevron" />
             </button>
             {openId === e.id && (
               <div className="b11-card-body">
                 {playable(e).length
-                  ? <DrillPlayer title={e.title_de} items={playable(e)} onClose={() => setOpenId(null)} />
+                  ? <DrillPlayer title={e.title_de} items={playable(e)} onClose={() => setOpenId(null)} onComplete={(score, total) => markDone(`exercise:${e.id}`, score, total)} />
                   : <p className="b11-honest">Diese Übung ist nur mit der Buch-Audio-CD lösbar — Antwort nicht im Buch gedruckt.</p>}
               </div>
             )}
@@ -392,7 +411,7 @@ function RedemittelSection({ phrases, lektion }) {
 }
 
 // ── Hören ─────────────────────────────────────────────────────────────────
-function ListeningSection({ tasks, lektion }) {
+function ListeningSection({ tasks, lektion, doneMap, markDone }) {
   const [openIdx, setOpenIdx] = useState(null);
   const list = tasks.map((t, i) => ({ ...t, _i: i })).filter((t) => !lektion || t.lektion === lektion);
   return (
@@ -402,19 +421,21 @@ function ListeningSection({ tasks, lektion }) {
         Wo Antworten aus dem gedruckten Buch ableitbar sind, kannst du sie hier prüfen.
         Reine CD-Aufgaben zeigen ehrlich nur die Fragen: Im Buch gibt es kein Transkript
         und keinen Antwortschlüssel, wir erfinden keine Antworten.
+        {' '}{countB11Done(doneMap, list.map((t) => `listening:${t._i}`))} von {list.length} erledigt.
       </p>
       <div className="b11-list">
         {list.map((t) => {
           const open = openIdx === t._i;
           const answerable = (t.questions || []).filter((q) => q.answer != null);
           return (
-            <article key={t._i} className={`b11-card ${open ? 'open' : ''}`}>
+            <article key={t._i} className={`b11-card ${open ? 'open' : ''} ${doneMap?.[`listening:${t._i}`] ? 'is-done' : ''}`}>
               <button type="button" className="b11-card-head" onClick={() => setOpenIdx(open ? null : t._i)} aria-expanded={open}>
                 <span className="b11-lek-badge">L{t.lektion}</span>
                 <span className="b11-card-titles">
                   <strong>{t.title}</strong>
                   <small>{t.transcript ? 'Mit Text + Audio (TTS)' : (t.questions || []).some((q) => q.answer != null) ? 'Fragen mit prüfbaren Antworten' : 'Buch-Audio nötig · kein Transkript im Buch'}</small>
                 </span>
+                <DoneBadge entry={doneMap?.[`listening:${t._i}`]} />
                 <span className="b11-count">{t.questions?.length || 0} Fragen</span>
                 <ChevronDown size={18} className="b11-chevron" />
               </button>
@@ -429,11 +450,11 @@ function ListeningSection({ tasks, lektion }) {
                           <TtsButton text={t.transcript} rate={0.65} label="Langsam" />
                         </div>
                       </div>
-                      {answerable.length > 0 && <DrillPlayer title="Fragen zum Text" items={answerable} />}
+                      {answerable.length > 0 && <DrillPlayer title="Fragen zum Text" items={answerable} onComplete={(score, total) => markDone(`listening:${t._i}`, score, total)} />}
                     </>
                   ) : (
                     <>
-                      {answerable.length > 0 && <DrillPlayer title="Fragen prüfen" items={answerable} />}
+                      {answerable.length > 0 && <DrillPlayer title="Fragen prüfen" items={answerable} onComplete={(score, total) => markDone(`listening:${t._i}`, score, total)} />}
                       {(t.questions || []).some((q) => q.answer == null) && (
                         <>
                           <p className="b11-honest">
@@ -570,7 +591,7 @@ function ShadowChunks({ chunks, lektion }) {
   );
 }
 
-function Dictogloss({ items, lektion }) {
+function Dictogloss({ items, lektion, doneMap, markDone }) {
   const list = items.filter((d) => !lektion || d.lektion === lektion);
   const [sel, setSel] = useState(0);
   const [typed, setTyped] = useState('');
@@ -589,6 +610,7 @@ function Dictogloss({ items, lektion }) {
       return { w, ok: false };
     });
     setResult({ marked, hit, total: want.length });
+    markDone?.(`dictogloss:${item.lektion}:${item.title}`, hit, want.length);
   };
   return (
     <div className="b11-extra-block">
@@ -597,7 +619,7 @@ function Dictogloss({ items, lektion }) {
       <div className="b11-group-chips">
         {list.map((d, i) => (
           <button key={d.title} className={i === sel ? 'active' : ''} onClick={() => { setSel(i); setTyped(''); setResult(null); }}>
-            L{d.lektion}: {d.title.replace(/\s*\(.*\)$/, '')}
+            {doneMap?.[`dictogloss:${d.lektion}:${d.title}`] ? '✓ ' : ''}L{d.lektion}: {d.title.replace(/\s*\(.*\)$/, '')}
           </button>
         ))}
       </div>
@@ -648,7 +670,7 @@ function GradedReading({ items, lektion }) {
   );
 }
 
-function ExtrasSection({ extras, lektion }) {
+function ExtrasSection({ extras, lektion, doneMap, markDone }) {
   const [sub, setSub] = useState('pairs');
   const subs = [
     { id: 'pairs', label: 'Minimalpaare' },
@@ -663,7 +685,7 @@ function ExtrasSection({ extras, lektion }) {
       </div>
       {sub === 'pairs' && <MinimalPairs pairs={extras.minimal_pairs || []} lektion={lektion} />}
       {sub === 'shadow' && <ShadowChunks chunks={extras.shadow_chunks || []} lektion={lektion} />}
-      {sub === 'dictogloss' && <Dictogloss items={extras.dictogloss || []} lektion={lektion} />}
+      {sub === 'dictogloss' && <Dictogloss items={extras.dictogloss || []} lektion={lektion} doneMap={doneMap} markDone={markDone} />}
       {sub === 'reading' && <GradedReading items={extras.graded_reading || []} lektion={lektion} />}
     </>
   );
@@ -675,6 +697,14 @@ export default function B11Tab() {
   const [lektion, setLektion] = useState(0);
   const [data, setData] = useState(null);
   const [error, setError] = useState(null);
+  const [doneMap, setDoneMap] = useState(() => loadB11Done());
+  const markDone = (id, score, total) => {
+    setDoneMap((prev) => {
+      const nextMap = recordB11Done(prev, id, score, total);
+      saveB11Done(nextMap);
+      return nextMap;
+    });
+  };
 
   useEffect(() => {
     let alive = true;
@@ -713,6 +743,7 @@ export default function B11Tab() {
             <span><b>{data.exercises.reduce((n, e) => n + (e.items?.length || 0), 0)}</b> Aufgaben</span>
             <span><b>{data.phrases.length}</b> Redemittel</span>
             <span><b>{data.listening.length}</b> Hören</span>
+            <span><b>✓ {Object.keys(doneMap).length}</b> erledigt</span>
           </div>
         )}
       </div>
@@ -729,11 +760,11 @@ export default function B11Tab() {
 
       {error && <div className="b11-empty">Inhalte konnten nicht geladen werden. Bitte App neu laden.</div>}
       {!data && !error && <div className="b11-empty">B1.1-Inhalte werden geladen …</div>}
-      {data && section === 'grammar' && <GrammarSection points={data.grammar} lektion={lektion} />}
-      {data && section === 'exercises' && <ExercisesSection exercises={data.exercises} lektion={lektion} />}
+      {data && section === 'grammar' && <GrammarSection points={data.grammar} lektion={lektion} doneMap={doneMap} markDone={markDone} />}
+      {data && section === 'exercises' && <ExercisesSection exercises={data.exercises} lektion={lektion} doneMap={doneMap} markDone={markDone} />}
       {data && section === 'redemittel' && <RedemittelSection phrases={data.phrases} lektion={lektion} />}
-      {data && section === 'listening' && <ListeningSection tasks={data.listening} lektion={lektion} />}
-      {data && section === 'extras' && <ExtrasSection extras={data.extras} lektion={lektion} />}
+      {data && section === 'listening' && <ListeningSection tasks={data.listening} lektion={lektion} doneMap={doneMap} markDone={markDone} />}
+      {data && section === 'extras' && <ExtrasSection extras={data.extras} lektion={lektion} doneMap={doneMap} markDone={markDone} />}
     </div>
   );
 }
