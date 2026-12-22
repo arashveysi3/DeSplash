@@ -6,8 +6,8 @@ const NAV_ITEMS = [
   { id: 'home', label: 'Heute', icon: 'home' },
   { id: 'study', label: 'Lernen', icon: 'cards' },
   { id: 'quiz', label: 'Quiz', icon: 'quiz' },
-  { id: 'exam', label: 'Prüfung', icon: 'exam' },
   { id: 'b11', label: 'B1.1 Studio', icon: 'book' },
+  { id: 'exam', label: 'Prüfung', icon: 'exam' },
 ];
 
 const TOOL_ITEMS = [
@@ -17,7 +17,7 @@ const TOOL_ITEMS = [
   { id: 'board', label: 'Rangliste', icon: 'board' },
 ];
 
-const MORE_SCREENS = ['more', 'search', 'weak', 'board', 'books', 'profile', 'settings', 'admin', 'b11'];
+const MORE_SCREENS = ['more', 'search', 'weak', 'board', 'books', 'profile', 'settings', 'admin', 'streak'];
 const fmt = (n) => (Number(n) || 0).toLocaleString('de-DE');
 
 export function Brand({ compact = false }) {
@@ -189,11 +189,12 @@ export function MobileHeader({ scope, go, stats, authUser, username, onAdd, onLo
 }
 
 export function BottomNav({ activeKey, go, dueCount }) {
+  const byId = (id) => NAV_ITEMS.find((item) => item.id === id);
   const items = [
-    NAV_ITEMS[0],
-    NAV_ITEMS[1],
-    NAV_ITEMS[2],
-    TOOL_ITEMS[0],
+    byId('home'),
+    byId('study'),
+    byId('quiz'),
+    byId('b11'),
     { id: 'more', label: 'Mehr', icon: 'more' },
   ];
   return (

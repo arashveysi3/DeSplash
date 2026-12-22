@@ -92,6 +92,18 @@ export default function HomeTab({
         </button>
       </section>
 
+      <button className="activity-card b11-home-card" onClick={() => go('b11')}>
+        <span className="activity-kicker">NEU · MENSCHEN B1.1</span>
+        <div className="activity-symbol">
+          <Icon name="book" size={28} />
+        </div>
+        <h3>B1.1 Studio</h3>
+        <p>Grammatik, Übungen, Redemittel und Hören — alles aus dem Arbeitsbuch, Lektion für Lektion.</p>
+        <span className="activity-action">
+          Studio öffnen <Icon name="arrow" size={18} />
+        </span>
+      </button>
+
       <section className="momentum">
         <div className="section-heading">
           <div>
