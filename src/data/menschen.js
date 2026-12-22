@@ -124,6 +124,10 @@ const ID_BASE = {
   // per-Lektion appends happen — db.js migrates A2.1 progress via lexical keys.
   'a2.1': 70001,
   // B1.1 added 2026-12-14: 914 words (90001-90914), above A2.1's range.
+  // Arbeitsbuch Lernwortschatz merge 2026-12-22: +239 words carry explicit
+  // ids 90915-91153 in the JSON and do NOT consume this counter, so every
+  // original word keeps its exact id even though new words sit in their
+  // own Lektion lists.
   'b1.1': 90001,
 };
 const idCounters = {
@@ -165,7 +169,7 @@ for (const book of BOOKS) {
       const canonicalLesson = w.canonicalLesson || lektion;
       const appearsInLessons = w.appearsInLessons || [lektion];
       ALL_MENSCHEN_WORDS.push({
-        id: idCounters[book.id]++,
+        id: w.id ?? idCounters[book.id]++,
         german,
         fullGerman,
         english: w.meaning_en,
@@ -186,6 +190,8 @@ for (const book of BOOKS) {
         appearsInLessons,
         page: w.page || '',
         type: w.type || '',
+        variant: w.variant || null,
+        source: w.source || '',
         isCustom: 0,
       });
     }

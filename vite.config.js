@@ -474,6 +474,9 @@ export default defineConfig({
       },
       workbox: {
         globPatterns: ['**/*.{js,css,html,json,svg,png,woff,woff2}'],
+        // Main chunk passed Workbox's 2 MiB default when B1.1 grew to
+        // 1,153 words (2026-12-22); precaching it is the offline-first point.
+        maximumFileSizeToCacheInBytes: 4 * 1024 * 1024,
         navigateFallbackDenylist: [/^\/api\//],
         runtimeCaching: [
           { urlPattern: /^\/api\/.*/i, handler: 'NetworkOnly' },

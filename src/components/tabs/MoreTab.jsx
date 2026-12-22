@@ -4,6 +4,7 @@ import { lekLabel } from '../../utils/scope.js';
 const fmt = (n) => (Number(n) || 0).toLocaleString('de-DE');
 
 const TOOLS = [
+  { id: 'b11', label: 'B1.1 Studio', icon: 'book', cls: 'b11' },
   { id: 'streak', label: 'Streak', icon: 'flame', cls: 'streak' },
   { id: 'search', label: 'Suche', icon: 'search', cls: 'search' },
   { id: 'weak', label: 'Fehlerbank', icon: 'weak', cls: 'weak' },
@@ -23,6 +24,7 @@ export default function MoreTab({
   go,
 }) {
   const notes = {
+    b11: 'Grammatik, Übungen, Redemittel, Hören',
     streak: `${fmt(stats.streak)} Tage aktiv`,
     search: `${fmt(totalWords)} Wörter durchsuchbar`,
     weak: weakCount > 0 ? `${fmt(weakCount)} Wörter warten` : 'Alles geübt',

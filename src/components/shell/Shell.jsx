@@ -7,6 +7,7 @@ const NAV_ITEMS = [
   { id: 'study', label: 'Lernen', icon: 'cards' },
   { id: 'quiz', label: 'Quiz', icon: 'quiz' },
   { id: 'exam', label: 'Prüfung', icon: 'exam' },
+  { id: 'b11', label: 'B1.1 Studio', icon: 'book' },
 ];
 
 const TOOL_ITEMS = [
@@ -16,7 +17,7 @@ const TOOL_ITEMS = [
   { id: 'board', label: 'Rangliste', icon: 'board' },
 ];
 
-const MORE_SCREENS = ['more', 'search', 'weak', 'board', 'books', 'profile', 'settings', 'admin'];
+const MORE_SCREENS = ['more', 'search', 'weak', 'board', 'books', 'profile', 'settings', 'admin', 'b11'];
 const fmt = (n) => (Number(n) || 0).toLocaleString('de-DE');
 
 export function Brand({ compact = false }) {

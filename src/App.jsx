@@ -1,4 +1,4 @@
-import { useEffect, useState, useMemo, useRef, useCallback } from 'react';
+import { useEffect, useState, useMemo, useRef, useCallback, lazy, Suspense } from 'react';
 import { db, initDB, getStats, COMPETITORS, getAllWords, addCustomWord, deleteCustomWord, fetchOnlineLeaderboard, submitOnlineScore, deleteOnlineScore, resetOnlineBoard, recordQuizAttempts, getQuizAttempts, recordLearningActivity, applyLearningXp, mergeServerStreak } from './db';
 import { signup, login, fetchMe, logout, fetchUsers, deleteUser, fetchProgress, saveProgress, saveProgressOne, fetchStatsOnline, saveStatsOnline, submitStreakActivity, fetchStreakState } from './auth';
 import { getMilestoneForStreak } from './utils/streak.js';
@@ -30,6 +30,7 @@ import WeakTab from './components/tabs/WeakTab.jsx';
 import BoardTab from './components/tabs/BoardTab.jsx';
 import ProfileTab from './components/tabs/ProfileTab.jsx';
 import AdminTab from './components/tabs/AdminTab.jsx';
+const B11Tab = lazy(() => import('./components/tabs/B11Tab.jsx'));
 import { speakGerman, primeSpeech } from './utils/speak.js';
 import { playCorrect, playIncorrect, playPackComplete, playQuizComplete, playGameWin, playGameOver, playMatchPair, playXp, playStreak, playTap, primeAudio } from './utils/sounds.js';
 
@@ -2279,6 +2280,11 @@ export default function App() {
           )}
           {activeKey === 'exam' && (
               <ExamTab examStarted={examStarted} examQuestions={examQuestions} examIdx={examIdx} examPicks={examPicks} examResult={examResult} examBest={examBest} examMode={examMode} examBook={examBook} examFinishing={examFinishing} onStartExam={startExam} onExamBook={setExamBook} onExamPick={handleExamPick} onExamNav={handleExamNav} onRetakeExam={retakeExam} onExitExam={exitExam} onPracticeWeak={() => setActiveKey('weak')} onGoToBooks={() => setActiveKey('books')} />
+          )}
+          {activeKey === 'b11' && (
+            <Suspense fallback={<div className="page"><p>B1.1 Studio wird geladen …</p></div>}>
+              <B11Tab />
+            </Suspense>
           )}
           {activeKey === 'streak' && (
               <StreakTab authToken={authToken} refreshKey={streakRefreshKey} pendingCelebration={pendingCelebration} onCelebrationSeen={() => setPendingCelebration(null)} />

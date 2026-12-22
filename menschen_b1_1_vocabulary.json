@@ -1,27 +1,27 @@
 {
   "metadata": {
-    "book": "Menschen B1.1 Kursbuch",
+    "book": "Menschen B1.1 Kursbuch + Arbeitsbuch",
     "publisher": "Hueber Verlag",
     "levels": "Lektion 1-12",
-    "total_words": 914,
+    "total_words": 1153,
     "total_raw_occurrences": 966,
     "duplicates_removed": 52,
     "generated_from": "Arash's purchased Menschen B1.1 Kursbuch PDF (visual inspection of page images)",
     "lesson_counts_canonical": {
-      "Lektion 1": 67,
-      "Lektion 2": 85,
-      "Lektion 3": 89,
-      "Lektion 4": 68,
-      "Lektion 5": 76,
-      "Lektion 6": 89,
-      "Lektion 7": 71,
-      "Lektion 8": 77,
-      "Lektion 9": 75,
-      "Lektion 10": 74,
-      "Lektion 11": 70,
-      "Lektion 12": 73
+      "Lektion 1": 79,
+      "Lektion 2": 101,
+      "Lektion 3": 118,
+      "Lektion 4": 89,
+      "Lektion 5": 92,
+      "Lektion 6": 112,
+      "Lektion 7": 87,
+      "Lektion 8": 91,
+      "Lektion 9": 102,
+      "Lektion 10": 91,
+      "Lektion 11": 93,
+      "Lektion 12": 98
     },
-    "note": "Words extracted from Bildlexikon strips and lesson texts only; exercise-instruction/question words excluded. Canonical deduplicated, appearsInLessons preserved. Example sentences written for DeSplash.",
+    "note": "Words extracted from Bildlexikon strips and lesson texts only; exercise-instruction/question words excluded. Canonical deduplicated, appearsInLessons preserved. Example sentences written for DeSplash. Arbeitsbuch Lernwortschatz merged 2026-12-22: +239 entries (IDs 90915-91153, explicit id field; original 914 keep IDs 90001-90914), AT/CH variants tagged in variant field. die Kosten marked (Pl.), der Monitor plural corrected to Monitoren (auch Monitore) per Arbeitsbuch.",
     "isbn": ""
   },
   "lektionen": {
@@ -1101,6 +1101,217 @@
           "page": "PDF p. 5 / Book p. 12",
           "type": "verb",
           "source": "text"
+        },
+        {
+          "id": 90915,
+          "german": "das Abenteuer",
+          "article": "das",
+          "gender": "neutral",
+          "plural": "die Abenteuer",
+          "meaning_en": "adventure",
+          "meaning_fa": "ماجراجویی",
+          "example": "Die Reise war ein großes Abenteuer.",
+          "canonicalLesson": "Lektion 1",
+          "appearsInLessons": [
+            "Lektion 1"
+          ],
+          "page": "Arbeitsbuch p. 11 / PDF p. 7",
+          "type": "noun",
+          "source": "arbeitsbuch-lernwortschatz"
+        },
+        {
+          "id": 90916,
+          "german": "die Dame",
+          "article": "die",
+          "gender": "feminin",
+          "plural": "die Damen",
+          "meaning_en": "lady",
+          "meaning_fa": "خانم",
+          "example": "Die Dame ist freundlich.",
+          "canonicalLesson": "Lektion 1",
+          "appearsInLessons": [
+            "Lektion 1"
+          ],
+          "page": "Arbeitsbuch p. 11 / PDF p. 7",
+          "type": "noun",
+          "source": "arbeitsbuch-lernwortschatz"
+        },
+        {
+          "id": 90917,
+          "german": "diesmal",
+          "article": null,
+          "gender": null,
+          "plural": null,
+          "meaning_en": "this time",
+          "meaning_fa": "این بار",
+          "example": "Diesmal komme ich mit.",
+          "canonicalLesson": "Lektion 1",
+          "appearsInLessons": [
+            "Lektion 1"
+          ],
+          "page": "Arbeitsbuch p. 11 / PDF p. 7",
+          "type": "adverb",
+          "source": "arbeitsbuch-lernwortschatz"
+        },
+        {
+          "id": 90918,
+          "german": "ebenso",
+          "article": null,
+          "gender": null,
+          "plural": null,
+          "meaning_en": "likewise, just as",
+          "meaning_fa": "همچنین، به همان اندازه",
+          "example": "Sie ist ebenso ordentlich.",
+          "canonicalLesson": "Lektion 1",
+          "appearsInLessons": [
+            "Lektion 1"
+          ],
+          "page": "Arbeitsbuch p. 11 / PDF p. 7",
+          "type": "adverb",
+          "source": "arbeitsbuch-lernwortschatz"
+        },
+        {
+          "id": 90919,
+          "german": "einschlafen",
+          "article": null,
+          "gender": null,
+          "plural": null,
+          "meaning_en": "to fall asleep",
+          "meaning_fa": "به خواب رفتن",
+          "example": "Das Kind schläft schnell ein.",
+          "canonicalLesson": "Lektion 1",
+          "appearsInLessons": [
+            "Lektion 1"
+          ],
+          "page": "Arbeitsbuch p. 11 / PDF p. 7",
+          "type": "verb",
+          "source": "arbeitsbuch-lernwortschatz",
+          "verb_forms": {
+            "infinitive": "einschlafen",
+            "present": "du schläfst ein, er schläft ein",
+            "perfekt": "ist eingeschlafen",
+            "separable": true
+          }
+        },
+        {
+          "id": 90920,
+          "german": "die Freude",
+          "article": "die",
+          "gender": "feminin",
+          "plural": "die Freuden",
+          "meaning_en": "joy",
+          "meaning_fa": "شادی، خوشحالی",
+          "example": "Die Freude war groß.",
+          "canonicalLesson": "Lektion 1",
+          "appearsInLessons": [
+            "Lektion 1"
+          ],
+          "page": "Arbeitsbuch p. 11 / PDF p. 7",
+          "type": "noun",
+          "source": "arbeitsbuch-lernwortschatz"
+        },
+        {
+          "id": 90921,
+          "german": "gar",
+          "article": null,
+          "gender": null,
+          "plural": null,
+          "meaning_en": "at all (emphasis)",
+          "meaning_fa": "اصلاً (برای تأکید منفی)",
+          "example": "Das ist gar nicht gut.",
+          "canonicalLesson": "Lektion 1",
+          "appearsInLessons": [
+            "Lektion 1"
+          ],
+          "page": "Arbeitsbuch p. 11 / PDF p. 7",
+          "type": "adverb",
+          "source": "arbeitsbuch-lernwortschatz"
+        },
+        {
+          "id": 90922,
+          "german": "gar nicht(s)",
+          "article": null,
+          "gender": null,
+          "plural": null,
+          "meaning_en": "not at all / nothing at all",
+          "meaning_fa": "اصلاً نه / هیچ‌چیز",
+          "example": "Ich weiß gar nichts.",
+          "canonicalLesson": "Lektion 1",
+          "appearsInLessons": [
+            "Lektion 1"
+          ],
+          "page": "Arbeitsbuch p. 11 / PDF p. 7",
+          "type": "phrase",
+          "source": "arbeitsbuch-lernwortschatz"
+        },
+        {
+          "id": 90923,
+          "german": "gescheit",
+          "article": null,
+          "gender": null,
+          "plural": null,
+          "meaning_en": "clever (AT/CH)",
+          "meaning_fa": "باهوش (اتریش/سوئیس)",
+          "example": "Das ist ein gescheites Kind.",
+          "canonicalLesson": "Lektion 1",
+          "appearsInLessons": [
+            "Lektion 1"
+          ],
+          "page": "Arbeitsbuch p. 11 / PDF p. 7",
+          "type": "adjective",
+          "source": "arbeitsbuch-lernwortschatz",
+          "variant": "AT/CH"
+        },
+        {
+          "id": 90924,
+          "german": "möglichst",
+          "article": null,
+          "gender": null,
+          "plural": null,
+          "meaning_en": "as ... as possible",
+          "meaning_fa": "تا حد امکان",
+          "example": "Komm möglichst früh.",
+          "canonicalLesson": "Lektion 1",
+          "appearsInLessons": [
+            "Lektion 1"
+          ],
+          "page": "Arbeitsbuch p. 11 / PDF p. 7",
+          "type": "adverb",
+          "source": "arbeitsbuch-lernwortschatz"
+        },
+        {
+          "id": 90925,
+          "german": "perfekt",
+          "article": null,
+          "gender": null,
+          "plural": null,
+          "meaning_en": "perfect",
+          "meaning_fa": "کامل، بی‌نقص",
+          "example": "Das ist perfekt.",
+          "canonicalLesson": "Lektion 1",
+          "appearsInLessons": [
+            "Lektion 1"
+          ],
+          "page": "Arbeitsbuch p. 11 / PDF p. 7",
+          "type": "adjective",
+          "source": "arbeitsbuch-lernwortschatz"
+        },
+        {
+          "id": 90926,
+          "german": "schwierig",
+          "article": null,
+          "gender": null,
+          "plural": null,
+          "meaning_en": "difficult",
+          "meaning_fa": "دشوار، سخت",
+          "example": "Die Aufgabe ist schwierig.",
+          "canonicalLesson": "Lektion 1",
+          "appearsInLessons": [
+            "Lektion 1"
+          ],
+          "page": "Arbeitsbuch p. 11 / PDF p. 7",
+          "type": "adjective",
+          "source": "arbeitsbuch-lernwortschatz"
         }
       ]
     },
@@ -2468,6 +2679,300 @@
           "page": "PDF p. 9 / Book p. 16",
           "type": "verb",
           "source": "text"
+        },
+        {
+          "id": 90927,
+          "german": "das Betriebs-/Arbeitsklima",
+          "article": "das",
+          "gender": "neutral",
+          "plural": null,
+          "meaning_en": "working atmosphere",
+          "meaning_fa": "فضای کاری",
+          "example": "Das Arbeitsklima ist freundlich.",
+          "canonicalLesson": "Lektion 2",
+          "appearsInLessons": [
+            "Lektion 2"
+          ],
+          "page": "Arbeitsbuch p. 17 / PDF p. 13",
+          "type": "noun",
+          "source": "arbeitsbuch-lernwortschatz"
+        },
+        {
+          "id": 90928,
+          "german": "der Erzieher",
+          "article": "der",
+          "gender": "maskulin",
+          "plural": "die Erzieher",
+          "meaning_en": "nursery teacher, educator",
+          "meaning_fa": "مربی کودک",
+          "example": "Der Erzieher spielt mit den Kindern.",
+          "canonicalLesson": "Lektion 2",
+          "appearsInLessons": [
+            "Lektion 2"
+          ],
+          "page": "Arbeitsbuch p. 17 / PDF p. 13",
+          "type": "noun",
+          "source": "arbeitsbuch-lernwortschatz"
+        },
+        {
+          "id": 90929,
+          "german": "führen",
+          "article": null,
+          "gender": null,
+          "plural": null,
+          "meaning_en": "to lead, guide",
+          "meaning_fa": "هدایت کردن، راهنمایی کردن",
+          "example": "Sie führt uns durch die Schule.",
+          "canonicalLesson": "Lektion 2",
+          "appearsInLessons": [
+            "Lektion 2"
+          ],
+          "page": "Arbeitsbuch p. 17 / PDF p. 13",
+          "type": "verb",
+          "source": "arbeitsbuch-lernwortschatz",
+          "verb_forms": {
+            "infinitive": "führen",
+            "perfekt": "hat geführt"
+          }
+        },
+        {
+          "id": 90930,
+          "german": "der Held",
+          "article": "der",
+          "gender": "maskulin",
+          "plural": "die Helden",
+          "meaning_en": "hero",
+          "meaning_fa": "قهرمان",
+          "example": "Er ist ein Held.",
+          "canonicalLesson": "Lektion 2",
+          "appearsInLessons": [
+            "Lektion 2"
+          ],
+          "page": "Arbeitsbuch p. 17 / PDF p. 13",
+          "type": "noun",
+          "source": "arbeitsbuch-lernwortschatz"
+        },
+        {
+          "id": 90931,
+          "german": "herzig",
+          "article": null,
+          "gender": null,
+          "plural": null,
+          "meaning_en": "cute (AT/CH)",
+          "meaning_fa": "ناز و دوست‌داشتنی (اتریش/سوئیس)",
+          "example": "Das Kind ist herzig.",
+          "canonicalLesson": "Lektion 2",
+          "appearsInLessons": [
+            "Lektion 2"
+          ],
+          "page": "Arbeitsbuch p. 17 / PDF p. 13",
+          "type": "adjective",
+          "source": "arbeitsbuch-lernwortschatz",
+          "variant": "AT/CH"
+        },
+        {
+          "id": 90932,
+          "german": "das Klima",
+          "article": "das",
+          "gender": "neutral",
+          "plural": null,
+          "meaning_en": "climate; atmosphere",
+          "meaning_fa": "آب‌وهوا؛ فضا",
+          "example": "Das Klima ist gut.",
+          "canonicalLesson": "Lektion 2",
+          "appearsInLessons": [
+            "Lektion 2"
+          ],
+          "page": "Arbeitsbuch p. 17 / PDF p. 13",
+          "type": "noun",
+          "source": "arbeitsbuch-lernwortschatz"
+        },
+        {
+          "id": 90933,
+          "german": "komisch",
+          "article": null,
+          "gender": null,
+          "plural": null,
+          "meaning_en": "strange (AT/CH)",
+          "meaning_fa": "عجیب (اتریش/سوئیس)",
+          "example": "Das ist komisch.",
+          "canonicalLesson": "Lektion 2",
+          "appearsInLessons": [
+            "Lektion 2"
+          ],
+          "page": "Arbeitsbuch p. 17 / PDF p. 13",
+          "type": "adjective",
+          "source": "arbeitsbuch-lernwortschatz",
+          "variant": "AT/CH"
+        },
+        {
+          "id": 90934,
+          "german": "der Lehrling",
+          "article": "der",
+          "gender": "maskulin",
+          "plural": "die Lehrlinge",
+          "meaning_en": "apprentice (AT)",
+          "meaning_fa": "کارآموز (اتریش)",
+          "example": "Der Lehrling lernt viel.",
+          "canonicalLesson": "Lektion 2",
+          "appearsInLessons": [
+            "Lektion 2"
+          ],
+          "page": "Arbeitsbuch p. 17 / PDF p. 13",
+          "type": "noun",
+          "source": "arbeitsbuch-lernwortschatz",
+          "variant": "AT"
+        },
+        {
+          "id": 90935,
+          "german": "der Lehrling / die Lehrtochter",
+          "article": "der/die",
+          "gender": null,
+          "plural": "die Lehrlinge / die Lehrtöchter (?)",
+          "meaning_en": "apprentice (CH)",
+          "meaning_fa": "کارآموز (سوئیس)",
+          "example": "Die Lehrtochter arbeitet hier.",
+          "canonicalLesson": "Lektion 2",
+          "appearsInLessons": [
+            "Lektion 2"
+          ],
+          "page": "Arbeitsbuch p. 17 / PDF p. 13",
+          "type": "noun",
+          "source": "arbeitsbuch-lernwortschatz",
+          "variant": "CH"
+        },
+        {
+          "id": 90936,
+          "german": "der Leiter",
+          "article": "der",
+          "gender": "maskulin",
+          "plural": "die Leiter",
+          "meaning_en": "head, manager",
+          "meaning_fa": "مدیر، سرپرست",
+          "example": "Der Leiter spricht mit uns.",
+          "canonicalLesson": "Lektion 2",
+          "appearsInLessons": [
+            "Lektion 2"
+          ],
+          "page": "Arbeitsbuch p. 17 / PDF p. 13",
+          "type": "noun",
+          "source": "arbeitsbuch-lernwortschatz"
+        },
+        {
+          "id": 90937,
+          "german": "merkwürdig",
+          "article": null,
+          "gender": null,
+          "plural": null,
+          "meaning_en": "strange",
+          "meaning_fa": "عجیب",
+          "example": "Das ist merkwürdig.",
+          "canonicalLesson": "Lektion 2",
+          "appearsInLessons": [
+            "Lektion 2"
+          ],
+          "page": "Arbeitsbuch p. 17 / PDF p. 13",
+          "type": "adjective",
+          "source": "arbeitsbuch-lernwortschatz"
+        },
+        {
+          "id": 90938,
+          "german": "der Pädagoge",
+          "article": "der",
+          "gender": "maskulin",
+          "plural": "die Pädagogen",
+          "meaning_en": "educator (AT)",
+          "meaning_fa": "مربی (اتریش)",
+          "example": "Der Pädagoge arbeitet im Kindergarten.",
+          "canonicalLesson": "Lektion 2",
+          "appearsInLessons": [
+            "Lektion 2"
+          ],
+          "page": "Arbeitsbuch p. 17 / PDF p. 13",
+          "type": "noun",
+          "source": "arbeitsbuch-lernwortschatz",
+          "variant": "AT"
+        },
+        {
+          "id": 90939,
+          "german": "die Praxis",
+          "article": "die",
+          "gender": "feminin",
+          "plural": null,
+          "meaning_en": "practice",
+          "meaning_fa": "عمل، تجربهٔ عملی",
+          "example": "Praxis ist wichtig.",
+          "canonicalLesson": "Lektion 2",
+          "appearsInLessons": [
+            "Lektion 2"
+          ],
+          "page": "Arbeitsbuch p. 17 / PDF p. 13",
+          "type": "noun",
+          "source": "arbeitsbuch-lernwortschatz"
+        },
+        {
+          "id": 90940,
+          "german": "sich etwas vorstellen",
+          "article": null,
+          "gender": null,
+          "plural": null,
+          "meaning_en": "to imagine something",
+          "meaning_fa": "تصور کردن",
+          "example": "Ich stelle mir den Job vor.",
+          "canonicalLesson": "Lektion 2",
+          "appearsInLessons": [
+            "Lektion 2"
+          ],
+          "page": "Arbeitsbuch p. 17 / PDF p. 13",
+          "type": "verb",
+          "source": "arbeitsbuch-lernwortschatz",
+          "verb_forms": {
+            "infinitive": "sich etwas vorstellen",
+            "perfekt": "hat sich etwas vorgestellt",
+            "separable": true,
+            "reflexive": true
+          },
+          "government": "sich etwas (Akk.)"
+        },
+        {
+          "id": 90941,
+          "german": "die Theorie",
+          "article": "die",
+          "gender": "feminin",
+          "plural": "die Theorien",
+          "meaning_en": "theory",
+          "meaning_fa": "نظریه، تئوری",
+          "example": "Die Theorie ist schwer.",
+          "canonicalLesson": "Lektion 2",
+          "appearsInLessons": [
+            "Lektion 2"
+          ],
+          "page": "Arbeitsbuch p. 17 / PDF p. 13",
+          "type": "noun",
+          "source": "arbeitsbuch-lernwortschatz"
+        },
+        {
+          "id": 90942,
+          "german": "übernehmen (etwas)",
+          "article": null,
+          "gender": null,
+          "plural": null,
+          "meaning_en": "to take on (something)",
+          "meaning_fa": "بر عهده گرفتن",
+          "example": "Sie übernimmt die Aufgabe.",
+          "canonicalLesson": "Lektion 2",
+          "appearsInLessons": [
+            "Lektion 2"
+          ],
+          "page": "Arbeitsbuch p. 17 / PDF p. 13",
+          "type": "verb",
+          "source": "arbeitsbuch-lernwortschatz",
+          "verb_forms": {
+            "infinitive": "übernehmen",
+            "present": "du übernimmst, er übernimmt",
+            "perfekt": "hat etwas übernommen"
+          },
+          "government": "etwas (Akk.)"
         }
       ]
     },
@@ -3090,7 +3595,7 @@
           "german": "die Kosten",
           "article": "die",
           "gender": "feminin",
-          "plural": "die Kosten",
+          "plural": "die Kosten (Pl.)",
           "meaning_en": "costs, expenses",
           "meaning_fa": "هزینه‌ها",
           "example": "Die Kosten für die Wohnung sind zu hoch.",
@@ -3909,6 +4414,521 @@
           "page": "PDF p. 15 / Book p. 22",
           "type": "noun",
           "source": "text"
+        },
+        {
+          "id": 90943,
+          "german": "der Abfallkübel",
+          "article": "der",
+          "gender": "maskulin",
+          "plural": "die Abfallkübel",
+          "meaning_en": "rubbish bin (CH)",
+          "meaning_fa": "سطل زباله (سوئیس)",
+          "example": "Der Abfallkübel ist voll.",
+          "canonicalLesson": "Lektion 3",
+          "appearsInLessons": [
+            "Lektion 3"
+          ],
+          "page": "Arbeitsbuch p. 25 / PDF p. 21",
+          "type": "noun",
+          "source": "arbeitsbuch-lernwortschatz",
+          "variant": "CH"
+        },
+        {
+          "id": 90944,
+          "german": "der Abwart",
+          "article": "der",
+          "gender": "maskulin",
+          "plural": "die Abwarte",
+          "meaning_en": "caretaker (CH)",
+          "meaning_fa": "سرایدار ساختمان (سوئیس)",
+          "example": "Der Abwart hilft uns.",
+          "canonicalLesson": "Lektion 3",
+          "appearsInLessons": [
+            "Lektion 3"
+          ],
+          "page": "Arbeitsbuch p. 25 / PDF p. 21",
+          "type": "noun",
+          "source": "arbeitsbuch-lernwortschatz",
+          "variant": "CH"
+        },
+        {
+          "id": 90945,
+          "german": "der Aufzug",
+          "article": "der",
+          "gender": "maskulin",
+          "plural": "die Aufzüge",
+          "meaning_en": "lift (AT)",
+          "meaning_fa": "آسانسور (اتریش)",
+          "example": "Der Aufzug ist neu.",
+          "canonicalLesson": "Lektion 3",
+          "appearsInLessons": [
+            "Lektion 3"
+          ],
+          "page": "Arbeitsbuch p. 25 / PDF p. 21",
+          "type": "noun",
+          "source": "arbeitsbuch-lernwortschatz",
+          "variant": "AT"
+        },
+        {
+          "id": 90946,
+          "german": "damals",
+          "article": null,
+          "gender": null,
+          "plural": null,
+          "meaning_en": "back then",
+          "meaning_fa": "آن زمان، در گذشته",
+          "example": "Damals war er Student.",
+          "canonicalLesson": "Lektion 3",
+          "appearsInLessons": [
+            "Lektion 3"
+          ],
+          "page": "Arbeitsbuch p. 25 / PDF p. 21",
+          "type": "adverb",
+          "source": "arbeitsbuch-lernwortschatz"
+        },
+        {
+          "id": 90947,
+          "german": "dicht",
+          "article": null,
+          "gender": null,
+          "plural": null,
+          "meaning_en": "dense, densely populated",
+          "meaning_fa": "متراکم، پرجمعیت",
+          "example": "Das Land ist dicht besiedelt.",
+          "canonicalLesson": "Lektion 3",
+          "appearsInLessons": [
+            "Lektion 3"
+          ],
+          "page": "Arbeitsbuch p. 25 / PDF p. 21",
+          "type": "adjective",
+          "source": "arbeitsbuch-lernwortschatz"
+        },
+        {
+          "id": 90948,
+          "german": "das Eigentum",
+          "article": "das",
+          "gender": "neutral",
+          "plural": null,
+          "meaning_en": "property, ownership",
+          "meaning_fa": "مالکیت، دارایی",
+          "example": "Das Haus ist sein Eigentum.",
+          "canonicalLesson": "Lektion 3",
+          "appearsInLessons": [
+            "Lektion 3"
+          ],
+          "page": "Arbeitsbuch p. 25 / PDF p. 21",
+          "type": "noun",
+          "source": "arbeitsbuch-lernwortschatz"
+        },
+        {
+          "id": 90949,
+          "german": "ein/zwei/... Drittel",
+          "article": null,
+          "gender": null,
+          "plural": null,
+          "meaning_en": "one/two/... thirds",
+          "meaning_fa": "یک‌سوم / دو‌سوم و مانند آن",
+          "example": "Zwei Drittel wohnen hier.",
+          "canonicalLesson": "Lektion 3",
+          "appearsInLessons": [
+            "Lektion 3"
+          ],
+          "page": "Arbeitsbuch p. 25 / PDF p. 21",
+          "type": "phrase",
+          "source": "arbeitsbuch-lernwortschatz"
+        },
+        {
+          "id": 90950,
+          "german": "einen Blick werfen",
+          "article": null,
+          "gender": null,
+          "plural": null,
+          "meaning_en": "to take a look",
+          "meaning_fa": "نگاهی انداختن",
+          "example": "Wir werfen einen Blick auf die Fotos.",
+          "canonicalLesson": "Lektion 3",
+          "appearsInLessons": [
+            "Lektion 3"
+          ],
+          "page": "Arbeitsbuch p. 25 / PDF p. 21",
+          "type": "phrase",
+          "source": "arbeitsbuch-lernwortschatz",
+          "verb_forms": {
+            "infinitive": "einen Blick werfen",
+            "perfekt": "hat einen Blick geworfen"
+          }
+        },
+        {
+          "id": 90951,
+          "german": "einsam",
+          "article": null,
+          "gender": null,
+          "plural": null,
+          "meaning_en": "lonely, isolated",
+          "meaning_fa": "تنها، خلوت",
+          "example": "Die Gegend ist einsam.",
+          "canonicalLesson": "Lektion 3",
+          "appearsInLessons": [
+            "Lektion 3"
+          ],
+          "page": "Arbeitsbuch p. 25 / PDF p. 21",
+          "type": "adjective",
+          "source": "arbeitsbuch-lernwortschatz"
+        },
+        {
+          "id": 90952,
+          "german": "der Fotograf",
+          "article": "der",
+          "gender": "maskulin",
+          "plural": "die Fotografen",
+          "meaning_en": "photographer",
+          "meaning_fa": "عکاس",
+          "example": "Der Fotograf macht Fotos.",
+          "canonicalLesson": "Lektion 3",
+          "appearsInLessons": [
+            "Lektion 3"
+          ],
+          "page": "Arbeitsbuch p. 25 / PDF p. 21",
+          "type": "noun",
+          "source": "arbeitsbuch-lernwortschatz"
+        },
+        {
+          "id": 90953,
+          "german": "der Hausbesorger",
+          "article": "der",
+          "gender": "maskulin",
+          "plural": "die Hausbesorger",
+          "meaning_en": "caretaker (AT)",
+          "meaning_fa": "سرایدار ساختمان (اتریش)",
+          "example": "Der Hausbesorger hilft uns.",
+          "canonicalLesson": "Lektion 3",
+          "appearsInLessons": [
+            "Lektion 3"
+          ],
+          "page": "Arbeitsbuch p. 25 / PDF p. 21",
+          "type": "noun",
+          "source": "arbeitsbuch-lernwortschatz",
+          "variant": "AT"
+        },
+        {
+          "id": 90954,
+          "german": "herrschen",
+          "article": null,
+          "gender": null,
+          "plural": null,
+          "meaning_en": "to prevail, reign",
+          "meaning_fa": "حاکم بودن، وجود داشتن (وضعیت)",
+          "example": "Es herrschte Wohnungsmangel.",
+          "canonicalLesson": "Lektion 3",
+          "appearsInLessons": [
+            "Lektion 3"
+          ],
+          "page": "Arbeitsbuch p. 25 / PDF p. 21",
+          "type": "verb",
+          "source": "arbeitsbuch-lernwortschatz",
+          "verb_forms": {
+            "infinitive": "herrschen",
+            "perfekt": "hat geherrscht"
+          }
+        },
+        {
+          "id": 90955,
+          "german": "der Hof",
+          "article": "der",
+          "gender": "maskulin",
+          "plural": "die Höfe",
+          "meaning_en": "courtyard, yard",
+          "meaning_fa": "حیاط",
+          "example": "Die Kinder spielen im Hof.",
+          "canonicalLesson": "Lektion 3",
+          "appearsInLessons": [
+            "Lektion 3"
+          ],
+          "page": "Arbeitsbuch p. 25 / PDF p. 21",
+          "type": "noun",
+          "source": "arbeitsbuch-lernwortschatz"
+        },
+        {
+          "id": 90956,
+          "german": "die Höhe",
+          "article": "die",
+          "gender": "feminin",
+          "plural": null,
+          "meaning_en": "height; amount",
+          "meaning_fa": "ارتفاع؛ مبلغ",
+          "example": "Die Höhe ist wichtig.",
+          "canonicalLesson": "Lektion 3",
+          "appearsInLessons": [
+            "Lektion 3"
+          ],
+          "page": "Arbeitsbuch p. 25 / PDF p. 21",
+          "type": "noun",
+          "source": "arbeitsbuch-lernwortschatz"
+        },
+        {
+          "id": 90957,
+          "german": "inklusive",
+          "article": null,
+          "gender": null,
+          "plural": null,
+          "meaning_en": "including, inclusive",
+          "meaning_fa": "شامل، با احتساب",
+          "example": "Die Miete ist inklusive Nebenkosten.",
+          "canonicalLesson": "Lektion 3",
+          "appearsInLessons": [
+            "Lektion 3"
+          ],
+          "page": "Arbeitsbuch p. 25 / PDF p. 21",
+          "type": "adverb",
+          "source": "arbeitsbuch-lernwortschatz"
+        },
+        {
+          "id": 90958,
+          "german": "das Interview",
+          "article": "das",
+          "gender": "neutral",
+          "plural": "die Interviews",
+          "meaning_en": "interview",
+          "meaning_fa": "مصاحبه",
+          "example": "Das Interview ist interessant.",
+          "canonicalLesson": "Lektion 3",
+          "appearsInLessons": [
+            "Lektion 3"
+          ],
+          "page": "Arbeitsbuch p. 25 / PDF p. 21",
+          "type": "noun",
+          "source": "arbeitsbuch-lernwortschatz"
+        },
+        {
+          "id": 90959,
+          "german": "die Klobürste",
+          "article": "die",
+          "gender": "feminin",
+          "plural": "die Klobürsten",
+          "meaning_en": "toilet brush",
+          "meaning_fa": "برس توالت",
+          "example": "Die Klobürste ist im Bad.",
+          "canonicalLesson": "Lektion 3",
+          "appearsInLessons": [
+            "Lektion 3"
+          ],
+          "page": "Arbeitsbuch p. 25 / PDF p. 21",
+          "type": "noun",
+          "source": "arbeitsbuch-lernwortschatz"
+        },
+        {
+          "id": 90960,
+          "german": "der Mangel",
+          "article": "der",
+          "gender": "maskulin",
+          "plural": null,
+          "meaning_en": "shortage, lack",
+          "meaning_fa": "کمبود",
+          "example": "Es gibt einen Mangel.",
+          "canonicalLesson": "Lektion 3",
+          "appearsInLessons": [
+            "Lektion 3"
+          ],
+          "page": "Arbeitsbuch p. 25 / PDF p. 21",
+          "type": "noun",
+          "source": "arbeitsbuch-lernwortschatz"
+        },
+        {
+          "id": 90961,
+          "german": "die Miete",
+          "article": "die",
+          "gender": "feminin",
+          "plural": "die Mieten",
+          "meaning_en": "rent (CH variant as printed)",
+          "meaning_fa": "اجاره (سوئیس؛ در آلمان هم رایج)",
+          "example": "Die Miete ist hoch.",
+          "canonicalLesson": "Lektion 3",
+          "appearsInLessons": [
+            "Lektion 3"
+          ],
+          "page": "Arbeitsbuch p. 25 / PDF p. 21",
+          "type": "noun",
+          "source": "arbeitsbuch-lernwortschatz",
+          "variant": "CH"
+        },
+        {
+          "id": 90962,
+          "german": "die Miethöhe",
+          "article": "die",
+          "gender": "feminin",
+          "plural": null,
+          "meaning_en": "rent level",
+          "meaning_fa": "مبلغ اجاره",
+          "example": "Die Miethöhe ist hoch.",
+          "canonicalLesson": "Lektion 3",
+          "appearsInLessons": [
+            "Lektion 3"
+          ],
+          "page": "Arbeitsbuch p. 25 / PDF p. 21",
+          "type": "noun",
+          "source": "arbeitsbuch-lernwortschatz"
+        },
+        {
+          "id": 90963,
+          "german": "der Mietzins",
+          "article": "der",
+          "gender": "maskulin",
+          "plural": null,
+          "meaning_en": "rent (AT/CH)",
+          "meaning_fa": "اجاره‌بها (اتریش/سوئیس)",
+          "example": "Der Mietzins ist hoch.",
+          "canonicalLesson": "Lektion 3",
+          "appearsInLessons": [
+            "Lektion 3"
+          ],
+          "page": "Arbeitsbuch p. 25 / PDF p. 21",
+          "type": "noun",
+          "source": "arbeitsbuch-lernwortschatz",
+          "variant": "AT/CH"
+        },
+        {
+          "id": 90964,
+          "german": "der Mistkübel",
+          "article": "der",
+          "gender": "maskulin",
+          "plural": "die Mistkübel",
+          "meaning_en": "rubbish bin (AT)",
+          "meaning_fa": "سطل زباله (اتریش)",
+          "example": "Der Mistkübel ist voll.",
+          "canonicalLesson": "Lektion 3",
+          "appearsInLessons": [
+            "Lektion 3"
+          ],
+          "page": "Arbeitsbuch p. 25 / PDF p. 21",
+          "type": "noun",
+          "source": "arbeitsbuch-lernwortschatz",
+          "variant": "AT"
+        },
+        {
+          "id": 90965,
+          "german": "das Quartier",
+          "article": "das",
+          "gender": "neutral",
+          "plural": "die Quartiere",
+          "meaning_en": "quarter, district; accommodation",
+          "meaning_fa": "محله؛ اقامتگاه",
+          "example": "Das Quartier ist ruhig.",
+          "canonicalLesson": "Lektion 3",
+          "appearsInLessons": [
+            "Lektion 3"
+          ],
+          "page": "Arbeitsbuch p. 25 / PDF p. 21",
+          "type": "noun",
+          "source": "arbeitsbuch-lernwortschatz"
+        },
+        {
+          "id": 90966,
+          "german": "die Rolle",
+          "article": "die",
+          "gender": "feminin",
+          "plural": "die Rollen",
+          "meaning_en": "role",
+          "meaning_fa": "نقش",
+          "example": "Das spielt eine wichtige Rolle.",
+          "canonicalLesson": "Lektion 3",
+          "appearsInLessons": [
+            "Lektion 3"
+          ],
+          "page": "Arbeitsbuch p. 25 / PDF p. 21",
+          "type": "noun",
+          "source": "arbeitsbuch-lernwortschatz"
+        },
+        {
+          "id": 90967,
+          "german": "die Terrasse",
+          "article": "die",
+          "gender": "feminin",
+          "plural": "die Terrassen",
+          "meaning_en": "terrace",
+          "meaning_fa": "تراس",
+          "example": "Die Terrasse ist groß.",
+          "canonicalLesson": "Lektion 3",
+          "appearsInLessons": [
+            "Lektion 3"
+          ],
+          "page": "Arbeitsbuch p. 25 / PDF p. 21",
+          "type": "noun",
+          "source": "arbeitsbuch-lernwortschatz"
+        },
+        {
+          "id": 90968,
+          "german": "unlängst",
+          "article": null,
+          "gender": null,
+          "plural": null,
+          "meaning_en": "recently (AT)",
+          "meaning_fa": "به‌تازگی (اتریش)",
+          "example": "Unlängst war ich dort.",
+          "canonicalLesson": "Lektion 3",
+          "appearsInLessons": [
+            "Lektion 3"
+          ],
+          "page": "Arbeitsbuch p. 25 / PDF p. 21",
+          "type": "adverb",
+          "source": "arbeitsbuch-lernwortschatz",
+          "variant": "AT"
+        },
+        {
+          "id": 90969,
+          "german": "vorhin",
+          "article": null,
+          "gender": null,
+          "plural": null,
+          "meaning_en": "just now, a moment ago",
+          "meaning_fa": "همین چند لحظه پیش",
+          "example": "Vorhin war sie hier.",
+          "canonicalLesson": "Lektion 3",
+          "appearsInLessons": [
+            "Lektion 3"
+          ],
+          "page": "Arbeitsbuch p. 25 / PDF p. 21",
+          "type": "adverb",
+          "source": "arbeitsbuch-lernwortschatz"
+        },
+        {
+          "id": 90970,
+          "german": "die WC-Bürste",
+          "article": "die",
+          "gender": "feminin",
+          "plural": "die WC-Bürsten",
+          "meaning_en": "toilet brush (CH)",
+          "meaning_fa": "برس توالت (سوئیس)",
+          "example": "Die WC-Bürste ist neu.",
+          "canonicalLesson": "Lektion 3",
+          "appearsInLessons": [
+            "Lektion 3"
+          ],
+          "page": "Arbeitsbuch p. 25 / PDF p. 21",
+          "type": "noun",
+          "source": "arbeitsbuch-lernwortschatz",
+          "variant": "CH"
+        },
+        {
+          "id": 90971,
+          "german": "werfen",
+          "article": null,
+          "gender": null,
+          "plural": null,
+          "meaning_en": "to throw",
+          "meaning_fa": "پرتاب کردن",
+          "example": "Er wirft den Ball.",
+          "canonicalLesson": "Lektion 3",
+          "appearsInLessons": [
+            "Lektion 3"
+          ],
+          "page": "Arbeitsbuch p. 25 / PDF p. 21",
+          "type": "verb",
+          "source": "arbeitsbuch-lernwortschatz",
+          "verb_forms": {
+            "infinitive": "werfen",
+            "present": "du wirfst, er wirft",
+            "perfekt": "hat geworfen"
+          }
         }
       ]
     },
@@ -5015,6 +6035,383 @@
           "page": "PDF p. 20 / Book p. 27",
           "type": "noun",
           "source": "text"
+        },
+        {
+          "id": 90972,
+          "german": "am Apparat",
+          "article": null,
+          "gender": null,
+          "plural": null,
+          "meaning_en": "on the phone",
+          "meaning_fa": "پای تلفن",
+          "example": "Frau Maier ist gerade am Apparat.",
+          "canonicalLesson": "Lektion 4",
+          "appearsInLessons": [
+            "Lektion 4"
+          ],
+          "page": "Arbeitsbuch p. 39 / PDF p. 35",
+          "type": "phrase",
+          "source": "arbeitsbuch-lernwortschatz"
+        },
+        {
+          "id": 90973,
+          "german": "außer Haus",
+          "article": null,
+          "gender": null,
+          "plural": null,
+          "meaning_en": "out (not in the office)",
+          "meaning_fa": "بیرون از خانه/محل کار، در دسترس نیست",
+          "example": "Der Kollege ist gerade außer Haus.",
+          "canonicalLesson": "Lektion 4",
+          "appearsInLessons": [
+            "Lektion 4"
+          ],
+          "page": "Arbeitsbuch p. 39 / PDF p. 35",
+          "type": "phrase",
+          "source": "arbeitsbuch-lernwortschatz"
+        },
+        {
+          "id": 90974,
+          "german": "automatisch",
+          "article": null,
+          "gender": null,
+          "plural": null,
+          "meaning_en": "automatic",
+          "meaning_fa": "خودکار",
+          "example": "Das ist eine automatische Ansage.",
+          "canonicalLesson": "Lektion 4",
+          "appearsInLessons": [
+            "Lektion 4"
+          ],
+          "page": "Arbeitsbuch p. 39 / PDF p. 35",
+          "type": "adjective",
+          "source": "arbeitsbuch-lernwortschatz"
+        },
+        {
+          "id": 90975,
+          "german": "die Bedienung",
+          "article": "die",
+          "gender": "feminin",
+          "plural": "die Bedienungen",
+          "meaning_en": "service; operation (of a device)",
+          "meaning_fa": "خدمات؛ نحوهٔ کار با دستگاه",
+          "example": "Die Bedienung der Software ist einfach.",
+          "canonicalLesson": "Lektion 4",
+          "appearsInLessons": [
+            "Lektion 4"
+          ],
+          "page": "Arbeitsbuch p. 39 / PDF p. 35",
+          "type": "noun",
+          "source": "arbeitsbuch-lernwortschatz"
+        },
+        {
+          "id": 90976,
+          "german": "bereit",
+          "article": null,
+          "gender": null,
+          "plural": null,
+          "meaning_en": "ready",
+          "meaning_fa": "آماده",
+          "example": "Halten Sie Ihre Kundennummer bereit.",
+          "canonicalLesson": "Lektion 4",
+          "appearsInLessons": [
+            "Lektion 4"
+          ],
+          "page": "Arbeitsbuch p. 39 / PDF p. 35",
+          "type": "adjective",
+          "source": "arbeitsbuch-lernwortschatz"
+        },
+        {
+          "id": 90977,
+          "german": "bereithalten",
+          "article": null,
+          "gender": null,
+          "plural": null,
+          "meaning_en": "to have ready",
+          "meaning_fa": "آماده نگه داشتن",
+          "example": "Bitte halten Sie Ihre Kundennummer bereit.",
+          "canonicalLesson": "Lektion 4",
+          "appearsInLessons": [
+            "Lektion 4"
+          ],
+          "page": "Arbeitsbuch p. 39 / PDF p. 35",
+          "type": "verb",
+          "source": "arbeitsbuch-lernwortschatz",
+          "verb_forms": {
+            "infinitive": "bereit·halten",
+            "perfect": "hat bereitgehalten",
+            "present": "du hältst bereit, er hält bereit",
+            "separable": true
+          }
+        },
+        {
+          "id": 90978,
+          "german": "blass",
+          "article": null,
+          "gender": null,
+          "plural": null,
+          "meaning_en": "pale, faded",
+          "meaning_fa": "کم‌رنگ، رنگ‌پریده",
+          "example": "Viele Fotos sind zu blass geworden.",
+          "canonicalLesson": "Lektion 4",
+          "appearsInLessons": [
+            "Lektion 4"
+          ],
+          "page": "Arbeitsbuch p. 39 / PDF p. 35",
+          "type": "adjective",
+          "source": "arbeitsbuch-lernwortschatz"
+        },
+        {
+          "id": 90979,
+          "german": "bleich",
+          "article": null,
+          "gender": null,
+          "plural": null,
+          "meaning_en": "pale (Swiss)",
+          "meaning_fa": "رنگ‌پریده (سوئیس)",
+          "example": "In der Schweiz sagt man auch bleich.",
+          "canonicalLesson": "Lektion 4",
+          "appearsInLessons": [
+            "Lektion 4"
+          ],
+          "page": "Arbeitsbuch p. 39 / PDF p. 35",
+          "type": "adjective",
+          "source": "arbeitsbuch-lernwortschatz",
+          "variant": "CH"
+        },
+        {
+          "id": 90980,
+          "german": "das Datum",
+          "article": "das",
+          "gender": "neutral",
+          "plural": null,
+          "meaning_en": "date",
+          "meaning_fa": "تاریخ",
+          "example": "Welches Datum haben wir heute?",
+          "canonicalLesson": "Lektion 4",
+          "appearsInLessons": [
+            "Lektion 4"
+          ],
+          "page": "Arbeitsbuch p. 39 / PDF p. 35",
+          "type": "noun",
+          "source": "arbeitsbuch-lernwortschatz"
+        },
+        {
+          "id": 90981,
+          "german": "die Direktwahl",
+          "article": "die",
+          "gender": "feminin",
+          "plural": "die Direktwahlen",
+          "meaning_en": "direct dial number (Swiss)",
+          "meaning_fa": "شمارهٔ داخلی (سوئیس)",
+          "example": "In der Schweiz sagt man Direktwahl statt Durchwahl.",
+          "canonicalLesson": "Lektion 4",
+          "appearsInLessons": [
+            "Lektion 4"
+          ],
+          "page": "Arbeitsbuch p. 39 / PDF p. 35",
+          "type": "noun",
+          "source": "arbeitsbuch-lernwortschatz",
+          "variant": "CH"
+        },
+        {
+          "id": 90982,
+          "german": "drücken",
+          "article": null,
+          "gender": null,
+          "plural": null,
+          "meaning_en": "to press",
+          "meaning_fa": "فشار دادن (دکمه)",
+          "example": "Frau Appeldorn drückt die „3“.",
+          "canonicalLesson": "Lektion 4",
+          "appearsInLessons": [
+            "Lektion 4"
+          ],
+          "page": "Arbeitsbuch p. 39 / PDF p. 35",
+          "type": "verb",
+          "source": "arbeitsbuch-lernwortschatz",
+          "verb_forms": {
+            "infinitive": "drücken",
+            "perfect": "hat gedrückt"
+          }
+        },
+        {
+          "id": 90983,
+          "german": "enttäuscht sein",
+          "article": null,
+          "gender": null,
+          "plural": null,
+          "meaning_en": "to be disappointed",
+          "meaning_fa": "ناامید بودن",
+          "example": "Ich bin von Ihrem Service enttäuscht.",
+          "canonicalLesson": "Lektion 4",
+          "appearsInLessons": [
+            "Lektion 4"
+          ],
+          "page": "Arbeitsbuch p. 39 / PDF p. 35",
+          "type": "phrase",
+          "source": "arbeitsbuch-lernwortschatz"
+        },
+        {
+          "id": 90984,
+          "german": "-fach (zweifach/dreifach/mehrfach)",
+          "article": null,
+          "gender": null,
+          "plural": null,
+          "meaning_en": "-fold (twofold/threefold/several times)",
+          "meaning_fa": "-برابر، -بار (دوبار/سه‌بار/چندبار)",
+          "example": "Ich habe Ihnen das mehrfach erklärt.",
+          "canonicalLesson": "Lektion 4",
+          "appearsInLessons": [
+            "Lektion 4"
+          ],
+          "page": "Arbeitsbuch p. 39 / PDF p. 35",
+          "type": "phrase",
+          "source": "arbeitsbuch-lernwortschatz"
+        },
+        {
+          "id": 90985,
+          "german": "die Jugend",
+          "article": "die",
+          "gender": "feminin",
+          "plural": null,
+          "meaning_en": "youth",
+          "meaning_fa": "جوانی؛ جوانان",
+          "example": "Das ist eine Jugendzeitschrift.",
+          "canonicalLesson": "Lektion 4",
+          "appearsInLessons": [
+            "Lektion 4"
+          ],
+          "page": "Arbeitsbuch p. 39 / PDF p. 35",
+          "type": "noun",
+          "source": "arbeitsbuch-lernwortschatz"
+        },
+        {
+          "id": 90986,
+          "german": "die Qualität",
+          "article": "die",
+          "gender": "feminin",
+          "plural": null,
+          "meaning_en": "quality",
+          "meaning_fa": "کیفیت",
+          "example": "Die Qualität der Fotos ist nicht so gut.",
+          "canonicalLesson": "Lektion 4",
+          "appearsInLessons": [
+            "Lektion 4"
+          ],
+          "page": "Arbeitsbuch p. 39 / PDF p. 35",
+          "type": "noun",
+          "source": "arbeitsbuch-lernwortschatz"
+        },
+        {
+          "id": 90987,
+          "german": "das Schreiben",
+          "article": "das",
+          "gender": "neutral",
+          "plural": "die Schreiben",
+          "meaning_en": "letter (formal)",
+          "meaning_fa": "نامه (رسمی)",
+          "example": "Ihr Schreiben vom 10. Mai habe ich erhalten.",
+          "canonicalLesson": "Lektion 4",
+          "appearsInLessons": [
+            "Lektion 4"
+          ],
+          "page": "Arbeitsbuch p. 39 / PDF p. 35",
+          "type": "noun",
+          "source": "arbeitsbuch-lernwortschatz"
+        },
+        {
+          "id": 90988,
+          "german": "senden",
+          "article": null,
+          "gender": null,
+          "plural": null,
+          "meaning_en": "to send",
+          "meaning_fa": "فرستادن",
+          "example": "Sie haben die E-Mail vor fünf Tagen gesendet.",
+          "canonicalLesson": "Lektion 4",
+          "appearsInLessons": [
+            "Lektion 4"
+          ],
+          "page": "Arbeitsbuch p. 39 / PDF p. 35",
+          "type": "verb",
+          "source": "arbeitsbuch-lernwortschatz",
+          "verb_forms": {
+            "infinitive": "senden",
+            "perfect": "hat gesendet"
+          }
+        },
+        {
+          "id": 90989,
+          "german": "sogar",
+          "article": null,
+          "gender": null,
+          "plural": null,
+          "meaning_en": "even",
+          "meaning_fa": "حتی",
+          "example": "Die Lieferung kam sogar vor Weihnachten.",
+          "canonicalLesson": "Lektion 4",
+          "appearsInLessons": [
+            "Lektion 4"
+          ],
+          "page": "Arbeitsbuch p. 39 / PDF p. 35",
+          "type": "adverb",
+          "source": "arbeitsbuch-lernwortschatz"
+        },
+        {
+          "id": 90990,
+          "german": "speichern",
+          "article": null,
+          "gender": null,
+          "plural": null,
+          "meaning_en": "to save/store",
+          "meaning_fa": "ذخیره کردن",
+          "example": "Ich konnte das Fotobuch nicht speichern.",
+          "canonicalLesson": "Lektion 4",
+          "appearsInLessons": [
+            "Lektion 4"
+          ],
+          "page": "Arbeitsbuch p. 39 / PDF p. 35",
+          "type": "verb",
+          "source": "arbeitsbuch-lernwortschatz",
+          "verb_forms": {
+            "infinitive": "speichern",
+            "perfect": "hat gespeichert"
+          }
+        },
+        {
+          "id": 90991,
+          "german": "die Taste",
+          "article": "die",
+          "gender": "feminin",
+          "plural": "die Tasten",
+          "meaning_en": "key, button",
+          "meaning_fa": "دکمه، کلید",
+          "example": "Drücken Sie bitte die Taste drei.",
+          "canonicalLesson": "Lektion 4",
+          "appearsInLessons": [
+            "Lektion 4"
+          ],
+          "page": "Arbeitsbuch p. 39 / PDF p. 35",
+          "type": "noun",
+          "source": "arbeitsbuch-lernwortschatz"
+        },
+        {
+          "id": 90992,
+          "german": "voll",
+          "article": null,
+          "gender": null,
+          "plural": null,
+          "meaning_en": "full",
+          "meaning_fa": "پر",
+          "example": "Ein Buch voll mit Erinnerungen.",
+          "canonicalLesson": "Lektion 4",
+          "appearsInLessons": [
+            "Lektion 4"
+          ],
+          "page": "Arbeitsbuch p. 39 / PDF p. 35",
+          "type": "adjective",
+          "source": "arbeitsbuch-lernwortschatz"
         }
       ]
     },
@@ -5171,7 +6568,7 @@
           "german": "der Monitor",
           "article": "der",
           "gender": "maskulin",
-          "plural": "die Monitore",
+          "plural": "die Monitoren (auch: die Monitore)",
           "meaning_en": "monitor, screen",
           "meaning_fa": "مانیتور، صفحه نمایش",
           "example": "Der neue Monitor ist viel größer.",
@@ -6244,6 +7641,316 @@
           "page": "PDF p. 27 / Book p. 34",
           "type": "noun",
           "source": "text"
+        },
+        {
+          "id": 90993,
+          "german": "der Ansicht sein",
+          "article": null,
+          "gender": null,
+          "plural": null,
+          "meaning_en": "to be of the opinion",
+          "meaning_fa": "بر این نظر بودن",
+          "example": "Ich bin der Ansicht, dass Computer wichtig sind.",
+          "canonicalLesson": "Lektion 5",
+          "appearsInLessons": [
+            "Lektion 5"
+          ],
+          "page": "Arbeitsbuch p. 45 / PDF p. 41",
+          "type": "phrase",
+          "source": "arbeitsbuch-lernwortschatz"
+        },
+        {
+          "id": 90994,
+          "german": "der Bildschirm",
+          "article": "der",
+          "gender": "maskulin",
+          "plural": "die Bildschirme",
+          "meaning_en": "screen (Swiss)",
+          "meaning_fa": "صفحه‌نمایش (سوئیس)",
+          "example": "In der Schweiz sagt man Bildschirm statt Monitor.",
+          "canonicalLesson": "Lektion 5",
+          "appearsInLessons": [
+            "Lektion 5"
+          ],
+          "page": "Arbeitsbuch p. 45 / PDF p. 41",
+          "type": "noun",
+          "source": "arbeitsbuch-lernwortschatz",
+          "variant": "CH"
+        },
+        {
+          "id": 90995,
+          "german": "das Diplom",
+          "article": "das",
+          "gender": "neutral",
+          "plural": "die Diplome",
+          "meaning_en": "diploma, degree",
+          "meaning_fa": "مدرک، دیپلم دانشگاهی",
+          "example": "Du wirst dein Diplom mit der Note „Sehr gut“ machen.",
+          "canonicalLesson": "Lektion 5",
+          "appearsInLessons": [
+            "Lektion 5"
+          ],
+          "page": "Arbeitsbuch p. 45 / PDF p. 41",
+          "type": "noun",
+          "source": "arbeitsbuch-lernwortschatz"
+        },
+        {
+          "id": 90996,
+          "german": "liefern",
+          "article": null,
+          "gender": null,
+          "plural": null,
+          "meaning_en": "to deliver",
+          "meaning_fa": "تحویل دادن، رساندن",
+          "example": "Wir liefern rund um die Uhr Pizza.",
+          "canonicalLesson": "Lektion 5",
+          "appearsInLessons": [
+            "Lektion 5"
+          ],
+          "page": "Arbeitsbuch p. 45 / PDF p. 41",
+          "type": "verb",
+          "source": "arbeitsbuch-lernwortschatz",
+          "verb_forms": {
+            "infinitive": "liefern",
+            "perfect": "hat geliefert"
+          }
+        },
+        {
+          "id": 90997,
+          "german": "manch-",
+          "article": null,
+          "gender": null,
+          "plural": null,
+          "meaning_en": "some, many a",
+          "meaning_fa": "بعضی، برخی",
+          "example": "Manche Leute behaupten, Maschinen ersetzen Menschen.",
+          "canonicalLesson": "Lektion 5",
+          "appearsInLessons": [
+            "Lektion 5"
+          ],
+          "page": "Arbeitsbuch p. 45 / PDF p. 41",
+          "type": "phrase",
+          "source": "arbeitsbuch-lernwortschatz"
+        },
+        {
+          "id": 90998,
+          "german": "der Platz",
+          "article": "der",
+          "gender": "maskulin",
+          "plural": "die Plätze",
+          "meaning_en": "place, seat, space",
+          "meaning_fa": "جا، مکان؛ جایگاه",
+          "example": "Der Computer wird einen zentralen Platz einnehmen.",
+          "canonicalLesson": "Lektion 5",
+          "appearsInLessons": [
+            "Lektion 5"
+          ],
+          "page": "Arbeitsbuch p. 45 / PDF p. 41",
+          "type": "noun",
+          "source": "arbeitsbuch-lernwortschatz"
+        },
+        {
+          "id": 90999,
+          "german": "sich anstrengen",
+          "article": null,
+          "gender": null,
+          "plural": null,
+          "meaning_en": "to make an effort",
+          "meaning_fa": "تلاش کردن، به خود زحمت دادن",
+          "example": "Bei der Prüfung muss man sich besonders anstrengen.",
+          "canonicalLesson": "Lektion 5",
+          "appearsInLessons": [
+            "Lektion 5"
+          ],
+          "page": "Arbeitsbuch p. 45 / PDF p. 41",
+          "type": "verb",
+          "source": "arbeitsbuch-lernwortschatz",
+          "verb_forms": {
+            "infinitive": "anstrengen (sich)",
+            "perfect": "hat sich angestrengt",
+            "reflexive": true
+          }
+        },
+        {
+          "id": 91000,
+          "german": "sich drehen",
+          "article": null,
+          "gender": null,
+          "plural": null,
+          "meaning_en": "to turn/rotate",
+          "meaning_fa": "چرخیدن",
+          "example": "Das Rad der Geschichte lässt sich nicht zurückdrehen.",
+          "canonicalLesson": "Lektion 5",
+          "appearsInLessons": [
+            "Lektion 5"
+          ],
+          "page": "Arbeitsbuch p. 45 / PDF p. 41",
+          "type": "verb",
+          "source": "arbeitsbuch-lernwortschatz",
+          "verb_forms": {
+            "infinitive": "drehen (sich)",
+            "perfect": "hat sich gedreht",
+            "reflexive": true
+          }
+        },
+        {
+          "id": 91001,
+          "german": "sich fürchten",
+          "article": null,
+          "gender": null,
+          "plural": null,
+          "meaning_en": "to be afraid",
+          "meaning_fa": "ترسیدن",
+          "example": "Ich fürchte, bald gibt es Kinder mit Smartphone.",
+          "canonicalLesson": "Lektion 5",
+          "appearsInLessons": [
+            "Lektion 5"
+          ],
+          "page": "Arbeitsbuch p. 45 / PDF p. 41",
+          "type": "verb",
+          "source": "arbeitsbuch-lernwortschatz",
+          "verb_forms": {
+            "infinitive": "fürchten (sich)",
+            "perfect": "hat sich gefürchtet",
+            "reflexive": true
+          },
+          "government": "sich fürchten vor + Dativ"
+        },
+        {
+          "id": 91002,
+          "german": "sich zurückdrehen",
+          "article": null,
+          "gender": null,
+          "plural": null,
+          "meaning_en": "to turn back",
+          "meaning_fa": "به عقب برگرداندن/چرخیدن",
+          "example": "Man kann die Zeit nicht zurückdrehen.",
+          "canonicalLesson": "Lektion 5",
+          "appearsInLessons": [
+            "Lektion 5"
+          ],
+          "page": "Arbeitsbuch p. 45 / PDF p. 41",
+          "type": "verb",
+          "source": "arbeitsbuch-lernwortschatz",
+          "verb_forms": {
+            "infinitive": "zurück·drehen (sich)",
+            "perfect": "hat sich zurückgedreht",
+            "separable": true,
+            "reflexive": true
+          }
+        },
+        {
+          "id": 91003,
+          "german": "der Transport",
+          "article": "der",
+          "gender": "maskulin",
+          "plural": "die Transporte",
+          "meaning_en": "transport",
+          "meaning_fa": "حمل‌ونقل",
+          "example": "Es wird ganz neue Transportmittel geben.",
+          "canonicalLesson": "Lektion 5",
+          "appearsInLessons": [
+            "Lektion 5"
+          ],
+          "page": "Arbeitsbuch p. 45 / PDF p. 41",
+          "type": "noun",
+          "source": "arbeitsbuch-lernwortschatz"
+        },
+        {
+          "id": 91004,
+          "german": "überzeugen",
+          "article": null,
+          "gender": null,
+          "plural": null,
+          "meaning_en": "to convince; to be convinced",
+          "meaning_fa": "قانع کردن؛ قانع بودن",
+          "example": "Ich bin davon überzeugt, dass Computer wichtig sind.",
+          "canonicalLesson": "Lektion 5",
+          "appearsInLessons": [
+            "Lektion 5"
+          ],
+          "page": "Arbeitsbuch p. 45 / PDF p. 41",
+          "type": "verb",
+          "source": "arbeitsbuch-lernwortschatz",
+          "verb_forms": {
+            "infinitive": "überzeugen",
+            "perfect": "hat überzeugt; überzeugt sein"
+          },
+          "government": "jemanden überzeugen; von etwas überzeugt sein"
+        },
+        {
+          "id": 91005,
+          "german": "der Überzeugung sein",
+          "article": null,
+          "gender": null,
+          "plural": null,
+          "meaning_en": "to be convinced/of the conviction",
+          "meaning_fa": "بر این باور بودن",
+          "example": "Ich bin der Überzeugung, dass wir viel lernen können.",
+          "canonicalLesson": "Lektion 5",
+          "appearsInLessons": [
+            "Lektion 5"
+          ],
+          "page": "Arbeitsbuch p. 45 / PDF p. 41",
+          "type": "phrase",
+          "source": "arbeitsbuch-lernwortschatz"
+        },
+        {
+          "id": 91006,
+          "german": "der Verkehr",
+          "article": "der",
+          "gender": "maskulin",
+          "plural": null,
+          "meaning_en": "traffic",
+          "meaning_fa": "ترافیک، رفت‌وآمد",
+          "example": "Der Autoverkehr in den Städten wird ein Problem.",
+          "canonicalLesson": "Lektion 5",
+          "appearsInLessons": [
+            "Lektion 5"
+          ],
+          "page": "Arbeitsbuch p. 45 / PDF p. 41",
+          "type": "noun",
+          "source": "arbeitsbuch-lernwortschatz"
+        },
+        {
+          "id": 91007,
+          "german": "wahrscheinlich",
+          "article": null,
+          "gender": null,
+          "plural": null,
+          "meaning_en": "probably (Austrian)",
+          "meaning_fa": "احتمالاً (اتریش)",
+          "example": "In Österreich sagt man wahrscheinlich statt vermutlich.",
+          "canonicalLesson": "Lektion 5",
+          "appearsInLessons": [
+            "Lektion 5"
+          ],
+          "page": "Arbeitsbuch p. 45 / PDF p. 41",
+          "type": "adverb",
+          "source": "arbeitsbuch-lernwortschatz",
+          "variant": "AT"
+        },
+        {
+          "id": 91008,
+          "german": "warnen",
+          "article": null,
+          "gender": null,
+          "plural": null,
+          "meaning_en": "to warn",
+          "meaning_fa": "هشدار دادن",
+          "example": "Ich warne dich: Mach die Musik leiser!",
+          "canonicalLesson": "Lektion 5",
+          "appearsInLessons": [
+            "Lektion 5"
+          ],
+          "page": "Arbeitsbuch p. 45 / PDF p. 41",
+          "type": "verb",
+          "source": "arbeitsbuch-lernwortschatz",
+          "verb_forms": {
+            "infinitive": "warnen",
+            "perfect": "hat gewarnt"
+          },
+          "government": "jemanden warnen vor + Dativ"
         }
       ]
     },
@@ -7684,6 +9391,420 @@
           "page": "PDF p. 33 / Book p. 40",
           "type": "adjective",
           "source": "text"
+        },
+        {
+          "id": 91009,
+          "german": "außen",
+          "article": null,
+          "gender": null,
+          "plural": null,
+          "meaning_en": "outside",
+          "meaning_fa": "بیرون، در قسمت بیرونی",
+          "example": "Fangen Sie mit dem Besteck ganz außen an.",
+          "canonicalLesson": "Lektion 6",
+          "appearsInLessons": [
+            "Lektion 6"
+          ],
+          "page": "Arbeitsbuch p. 51 / PDF p. 47",
+          "type": "adverb",
+          "source": "arbeitsbuch-lernwortschatz"
+        },
+        {
+          "id": 91010,
+          "german": "dabei haben",
+          "article": null,
+          "gender": null,
+          "plural": null,
+          "meaning_en": "to have with one",
+          "meaning_fa": "همراه داشتن",
+          "example": "Sollte man ein Gastgeschenk dabei haben?",
+          "canonicalLesson": "Lektion 6",
+          "appearsInLessons": [
+            "Lektion 6"
+          ],
+          "page": "Arbeitsbuch p. 51 / PDF p. 47",
+          "type": "phrase",
+          "source": "arbeitsbuch-lernwortschatz"
+        },
+        {
+          "id": 91011,
+          "german": "daher",
+          "article": null,
+          "gender": null,
+          "plural": null,
+          "meaning_en": "therefore, hence",
+          "meaning_fa": "به همین دلیل، بنابراین",
+          "example": "Daher halte ich Ratgeber für sinnlos.",
+          "canonicalLesson": "Lektion 6",
+          "appearsInLessons": [
+            "Lektion 6"
+          ],
+          "page": "Arbeitsbuch p. 51 / PDF p. 47",
+          "type": "adverb",
+          "source": "arbeitsbuch-lernwortschatz"
+        },
+        {
+          "id": 91012,
+          "german": "egal",
+          "article": null,
+          "gender": null,
+          "plural": null,
+          "meaning_en": "it doesn't matter; no matter",
+          "meaning_fa": "فرقی نمی‌کند",
+          "example": "Egal, ob zu Hause oder im Restaurant.",
+          "canonicalLesson": "Lektion 6",
+          "appearsInLessons": [
+            "Lektion 6"
+          ],
+          "page": "Arbeitsbuch p. 51 / PDF p. 47",
+          "type": "adjective",
+          "source": "arbeitsbuch-lernwortschatz"
+        },
+        {
+          "id": 91013,
+          "german": "eigentlich",
+          "article": null,
+          "gender": null,
+          "plural": null,
+          "meaning_en": "actually, really",
+          "meaning_fa": "در واقع؛ اصلاً",
+          "example": "Ich wollte eigentlich noch Blumen kaufen.",
+          "canonicalLesson": "Lektion 6",
+          "appearsInLessons": [
+            "Lektion 6"
+          ],
+          "page": "Arbeitsbuch p. 51 / PDF p. 47",
+          "type": "adverb",
+          "source": "arbeitsbuch-lernwortschatz"
+        },
+        {
+          "id": 91014,
+          "german": "es eilig haben",
+          "article": null,
+          "gender": null,
+          "plural": null,
+          "meaning_en": "to be in a hurry",
+          "meaning_fa": "عجله داشتن",
+          "example": "Nur weil Sie es eilig haben, dürfen Sie nicht aufstehen.",
+          "canonicalLesson": "Lektion 6",
+          "appearsInLessons": [
+            "Lektion 6"
+          ],
+          "page": "Arbeitsbuch p. 51 / PDF p. 47",
+          "type": "phrase",
+          "source": "arbeitsbuch-lernwortschatz"
+        },
+        {
+          "id": 91015,
+          "german": "der Fall",
+          "article": "der",
+          "gender": "maskulin",
+          "plural": "die Fälle",
+          "meaning_en": "case",
+          "meaning_fa": "مورد، حالت",
+          "example": "In solchen Fällen hilft Freundlichkeit.",
+          "canonicalLesson": "Lektion 6",
+          "appearsInLessons": [
+            "Lektion 6"
+          ],
+          "page": "Arbeitsbuch p. 51 / PDF p. 47",
+          "type": "noun",
+          "source": "arbeitsbuch-lernwortschatz"
+        },
+        {
+          "id": 91016,
+          "german": "die Freundschaft",
+          "article": "die",
+          "gender": "feminin",
+          "plural": "die Freundschaften",
+          "meaning_en": "friendship",
+          "meaning_fa": "دوستی",
+          "example": "Freundschaft ist mir sehr wichtig.",
+          "canonicalLesson": "Lektion 6",
+          "appearsInLessons": [
+            "Lektion 6"
+          ],
+          "page": "Arbeitsbuch p. 51 / PDF p. 47",
+          "type": "noun",
+          "source": "arbeitsbuch-lernwortschatz"
+        },
+        {
+          "id": 91017,
+          "german": "gern geschehen",
+          "article": null,
+          "gender": null,
+          "plural": null,
+          "meaning_en": "you're welcome",
+          "meaning_fa": "خواهش می‌کنم (در پاسخ به تشکر)",
+          "example": "Vielen Dank! — Gern geschehen.",
+          "canonicalLesson": "Lektion 6",
+          "appearsInLessons": [
+            "Lektion 6"
+          ],
+          "page": "Arbeitsbuch p. 51 / PDF p. 47",
+          "type": "phrase",
+          "source": "arbeitsbuch-lernwortschatz"
+        },
+        {
+          "id": 91018,
+          "german": "gleich sein",
+          "article": null,
+          "gender": null,
+          "plural": null,
+          "meaning_en": "to be all the same / not matter",
+          "meaning_fa": "فرقی نداشتن، مهم نبودن",
+          "example": "Das ist mir gleich.",
+          "canonicalLesson": "Lektion 6",
+          "appearsInLessons": [
+            "Lektion 6"
+          ],
+          "page": "Arbeitsbuch p. 51 / PDF p. 47",
+          "type": "phrase",
+          "source": "arbeitsbuch-lernwortschatz"
+        },
+        {
+          "id": 91019,
+          "german": "innen",
+          "article": null,
+          "gender": null,
+          "plural": null,
+          "meaning_en": "inside",
+          "meaning_fa": "داخل، در قسمت داخلی",
+          "example": "Arbeiten Sie sich zum Besteck innen vor.",
+          "canonicalLesson": "Lektion 6",
+          "appearsInLessons": [
+            "Lektion 6"
+          ],
+          "page": "Arbeitsbuch p. 51 / PDF p. 47",
+          "type": "adverb",
+          "source": "arbeitsbuch-lernwortschatz"
+        },
+        {
+          "id": 91020,
+          "german": "mehrer-",
+          "article": null,
+          "gender": null,
+          "plural": null,
+          "meaning_en": "several",
+          "meaning_fa": "چند، چندین",
+          "example": "Bei mehreren Gängen sollten Sie die Reihenfolge beachten.",
+          "canonicalLesson": "Lektion 6",
+          "appearsInLessons": [
+            "Lektion 6"
+          ],
+          "page": "Arbeitsbuch p. 51 / PDF p. 47",
+          "type": "phrase",
+          "source": "arbeitsbuch-lernwortschatz"
+        },
+        {
+          "id": 91021,
+          "german": "sich informieren",
+          "article": null,
+          "gender": null,
+          "plural": null,
+          "meaning_en": "to inform oneself, find out",
+          "meaning_fa": "اطلاعات کسب کردن",
+          "example": "Ich informiere mich immer vorher.",
+          "canonicalLesson": "Lektion 6",
+          "appearsInLessons": [
+            "Lektion 6"
+          ],
+          "page": "Arbeitsbuch p. 51 / PDF p. 47",
+          "type": "verb",
+          "source": "arbeitsbuch-lernwortschatz",
+          "verb_forms": {
+            "infinitive": "informieren (sich)",
+            "perfect": "hat sich informiert",
+            "reflexive": true
+          },
+          "government": "sich informieren über + Akkusativ"
+        },
+        {
+          "id": 91022,
+          "german": "sich setzen",
+          "article": null,
+          "gender": null,
+          "plural": null,
+          "meaning_en": "to sit down",
+          "meaning_fa": "نشستن",
+          "example": "Setzen Sie sich! Fühlen Sie sich wie zu Hause!",
+          "canonicalLesson": "Lektion 6",
+          "appearsInLessons": [
+            "Lektion 6"
+          ],
+          "page": "Arbeitsbuch p. 51 / PDF p. 47",
+          "type": "verb",
+          "source": "arbeitsbuch-lernwortschatz",
+          "verb_forms": {
+            "infinitive": "setzen (sich)",
+            "perfect": "hat sich gesetzt",
+            "reflexive": true
+          }
+        },
+        {
+          "id": 91023,
+          "german": "sich verhalten",
+          "article": null,
+          "gender": null,
+          "plural": null,
+          "meaning_en": "to behave",
+          "meaning_fa": "رفتار کردن",
+          "example": "So verhalten Sie sich richtig.",
+          "canonicalLesson": "Lektion 6",
+          "appearsInLessons": [
+            "Lektion 6"
+          ],
+          "page": "Arbeitsbuch p. 51 / PDF p. 47",
+          "type": "verb",
+          "source": "arbeitsbuch-lernwortschatz",
+          "verb_forms": {
+            "infinitive": "verhalten (sich)",
+            "perfect": "hat sich verhalten",
+            "present": "du verhältst dich, er verhält sich",
+            "reflexive": true
+          }
+        },
+        {
+          "id": 91024,
+          "german": "sinnlos",
+          "article": null,
+          "gender": null,
+          "plural": null,
+          "meaning_en": "pointless, senseless",
+          "meaning_fa": "بی‌معنا، بیهوده",
+          "example": "Kein sinnloses Nachwürzen!",
+          "canonicalLesson": "Lektion 6",
+          "appearsInLessons": [
+            "Lektion 6"
+          ],
+          "page": "Arbeitsbuch p. 51 / PDF p. 47",
+          "type": "adjective",
+          "source": "arbeitsbuch-lernwortschatz"
+        },
+        {
+          "id": 91025,
+          "german": "solch-",
+          "article": null,
+          "gender": null,
+          "plural": null,
+          "meaning_en": "such",
+          "meaning_fa": "چنین",
+          "example": "In solchen Fällen hilft ein Lachen.",
+          "canonicalLesson": "Lektion 6",
+          "appearsInLessons": [
+            "Lektion 6"
+          ],
+          "page": "Arbeitsbuch p. 51 / PDF p. 47",
+          "type": "phrase",
+          "source": "arbeitsbuch-lernwortschatz"
+        },
+        {
+          "id": 91026,
+          "german": "tatsächlich",
+          "article": null,
+          "gender": null,
+          "plural": null,
+          "meaning_en": "actually, in fact",
+          "meaning_fa": "واقعاً، در حقیقت",
+          "example": "Falls Sie das Essen tatsächlich langweilig finden …",
+          "canonicalLesson": "Lektion 6",
+          "appearsInLessons": [
+            "Lektion 6"
+          ],
+          "page": "Arbeitsbuch p. 51 / PDF p. 47",
+          "type": "adverb",
+          "source": "arbeitsbuch-lernwortschatz"
+        },
+        {
+          "id": 91027,
+          "german": "verbringen",
+          "article": null,
+          "gender": null,
+          "plural": null,
+          "meaning_en": "to spend (time)",
+          "meaning_fa": "گذراندن (وقت)",
+          "example": "Wir haben einen schönen Abend verbracht.",
+          "canonicalLesson": "Lektion 6",
+          "appearsInLessons": [
+            "Lektion 6"
+          ],
+          "page": "Arbeitsbuch p. 51 / PDF p. 47",
+          "type": "verb",
+          "source": "arbeitsbuch-lernwortschatz",
+          "verb_forms": {
+            "infinitive": "verbringen",
+            "perfect": "hat verbracht"
+          }
+        },
+        {
+          "id": 91028,
+          "german": "die Verkühlung",
+          "article": "die",
+          "gender": "feminin",
+          "plural": "die Verkühlungen",
+          "meaning_en": "a cold (Austrian)",
+          "meaning_fa": "سرماخوردگی (اتریش)",
+          "example": "In Österreich sagt man Verkühlung statt Erkältung.",
+          "canonicalLesson": "Lektion 6",
+          "appearsInLessons": [
+            "Lektion 6"
+          ],
+          "page": "Arbeitsbuch p. 51 / PDF p. 47",
+          "type": "noun",
+          "source": "arbeitsbuch-lernwortschatz",
+          "variant": "AT"
+        },
+        {
+          "id": 91029,
+          "german": "verschieden-",
+          "article": null,
+          "gender": null,
+          "plural": null,
+          "meaning_en": "different, various",
+          "meaning_fa": "مختلف، متفاوت",
+          "example": "Die beiden haben verschiedene Interessen.",
+          "canonicalLesson": "Lektion 6",
+          "appearsInLessons": [
+            "Lektion 6"
+          ],
+          "page": "Arbeitsbuch p. 51 / PDF p. 47",
+          "type": "adjective",
+          "source": "arbeitsbuch-lernwortschatz"
+        },
+        {
+          "id": 91030,
+          "german": "vorher",
+          "article": null,
+          "gender": null,
+          "plural": null,
+          "meaning_en": "beforehand",
+          "meaning_fa": "قبلاً، از قبل",
+          "example": "Informieren Sie sich vorher über die Sitten.",
+          "canonicalLesson": "Lektion 6",
+          "appearsInLessons": [
+            "Lektion 6"
+          ],
+          "page": "Arbeitsbuch p. 51 / PDF p. 47",
+          "type": "adverb",
+          "source": "arbeitsbuch-lernwortschatz"
+        },
+        {
+          "id": 91031,
+          "german": "die Vorstellung",
+          "article": "die",
+          "gender": "feminin",
+          "plural": "die Vorstellungen",
+          "meaning_en": "idea/imagination; introduction; performance",
+          "meaning_fa": "تصور؛ معرفی؛ نمایش",
+          "example": "Das ist eine schöne Vorstellung.",
+          "canonicalLesson": "Lektion 6",
+          "appearsInLessons": [
+            "Lektion 6",
+            "Lektion 12"
+          ],
+          "page": "Arbeitsbuch p. 51 / PDF p. 47",
+          "type": "noun",
+          "source": "arbeitsbuch-lernwortschatz"
         }
       ]
     },
@@ -8832,6 +10953,302 @@
           "page": "PDF p. 41 / Book p. 48",
           "type": "adverb",
           "source": "text"
+        },
+        {
+          "id": 91032,
+          "german": "ausschalten",
+          "article": null,
+          "gender": null,
+          "plural": null,
+          "meaning_en": "to switch off",
+          "meaning_fa": "خاموش کردن",
+          "example": "Schalt bitte den Fernseher aus.",
+          "canonicalLesson": "Lektion 7",
+          "appearsInLessons": [
+            "Lektion 7"
+          ],
+          "page": "Arbeitsbuch p. 63 / PDF p. 59",
+          "type": "verb",
+          "source": "arbeitsbuch-lernwortschatz",
+          "verb_forms": {
+            "perfekt": "hat ausgeschaltet",
+            "separable": true
+          }
+        },
+        {
+          "id": 91033,
+          "german": "frei",
+          "article": null,
+          "gender": null,
+          "plural": null,
+          "meaning_en": "free",
+          "meaning_fa": "آزاد، خالی",
+          "example": "Am Wochenende habe ich frei.",
+          "canonicalLesson": "Lektion 7",
+          "appearsInLessons": [
+            "Lektion 7"
+          ],
+          "page": "Arbeitsbuch p. 63 / PDF p. 59",
+          "type": "adjective",
+          "source": "arbeitsbuch-lernwortschatz"
+        },
+        {
+          "id": 91034,
+          "german": "frei haben",
+          "article": null,
+          "gender": null,
+          "plural": null,
+          "meaning_en": "to have time off",
+          "meaning_fa": "تعطیل بودن، آزاد بودن (از کار)",
+          "example": "Am Wochenende habe ich frei.",
+          "canonicalLesson": "Lektion 7",
+          "appearsInLessons": [
+            "Lektion 7"
+          ],
+          "page": "Arbeitsbuch p. 63 / PDF p. 59",
+          "type": "phrase",
+          "source": "arbeitsbuch-lernwortschatz"
+        },
+        {
+          "id": 91035,
+          "german": "Geld ausgeben",
+          "article": null,
+          "gender": null,
+          "plural": null,
+          "meaning_en": "to spend money",
+          "meaning_fa": "پول خرج کردن",
+          "example": "Wie viel Geld willst du ausgeben?",
+          "canonicalLesson": "Lektion 7",
+          "appearsInLessons": [
+            "Lektion 7"
+          ],
+          "page": "Arbeitsbuch p. 63 / PDF p. 59",
+          "type": "phrase",
+          "source": "arbeitsbuch-lernwortschatz"
+        },
+        {
+          "id": 91036,
+          "german": "die Karotte",
+          "article": "die",
+          "gender": "feminin",
+          "plural": "die Karotten",
+          "meaning_en": "carrot (Austrian)",
+          "meaning_fa": "هویج (اتریشی)",
+          "example": "In Österreich sagt man Karotte.",
+          "canonicalLesson": "Lektion 7",
+          "appearsInLessons": [
+            "Lektion 7"
+          ],
+          "page": "Arbeitsbuch p. 63 / PDF p. 59",
+          "type": "noun",
+          "source": "arbeitsbuch-lernwortschatz",
+          "variant": "AT"
+        },
+        {
+          "id": 91037,
+          "german": "der König",
+          "article": "der",
+          "gender": "maskulin",
+          "plural": "die Könige",
+          "meaning_en": "king",
+          "meaning_fa": "پادشاه",
+          "example": "Der König lebt in einem großen Haus.",
+          "canonicalLesson": "Lektion 7",
+          "appearsInLessons": [
+            "Lektion 7"
+          ],
+          "page": "Arbeitsbuch p. 63 / PDF p. 59",
+          "type": "noun",
+          "source": "arbeitsbuch-lernwortschatz"
+        },
+        {
+          "id": 91038,
+          "german": "mit etwas rechnen",
+          "article": null,
+          "gender": null,
+          "plural": null,
+          "meaning_en": "to reckon with / expect something",
+          "meaning_fa": "روی چیزی حساب کردن، انتظار چیزی را داشتن",
+          "example": "Man muss mit hohen Kosten rechnen.",
+          "canonicalLesson": "Lektion 7",
+          "appearsInLessons": [
+            "Lektion 7"
+          ],
+          "page": "Arbeitsbuch p. 63 / PDF p. 59",
+          "type": "phrase",
+          "source": "arbeitsbuch-lernwortschatz",
+          "government": "mit + Dativ (etwas)"
+        },
+        {
+          "id": 91039,
+          "german": "raus",
+          "article": null,
+          "gender": null,
+          "plural": null,
+          "meaning_en": "out, outside",
+          "meaning_fa": "بیرون",
+          "example": "Der Hund will raus.",
+          "canonicalLesson": "Lektion 7",
+          "appearsInLessons": [
+            "Lektion 7"
+          ],
+          "page": "Arbeitsbuch p. 63 / PDF p. 59",
+          "type": "adverb",
+          "source": "arbeitsbuch-lernwortschatz"
+        },
+        {
+          "id": 91040,
+          "german": "rausgehen",
+          "article": null,
+          "gender": null,
+          "plural": null,
+          "meaning_en": "to go out",
+          "meaning_fa": "بیرون رفتن",
+          "example": "Du musst jeden Tag mit dem Hund rausgehen.",
+          "canonicalLesson": "Lektion 7",
+          "appearsInLessons": [
+            "Lektion 7"
+          ],
+          "page": "Arbeitsbuch p. 63 / PDF p. 59",
+          "type": "verb",
+          "source": "arbeitsbuch-lernwortschatz"
+        },
+        {
+          "id": 91041,
+          "german": "rechnen",
+          "article": null,
+          "gender": null,
+          "plural": null,
+          "meaning_en": "to calculate, reckon",
+          "meaning_fa": "حساب کردن",
+          "example": "Mit welchen Kosten muss ich rechnen?",
+          "canonicalLesson": "Lektion 7",
+          "appearsInLessons": [
+            "Lektion 7"
+          ],
+          "page": "Arbeitsbuch p. 63 / PDF p. 59",
+          "type": "verb",
+          "source": "arbeitsbuch-lernwortschatz",
+          "verb_forms": {
+            "perfekt": "hat gerechnet"
+          }
+        },
+        {
+          "id": 91042,
+          "german": "das Rüebli",
+          "article": "das",
+          "gender": "neutral",
+          "plural": "die Rüebli",
+          "meaning_en": "carrot (Swiss)",
+          "meaning_fa": "هویج (سوئیسی)",
+          "example": "In der Schweiz sagt man Rüebli.",
+          "canonicalLesson": "Lektion 7",
+          "appearsInLessons": [
+            "Lektion 7"
+          ],
+          "page": "Arbeitsbuch p. 63 / PDF p. 59",
+          "type": "noun",
+          "source": "arbeitsbuch-lernwortschatz",
+          "variant": "CH"
+        },
+        {
+          "id": 91043,
+          "german": "sich entscheiden",
+          "article": null,
+          "gender": null,
+          "plural": null,
+          "meaning_en": "to decide",
+          "meaning_fa": "تصمیم گرفتن",
+          "example": "Ich habe mich schon entschieden.",
+          "canonicalLesson": "Lektion 7",
+          "appearsInLessons": [
+            "Lektion 7"
+          ],
+          "page": "Arbeitsbuch p. 63 / PDF p. 59",
+          "type": "verb",
+          "source": "arbeitsbuch-lernwortschatz",
+          "verb_forms": {
+            "perfekt": "hat sich entschieden",
+            "reflexive": true
+          }
+        },
+        {
+          "id": 91044,
+          "german": "sich etwas anschaffen",
+          "article": null,
+          "gender": null,
+          "plural": null,
+          "meaning_en": "to buy/get something for oneself",
+          "meaning_fa": "برای خود خریدن، تهیه کردن",
+          "example": "Wir möchten uns ein Auto anschaffen.",
+          "canonicalLesson": "Lektion 7",
+          "appearsInLessons": [
+            "Lektion 7"
+          ],
+          "page": "Arbeitsbuch p. 63 / PDF p. 59",
+          "type": "verb",
+          "source": "arbeitsbuch-lernwortschatz",
+          "verb_forms": {
+            "perfekt": "hat sich etwas angeschafft",
+            "separable": true,
+            "reflexive": true
+          }
+        },
+        {
+          "id": 91045,
+          "german": "tauchen",
+          "article": null,
+          "gender": null,
+          "plural": null,
+          "meaning_en": "to dive",
+          "meaning_fa": "غواصی کردن، زیر آب رفتن",
+          "example": "Im Roten Meer kann man gut tauchen.",
+          "canonicalLesson": "Lektion 7",
+          "appearsInLessons": [
+            "Lektion 7"
+          ],
+          "page": "Arbeitsbuch p. 63 / PDF p. 59",
+          "type": "verb",
+          "source": "arbeitsbuch-lernwortschatz",
+          "verb_forms": {
+            "perfekt": "ist getaucht"
+          }
+        },
+        {
+          "id": 91046,
+          "german": "der Tiergarten",
+          "article": "der",
+          "gender": "maskulin",
+          "plural": "die Tiergärten",
+          "meaning_en": "zoo (Austrian)",
+          "meaning_fa": "باغ‌وحش (اتریشی)",
+          "example": "Der Tiergarten ist am Sonntag geöffnet.",
+          "canonicalLesson": "Lektion 7",
+          "appearsInLessons": [
+            "Lektion 7"
+          ],
+          "page": "Arbeitsbuch p. 63 / PDF p. 59",
+          "type": "noun",
+          "source": "arbeitsbuch-lernwortschatz",
+          "variant": "AT"
+        },
+        {
+          "id": 91047,
+          "german": "zuerst",
+          "article": null,
+          "gender": null,
+          "plural": null,
+          "meaning_en": "first (also AT/CH)",
+          "meaning_fa": "اول، ابتدا (اتریش/سوئیس: همچنین)",
+          "example": "Zuerst möchte ich Ihnen etwas sagen.",
+          "canonicalLesson": "Lektion 7",
+          "appearsInLessons": [
+            "Lektion 7"
+          ],
+          "page": "Arbeitsbuch p. 63 / PDF p. 59",
+          "type": "adverb",
+          "source": "arbeitsbuch-lernwortschatz",
+          "variant": "AT/CH"
         }
       ]
     },
@@ -10073,6 +12490,258 @@
           "page": "PDF p. 45 / Book p. 52",
           "type": "noun",
           "source": "text"
+        },
+        {
+          "id": 91048,
+          "german": "bauen",
+          "article": null,
+          "gender": null,
+          "plural": null,
+          "meaning_en": "to build",
+          "meaning_fa": "ساختن",
+          "example": "Sie bauen ein neues Haus.",
+          "canonicalLesson": "Lektion 8",
+          "appearsInLessons": [
+            "Lektion 8"
+          ],
+          "page": "Arbeitsbuch p. 69 / PDF p. 65",
+          "type": "verb",
+          "source": "arbeitsbuch-lernwortschatz",
+          "verb_forms": {
+            "perfekt": "hat gebaut"
+          }
+        },
+        {
+          "id": 91049,
+          "german": "bevor",
+          "article": null,
+          "gender": null,
+          "plural": null,
+          "meaning_en": "before",
+          "meaning_fa": "قبل از اینکه",
+          "example": "Ich frühstücke, bevor ich zur Arbeit fahre.",
+          "canonicalLesson": "Lektion 8",
+          "appearsInLessons": [
+            "Lektion 8"
+          ],
+          "page": "Arbeitsbuch p. 69 / PDF p. 65",
+          "type": "phrase",
+          "source": "arbeitsbuch-lernwortschatz"
+        },
+        {
+          "id": 91050,
+          "german": "bloß",
+          "article": null,
+          "gender": null,
+          "plural": null,
+          "meaning_en": "only, just; (emphasis)",
+          "meaning_fa": "فقط؛ اصلاً (برای تأکید)",
+          "example": "Bloß keine Langeweile!",
+          "canonicalLesson": "Lektion 8",
+          "appearsInLessons": [
+            "Lektion 8"
+          ],
+          "page": "Arbeitsbuch p. 69 / PDF p. 65",
+          "type": "adverb",
+          "source": "arbeitsbuch-lernwortschatz"
+        },
+        {
+          "id": 91051,
+          "german": "die Cafeteria",
+          "article": "die",
+          "gender": "feminin",
+          "plural": "die Cafeterias (auch: die Cafeterien)",
+          "meaning_en": "cafeteria",
+          "meaning_fa": "کافه‌تریا، غذاخوری",
+          "example": "Mittags gehe ich in die Cafeteria.",
+          "canonicalLesson": "Lektion 8",
+          "appearsInLessons": [
+            "Lektion 8"
+          ],
+          "page": "Arbeitsbuch p. 69 / PDF p. 65",
+          "type": "noun",
+          "source": "arbeitsbuch-lernwortschatz"
+        },
+        {
+          "id": 91052,
+          "german": "einschalten",
+          "article": null,
+          "gender": null,
+          "plural": null,
+          "meaning_en": "to switch on",
+          "meaning_fa": "روشن کردن",
+          "example": "Schalt bitte die Kaffeemaschine ein.",
+          "canonicalLesson": "Lektion 8",
+          "appearsInLessons": [
+            "Lektion 8"
+          ],
+          "page": "Arbeitsbuch p. 69 / PDF p. 65",
+          "type": "verb",
+          "source": "arbeitsbuch-lernwortschatz",
+          "verb_forms": {
+            "perfekt": "hat eingeschaltet",
+            "separable": true
+          }
+        },
+        {
+          "id": 91053,
+          "german": "die Feier",
+          "article": "die",
+          "gender": "feminin",
+          "plural": "die Feiern",
+          "meaning_en": "celebration, party",
+          "meaning_fa": "جشن، مهمانی",
+          "example": "Die Feier beginnt um acht Uhr.",
+          "canonicalLesson": "Lektion 8",
+          "appearsInLessons": [
+            "Lektion 8"
+          ],
+          "page": "Arbeitsbuch p. 69 / PDF p. 65",
+          "type": "noun",
+          "source": "arbeitsbuch-lernwortschatz"
+        },
+        {
+          "id": 91054,
+          "german": "der Feierabend",
+          "article": "der",
+          "gender": "maskulin",
+          "plural": "die Feierabende",
+          "meaning_en": "end of the working day",
+          "meaning_fa": "پایان ساعت کاری، بعد از کار",
+          "example": "Pünktlich Feierabend machen ist wichtig.",
+          "canonicalLesson": "Lektion 8",
+          "appearsInLessons": [
+            "Lektion 8"
+          ],
+          "page": "Arbeitsbuch p. 69 / PDF p. 65",
+          "type": "noun",
+          "source": "arbeitsbuch-lernwortschatz"
+        },
+        {
+          "id": 91055,
+          "german": "fein",
+          "article": null,
+          "gender": null,
+          "plural": null,
+          "meaning_en": "tasty (AT/CH)",
+          "meaning_fa": "خوشمزه (اتریش/سوئیس)",
+          "example": "Das Essen ist fein.",
+          "canonicalLesson": "Lektion 8",
+          "appearsInLessons": [
+            "Lektion 8"
+          ],
+          "page": "Arbeitsbuch p. 69 / PDF p. 65",
+          "type": "adjective",
+          "source": "arbeitsbuch-lernwortschatz",
+          "variant": "AT/CH"
+        },
+        {
+          "id": 91056,
+          "german": "geeignet sein",
+          "article": null,
+          "gender": null,
+          "plural": null,
+          "meaning_en": "to be suitable",
+          "meaning_fa": "مناسب بودن",
+          "example": "Für welchen Beruf bist du geeignet?",
+          "canonicalLesson": "Lektion 8",
+          "appearsInLessons": [
+            "Lektion 8"
+          ],
+          "page": "Arbeitsbuch p. 69 / PDF p. 65",
+          "type": "phrase",
+          "source": "arbeitsbuch-lernwortschatz"
+        },
+        {
+          "id": 91057,
+          "german": "der Handwerker",
+          "article": "der",
+          "gender": "maskulin",
+          "plural": "die Handwerker",
+          "meaning_en": "craftsman, tradesperson",
+          "meaning_fa": "صنعتگر، پیشه‌ور",
+          "example": "Er möchte Handwerker werden.",
+          "canonicalLesson": "Lektion 8",
+          "appearsInLessons": [
+            "Lektion 8"
+          ],
+          "page": "Arbeitsbuch p. 69 / PDF p. 65",
+          "type": "noun",
+          "source": "arbeitsbuch-lernwortschatz"
+        },
+        {
+          "id": 91058,
+          "german": "tippen",
+          "article": null,
+          "gender": null,
+          "plural": null,
+          "meaning_en": "to type",
+          "meaning_fa": "تایپ کردن",
+          "example": "Am Computer tippe ich Briefe.",
+          "canonicalLesson": "Lektion 8",
+          "appearsInLessons": [
+            "Lektion 8"
+          ],
+          "page": "Arbeitsbuch p. 69 / PDF p. 65",
+          "type": "verb",
+          "source": "arbeitsbuch-lernwortschatz",
+          "verb_forms": {
+            "perfekt": "hat getippt"
+          }
+        },
+        {
+          "id": 91059,
+          "german": "während",
+          "article": null,
+          "gender": null,
+          "plural": null,
+          "meaning_en": "while, during",
+          "meaning_fa": "در حالی که، وقتی که",
+          "example": "Ich frühstücke, während ich zur Arbeit fahre.",
+          "canonicalLesson": "Lektion 8",
+          "appearsInLessons": [
+            "Lektion 8"
+          ],
+          "page": "Arbeitsbuch p. 69 / PDF p. 65",
+          "type": "phrase",
+          "source": "arbeitsbuch-lernwortschatz"
+        },
+        {
+          "id": 91060,
+          "german": "zählen",
+          "article": null,
+          "gender": null,
+          "plural": null,
+          "meaning_en": "to count",
+          "meaning_fa": "شمردن",
+          "example": "Zählen Sie Ihre Punkte.",
+          "canonicalLesson": "Lektion 8",
+          "appearsInLessons": [
+            "Lektion 8"
+          ],
+          "page": "Arbeitsbuch p. 69 / PDF p. 65",
+          "type": "verb",
+          "source": "arbeitsbuch-lernwortschatz",
+          "verb_forms": {
+            "perfekt": "hat gezählt"
+          }
+        },
+        {
+          "id": 91061,
+          "german": "zusammen",
+          "article": null,
+          "gender": null,
+          "plural": null,
+          "meaning_en": "together",
+          "meaning_fa": "با هم، مجموعاً",
+          "example": "Wir arbeiten zusammen.",
+          "canonicalLesson": "Lektion 8",
+          "appearsInLessons": [
+            "Lektion 8"
+          ],
+          "page": "Arbeitsbuch p. 69 / PDF p. 65",
+          "type": "adverb",
+          "source": "arbeitsbuch-lernwortschatz"
         }
       ]
     },
@@ -11284,6 +13953,475 @@
           "page": "PDF p. 51 / Book p. 58",
           "type": "verb",
           "source": "text"
+        },
+        {
+          "id": 91062,
+          "german": "der Arbeitnehmer",
+          "article": "der",
+          "gender": "maskulin",
+          "plural": "die Arbeitnehmer",
+          "meaning_en": "employee, worker",
+          "meaning_fa": "کارمند، نیروی کار",
+          "example": "Es gibt Angebote für ältere Arbeitnehmer.",
+          "canonicalLesson": "Lektion 9",
+          "appearsInLessons": [
+            "Lektion 9"
+          ],
+          "page": "Arbeitsbuch p. 77 / PDF p. 73",
+          "type": "noun",
+          "source": "arbeitsbuch-lernwortschatz"
+        },
+        {
+          "id": 91063,
+          "german": "berichten",
+          "article": null,
+          "gender": null,
+          "plural": null,
+          "meaning_en": "to report, tell about",
+          "meaning_fa": "گزارش دادن، تعریف کردن",
+          "example": "Zunächst möchte ich von meinen Erfahrungen berichten.",
+          "canonicalLesson": "Lektion 9",
+          "appearsInLessons": [
+            "Lektion 9"
+          ],
+          "page": "Arbeitsbuch p. 77 / PDF p. 73",
+          "type": "verb",
+          "source": "arbeitsbuch-lernwortschatz",
+          "verb_forms": {
+            "perfekt": "hat berichtet"
+          }
+        },
+        {
+          "id": 91064,
+          "german": "besten Dank",
+          "article": null,
+          "gender": null,
+          "plural": null,
+          "meaning_en": "many thanks",
+          "meaning_fa": "بسیار ممنون",
+          "example": "Besten Dank fürs Zuhören.",
+          "canonicalLesson": "Lektion 9",
+          "appearsInLessons": [
+            "Lektion 9"
+          ],
+          "page": "Arbeitsbuch p. 77 / PDF p. 73",
+          "type": "phrase",
+          "source": "arbeitsbuch-lernwortschatz"
+        },
+        {
+          "id": 91065,
+          "german": "der Durchschnitt",
+          "article": "der",
+          "gender": "maskulin",
+          "plural": "die Durchschnitte",
+          "meaning_en": "average",
+          "meaning_fa": "میانگین",
+          "example": "Im Durchschnitt schlafen wir sieben Stunden.",
+          "canonicalLesson": "Lektion 9",
+          "appearsInLessons": [
+            "Lektion 9"
+          ],
+          "page": "Arbeitsbuch p. 77 / PDF p. 73",
+          "type": "noun",
+          "source": "arbeitsbuch-lernwortschatz"
+        },
+        {
+          "id": 91066,
+          "german": "ein-/ausatmen",
+          "article": null,
+          "gender": null,
+          "plural": null,
+          "meaning_en": "to breathe in/out",
+          "meaning_fa": "دم و بازدم انجام دادن",
+          "example": "Atmen Sie einige Male tief ein und aus.",
+          "canonicalLesson": "Lektion 9",
+          "appearsInLessons": [
+            "Lektion 9"
+          ],
+          "page": "Arbeitsbuch p. 77 / PDF p. 73",
+          "type": "verb",
+          "source": "arbeitsbuch-lernwortschatz"
+        },
+        {
+          "id": 91067,
+          "german": "erste/zweite/dritte Stelle",
+          "article": null,
+          "gender": null,
+          "plural": null,
+          "meaning_en": "first/second/third place",
+          "meaning_fa": "جایگاه اول/دوم/سوم",
+          "example": "Die Gesundheit steht an erster Stelle.",
+          "canonicalLesson": "Lektion 9",
+          "appearsInLessons": [
+            "Lektion 9"
+          ],
+          "page": "Arbeitsbuch p. 77 / PDF p. 73",
+          "type": "phrase",
+          "source": "arbeitsbuch-lernwortschatz"
+        },
+        {
+          "id": 91068,
+          "german": "das Freie",
+          "article": "das",
+          "gender": "neutral",
+          "plural": null,
+          "meaning_en": "the outdoors, open air",
+          "meaning_fa": "فضای باز، بیرون",
+          "example": "Die Fitnessangebote finden im Freien statt.",
+          "canonicalLesson": "Lektion 9",
+          "appearsInLessons": [
+            "Lektion 9"
+          ],
+          "page": "Arbeitsbuch p. 77 / PDF p. 73",
+          "type": "noun",
+          "source": "arbeitsbuch-lernwortschatz"
+        },
+        {
+          "id": 91069,
+          "german": "die Geschäftsleitung",
+          "article": "die",
+          "gender": "feminin",
+          "plural": "die Geschäftsleitungen",
+          "meaning_en": "company management (also CH)",
+          "meaning_fa": "مدیریت شرکت (سوئیسی: همچنین)",
+          "example": "Die Geschäftsleitung informiert die Mitarbeiter.",
+          "canonicalLesson": "Lektion 9",
+          "appearsInLessons": [
+            "Lektion 9"
+          ],
+          "page": "Arbeitsbuch p. 77 / PDF p. 73",
+          "type": "noun",
+          "source": "arbeitsbuch-lernwortschatz",
+          "variant": "CH"
+        },
+        {
+          "id": 91070,
+          "german": "im Freien",
+          "article": null,
+          "gender": null,
+          "plural": null,
+          "meaning_en": "outdoors, in the open air",
+          "meaning_fa": "در فضای باز",
+          "example": "Wir trainieren im Freien.",
+          "canonicalLesson": "Lektion 9",
+          "appearsInLessons": [
+            "Lektion 9"
+          ],
+          "page": "Arbeitsbuch p. 77 / PDF p. 73",
+          "type": "phrase",
+          "source": "arbeitsbuch-lernwortschatz"
+        },
+        {
+          "id": 91071,
+          "german": "der Inhalt",
+          "article": "der",
+          "gender": "maskulin",
+          "plural": "die Inhalte",
+          "meaning_en": "content",
+          "meaning_fa": "محتوا، مضمون",
+          "example": "Zum Inhalt meiner Präsentation: Zunächst …",
+          "canonicalLesson": "Lektion 9",
+          "appearsInLessons": [
+            "Lektion 9"
+          ],
+          "page": "Arbeitsbuch p. 77 / PDF p. 73",
+          "type": "noun",
+          "source": "arbeitsbuch-lernwortschatz"
+        },
+        {
+          "id": 91072,
+          "german": "die Leitung",
+          "article": "die",
+          "gender": "feminin",
+          "plural": "die Leitungen",
+          "meaning_en": "management, leadership",
+          "meaning_fa": "مدیریت، سرپرستی",
+          "example": "Die Leitung informiert die Mitarbeiter.",
+          "canonicalLesson": "Lektion 9",
+          "appearsInLessons": [
+            "Lektion 9"
+          ],
+          "page": "Arbeitsbuch p. 77 / PDF p. 73",
+          "type": "noun",
+          "source": "arbeitsbuch-lernwortschatz"
+        },
+        {
+          "id": 91073,
+          "german": "das Netz",
+          "article": "das",
+          "gender": "neutral",
+          "plural": "die Netze",
+          "meaning_en": "net, network",
+          "meaning_fa": "شبکه، تور",
+          "example": "Die Arbeitswelt ist ein Netz aus Beziehungen.",
+          "canonicalLesson": "Lektion 9",
+          "appearsInLessons": [
+            "Lektion 9"
+          ],
+          "page": "Arbeitsbuch p. 77 / PDF p. 73",
+          "type": "noun",
+          "source": "arbeitsbuch-lernwortschatz"
+        },
+        {
+          "id": 91074,
+          "german": "das Netzwerk",
+          "article": "das",
+          "gender": "neutral",
+          "plural": "die Netzwerke",
+          "meaning_en": "network",
+          "meaning_fa": "شبکه",
+          "example": "Ein gutes Netzwerk hilft im Beruf.",
+          "canonicalLesson": "Lektion 9",
+          "appearsInLessons": [
+            "Lektion 9"
+          ],
+          "page": "Arbeitsbuch p. 77 / PDF p. 73",
+          "type": "noun",
+          "source": "arbeitsbuch-lernwortschatz"
+        },
+        {
+          "id": 91075,
+          "german": "nutzen",
+          "article": null,
+          "gender": null,
+          "plural": null,
+          "meaning_en": "to use, make use of",
+          "meaning_fa": "استفاده کردن، بهره بردن",
+          "example": "Nutzen Sie unsere Fitnessangebote.",
+          "canonicalLesson": "Lektion 9",
+          "appearsInLessons": [
+            "Lektion 9"
+          ],
+          "page": "Arbeitsbuch p. 77 / PDF p. 73",
+          "type": "verb",
+          "source": "arbeitsbuch-lernwortschatz",
+          "verb_forms": {
+            "perfekt": "hat genutzt"
+          }
+        },
+        {
+          "id": 91076,
+          "german": "die Schachtel",
+          "article": "die",
+          "gender": "feminin",
+          "plural": "die Schachteln",
+          "meaning_en": "box, packet",
+          "meaning_fa": "جعبه، پاکت",
+          "example": "Jede Schachtel Zigaretten schadet der Gesundheit.",
+          "canonicalLesson": "Lektion 9",
+          "appearsInLessons": [
+            "Lektion 9"
+          ],
+          "page": "Arbeitsbuch p. 77 / PDF p. 73",
+          "type": "noun",
+          "source": "arbeitsbuch-lernwortschatz"
+        },
+        {
+          "id": 91077,
+          "german": "schließen",
+          "article": null,
+          "gender": null,
+          "plural": null,
+          "meaning_en": "to close",
+          "meaning_fa": "بستن",
+          "example": "Schließen Sie die Augen.",
+          "canonicalLesson": "Lektion 9",
+          "appearsInLessons": [
+            "Lektion 9"
+          ],
+          "page": "Arbeitsbuch p. 77 / PDF p. 73",
+          "type": "verb",
+          "source": "arbeitsbuch-lernwortschatz",
+          "verb_forms": {
+            "perfekt": "hat geschlossen"
+          }
+        },
+        {
+          "id": 91078,
+          "german": "die Situation",
+          "article": "die",
+          "gender": "feminin",
+          "plural": "die Situationen",
+          "meaning_en": "situation",
+          "meaning_fa": "موقعیت، وضعیت",
+          "example": "Die Situation ist schwierig.",
+          "canonicalLesson": "Lektion 9",
+          "appearsInLessons": [
+            "Lektion 9"
+          ],
+          "page": "Arbeitsbuch p. 77 / PDF p. 73",
+          "type": "noun",
+          "source": "arbeitsbuch-lernwortschatz"
+        },
+        {
+          "id": 91079,
+          "german": "die Stelle",
+          "article": "die",
+          "gender": "feminin",
+          "plural": "die Stellen",
+          "meaning_en": "place, position, job",
+          "meaning_fa": "جا، مقام؛ شغل",
+          "example": "Gesundheit steht an erster Stelle.",
+          "canonicalLesson": "Lektion 9",
+          "appearsInLessons": [
+            "Lektion 9"
+          ],
+          "page": "Arbeitsbuch p. 77 / PDF p. 73",
+          "type": "noun",
+          "source": "arbeitsbuch-lernwortschatz"
+        },
+        {
+          "id": 91080,
+          "german": "die Sucht",
+          "article": "die",
+          "gender": "feminin",
+          "plural": "die Süchte",
+          "meaning_en": "addiction",
+          "meaning_fa": "اعتیاد",
+          "example": "Die Sucht ist ein großes Problem.",
+          "canonicalLesson": "Lektion 9",
+          "appearsInLessons": [
+            "Lektion 9"
+          ],
+          "page": "Arbeitsbuch p. 77 / PDF p. 73",
+          "type": "noun",
+          "source": "arbeitsbuch-lernwortschatz"
+        },
+        {
+          "id": 91081,
+          "german": "tief",
+          "article": null,
+          "gender": null,
+          "plural": null,
+          "meaning_en": "deep(ly)",
+          "meaning_fa": "عمیق",
+          "example": "Atmen Sie tief ein.",
+          "canonicalLesson": "Lektion 9",
+          "appearsInLessons": [
+            "Lektion 9"
+          ],
+          "page": "Arbeitsbuch p. 77 / PDF p. 73",
+          "type": "adjective",
+          "source": "arbeitsbuch-lernwortschatz"
+        },
+        {
+          "id": 91082,
+          "german": "die Übung",
+          "article": "die",
+          "gender": "feminin",
+          "plural": "die Übungen",
+          "meaning_en": "exercise, practice",
+          "meaning_fa": "تمرین",
+          "example": "Eine kurze Entspannungsübung hilft mir.",
+          "canonicalLesson": "Lektion 9",
+          "appearsInLessons": [
+            "Lektion 9"
+          ],
+          "page": "Arbeitsbuch p. 77 / PDF p. 73",
+          "type": "noun",
+          "source": "arbeitsbuch-lernwortschatz"
+        },
+        {
+          "id": 91083,
+          "german": "die Unternehmensleitung",
+          "article": "die",
+          "gender": "feminin",
+          "plural": "die Unternehmensleitungen",
+          "meaning_en": "company management",
+          "meaning_fa": "مدیریت شرکت",
+          "example": "Die Unternehmensleitung informiert: …",
+          "canonicalLesson": "Lektion 9",
+          "appearsInLessons": [
+            "Lektion 9"
+          ],
+          "page": "Arbeitsbuch p. 77 / PDF p. 73",
+          "type": "noun",
+          "source": "arbeitsbuch-lernwortschatz"
+        },
+        {
+          "id": 91084,
+          "german": "das Verbot",
+          "article": "das",
+          "gender": "neutral",
+          "plural": "die Verbote",
+          "meaning_en": "ban, prohibition",
+          "meaning_fa": "ممنوعیت",
+          "example": "Im Zoo gilt ein Fütterungsverbot.",
+          "canonicalLesson": "Lektion 9",
+          "appearsInLessons": [
+            "Lektion 9"
+          ],
+          "page": "Arbeitsbuch p. 77 / PDF p. 73",
+          "type": "noun",
+          "source": "arbeitsbuch-lernwortschatz"
+        },
+        {
+          "id": 91085,
+          "german": "das Verhältnis",
+          "article": "das",
+          "gender": "neutral",
+          "plural": "die Verhältnisse",
+          "meaning_en": "relationship, ratio",
+          "meaning_fa": "رابطه، نسبت",
+          "example": "Es geht um das Verhältnis der Kollegen untereinander.",
+          "canonicalLesson": "Lektion 9",
+          "appearsInLessons": [
+            "Lektion 9"
+          ],
+          "page": "Arbeitsbuch p. 77 / PDF p. 73",
+          "type": "noun",
+          "source": "arbeitsbuch-lernwortschatz"
+        },
+        {
+          "id": 91086,
+          "german": "die Weiterbildung",
+          "article": "die",
+          "gender": "feminin",
+          "plural": "die Weiterbildungen",
+          "meaning_en": "further training, professional development",
+          "meaning_fa": "آموزش ضمن خدمت، دوره تکمیلی",
+          "example": "Wir unterstützen Sie mit Weiterbildungsangeboten.",
+          "canonicalLesson": "Lektion 9",
+          "appearsInLessons": [
+            "Lektion 9"
+          ],
+          "page": "Arbeitsbuch p. 77 / PDF p. 73",
+          "type": "noun",
+          "source": "arbeitsbuch-lernwortschatz"
+        },
+        {
+          "id": 91087,
+          "german": "wohl",
+          "article": null,
+          "gender": null,
+          "plural": null,
+          "meaning_en": "well, comfortable; probably",
+          "meaning_fa": "خوب، راحت؛ احتمالاً",
+          "example": "Ich fühle mich wohl.",
+          "canonicalLesson": "Lektion 9",
+          "appearsInLessons": [
+            "Lektion 9"
+          ],
+          "page": "Arbeitsbuch p. 77 / PDF p. 73",
+          "type": "adverb",
+          "source": "arbeitsbuch-lernwortschatz"
+        },
+        {
+          "id": 91088,
+          "german": "der Zusammenhang",
+          "article": "der",
+          "gender": "maskulin",
+          "plural": "die Zusammenhänge",
+          "meaning_en": "connection, context",
+          "meaning_fa": "ارتباط، پیوند",
+          "example": "Berichten Sie von einem Erlebnis im Zusammenhang mit dem Thema.",
+          "canonicalLesson": "Lektion 9",
+          "appearsInLessons": [
+            "Lektion 9"
+          ],
+          "page": "Arbeitsbuch p. 77 / PDF p. 73",
+          "type": "noun",
+          "source": "arbeitsbuch-lernwortschatz"
         }
       ]
     },
@@ -12480,6 +15618,316 @@
           "page": "PDF p. 58 / Book p. 65",
           "type": "noun",
           "source": "bildlexikon"
+        },
+        {
+          "id": 91089,
+          "german": "das Benzin",
+          "article": "das",
+          "gender": "neutral",
+          "plural": null,
+          "meaning_en": "petrol/gasoline",
+          "meaning_fa": "بنزین",
+          "example": "Wir haben kein Benzin mehr.",
+          "canonicalLesson": "Lektion 10",
+          "appearsInLessons": [
+            "Lektion 10"
+          ],
+          "page": "Arbeitsbuch p. 91 / PDF p. 87",
+          "type": "noun",
+          "source": "arbeitsbuch-lernwortschatz"
+        },
+        {
+          "id": 91090,
+          "german": "die CD-ROM",
+          "article": "die",
+          "gender": "feminin",
+          "plural": "die CD-ROMs",
+          "meaning_en": "CD-ROM",
+          "meaning_fa": "سی‌دی‌رام",
+          "example": "Die CD-ROM liegt im Buch.",
+          "canonicalLesson": "Lektion 10",
+          "appearsInLessons": [
+            "Lektion 10"
+          ],
+          "page": "Arbeitsbuch p. 91 / PDF p. 87",
+          "type": "noun",
+          "source": "arbeitsbuch-lernwortschatz"
+        },
+        {
+          "id": 91091,
+          "german": "da kann man nichts machen",
+          "article": null,
+          "gender": null,
+          "plural": null,
+          "meaning_en": "there is nothing you can do about it",
+          "meaning_fa": "کاریش نمی‌شود کرد",
+          "example": "Da kann man wohl nichts machen.",
+          "canonicalLesson": "Lektion 10",
+          "appearsInLessons": [
+            "Lektion 10"
+          ],
+          "page": "Arbeitsbuch p. 91 / PDF p. 87",
+          "type": "phrase",
+          "source": "arbeitsbuch-lernwortschatz"
+        },
+        {
+          "id": 91092,
+          "german": "fort sein",
+          "article": null,
+          "gender": null,
+          "plural": null,
+          "meaning_en": "to be gone (Austrian)",
+          "meaning_fa": "رفته بودن (اتریشی: fort / fort sein)",
+          "example": "Sie ist schon fort.",
+          "canonicalLesson": "Lektion 10",
+          "appearsInLessons": [
+            "Lektion 10"
+          ],
+          "page": "Arbeitsbuch p. 91 / PDF p. 87",
+          "type": "phrase",
+          "source": "arbeitsbuch-lernwortschatz",
+          "variant": "AT"
+        },
+        {
+          "id": 91093,
+          "german": "der Gedanke",
+          "article": "der",
+          "gender": "maskulin",
+          "plural": "die Gedanken",
+          "meaning_en": "thought",
+          "meaning_fa": "فکر، اندیشه",
+          "example": "Das ist ein guter Gedanke.",
+          "canonicalLesson": "Lektion 10",
+          "appearsInLessons": [
+            "Lektion 10"
+          ],
+          "page": "Arbeitsbuch p. 91 / PDF p. 87",
+          "type": "noun",
+          "source": "arbeitsbuch-lernwortschatz"
+        },
+        {
+          "id": 91094,
+          "german": "machen",
+          "article": null,
+          "gender": null,
+          "plural": null,
+          "meaning_en": "to do/make",
+          "meaning_fa": "انجام دادن، ساختن",
+          "example": "Was hast du gemacht?",
+          "canonicalLesson": "Lektion 10",
+          "appearsInLessons": [
+            "Lektion 10"
+          ],
+          "page": "Arbeitsbuch p. 91 / PDF p. 87",
+          "type": "verb",
+          "source": "arbeitsbuch-lernwortschatz",
+          "verb_forms": {
+            "partizip_perfekt": "gemacht",
+            "auxiliary": "hat"
+          }
+        },
+        {
+          "id": 91095,
+          "german": "prüfen",
+          "article": null,
+          "gender": null,
+          "plural": null,
+          "meaning_en": "to check/test",
+          "meaning_fa": "بررسی کردن",
+          "example": "Prüfe bitte die Rechnung.",
+          "canonicalLesson": "Lektion 10",
+          "appearsInLessons": [
+            "Lektion 10"
+          ],
+          "page": "Arbeitsbuch p. 91 / PDF p. 87",
+          "type": "verb",
+          "source": "arbeitsbuch-lernwortschatz",
+          "verb_forms": {
+            "partizip_perfekt": "geprüft",
+            "auxiliary": "hat"
+          }
+        },
+        {
+          "id": 91096,
+          "german": "der Schein",
+          "article": "der",
+          "gender": "maskulin",
+          "plural": "die Scheine",
+          "meaning_en": "note/certificate/ticket",
+          "meaning_fa": "برگه، اسکناس، گواهی",
+          "example": "Der Schein liegt auf dem Tisch.",
+          "canonicalLesson": "Lektion 10",
+          "appearsInLessons": [
+            "Lektion 10"
+          ],
+          "page": "Arbeitsbuch p. 91 / PDF p. 87",
+          "type": "noun",
+          "source": "arbeitsbuch-lernwortschatz"
+        },
+        {
+          "id": 91097,
+          "german": "schief",
+          "article": null,
+          "gender": null,
+          "plural": null,
+          "meaning_en": "crooked; wrong",
+          "meaning_fa": "کج؛ بد، نادرست",
+          "example": "Das Bild hängt schief.",
+          "canonicalLesson": "Lektion 10",
+          "appearsInLessons": [
+            "Lektion 10"
+          ],
+          "page": "Arbeitsbuch p. 91 / PDF p. 87",
+          "type": "adjective",
+          "source": "arbeitsbuch-lernwortschatz"
+        },
+        {
+          "id": 91098,
+          "german": "stecken",
+          "article": null,
+          "gender": null,
+          "plural": null,
+          "meaning_en": "to put/stick; be stuck",
+          "meaning_fa": "گذاشتن، فرو کردن؛ گیر کرده بودن",
+          "example": "Der Schlüssel steckt im Schloss.",
+          "canonicalLesson": "Lektion 10",
+          "appearsInLessons": [
+            "Lektion 10"
+          ],
+          "page": "Arbeitsbuch p. 91 / PDF p. 87",
+          "type": "verb",
+          "source": "arbeitsbuch-lernwortschatz",
+          "verb_forms": {
+            "partizip_perfekt": "gesteckt",
+            "auxiliary": "hat"
+          }
+        },
+        {
+          "id": 91099,
+          "german": "stecken lassen",
+          "article": null,
+          "gender": null,
+          "plural": null,
+          "meaning_en": "to leave stuck/inserted",
+          "meaning_fa": "جا گذاشتن (در قفل و مانند آن)",
+          "example": "Er hat den Schlüssel stecken lassen.",
+          "canonicalLesson": "Lektion 10",
+          "appearsInLessons": [
+            "Lektion 10"
+          ],
+          "page": "Arbeitsbuch p. 91 / PDF p. 87",
+          "type": "verb",
+          "source": "arbeitsbuch-lernwortschatz",
+          "verb_forms": {
+            "partizip_perfekt": "stecken lassen",
+            "auxiliary": "hat",
+            "du": "lässt stecken",
+            "er/sie/es": "lässt stecken"
+          }
+        },
+        {
+          "id": 91100,
+          "german": "völlig",
+          "article": null,
+          "gender": null,
+          "plural": null,
+          "meaning_en": "completely",
+          "meaning_fa": "کاملاً",
+          "example": "Das Kleid war völlig ruiniert.",
+          "canonicalLesson": "Lektion 10",
+          "appearsInLessons": [
+            "Lektion 10"
+          ],
+          "page": "Arbeitsbuch p. 91 / PDF p. 87",
+          "type": "adverb",
+          "source": "arbeitsbuch-lernwortschatz"
+        },
+        {
+          "id": 91101,
+          "german": "warum",
+          "article": null,
+          "gender": null,
+          "plural": null,
+          "meaning_en": "why (book: also CH)",
+          "meaning_fa": "چرا (در کتاب: سوئیس نیز)",
+          "example": "Warum bist du zu spät?",
+          "canonicalLesson": "Lektion 10",
+          "appearsInLessons": [
+            "Lektion 10"
+          ],
+          "page": "Arbeitsbuch p. 91 / PDF p. 87",
+          "type": "adverb",
+          "source": "arbeitsbuch-lernwortschatz",
+          "variant": "CH"
+        },
+        {
+          "id": 91102,
+          "german": "weg",
+          "article": null,
+          "gender": null,
+          "plural": null,
+          "meaning_en": "gone/away",
+          "meaning_fa": "رفته، دور، نیست",
+          "example": "Die Wohnung war schon weg.",
+          "canonicalLesson": "Lektion 10",
+          "appearsInLessons": [
+            "Lektion 10"
+          ],
+          "page": "Arbeitsbuch p. 91 / PDF p. 87",
+          "type": "adverb",
+          "source": "arbeitsbuch-lernwortschatz"
+        },
+        {
+          "id": 91103,
+          "german": "weg sein",
+          "article": null,
+          "gender": null,
+          "plural": null,
+          "meaning_en": "to be gone",
+          "meaning_fa": "رفته بودن، دیگر نبودن",
+          "example": "Er ist schon weg.",
+          "canonicalLesson": "Lektion 10",
+          "appearsInLessons": [
+            "Lektion 10"
+          ],
+          "page": "Arbeitsbuch p. 91 / PDF p. 87",
+          "type": "phrase",
+          "source": "arbeitsbuch-lernwortschatz"
+        },
+        {
+          "id": 91104,
+          "german": "wieso",
+          "article": null,
+          "gender": null,
+          "plural": null,
+          "meaning_en": "why (also AT/CH)",
+          "meaning_fa": "چرا (اتریش/سوئیس نیز)",
+          "example": "Wieso bist du zu spät?",
+          "canonicalLesson": "Lektion 10",
+          "appearsInLessons": [
+            "Lektion 10"
+          ],
+          "page": "Arbeitsbuch p. 91 / PDF p. 87",
+          "type": "adverb",
+          "source": "arbeitsbuch-lernwortschatz",
+          "variant": "AT/CH"
+        },
+        {
+          "id": 91105,
+          "german": "das Zeug",
+          "article": "das",
+          "gender": "neutral",
+          "plural": null,
+          "meaning_en": "stuff; nonsense",
+          "meaning_fa": "چیزها، وسایل؛ حرف بی‌معنی",
+          "example": "Er redet dummes Zeug.",
+          "canonicalLesson": "Lektion 10",
+          "appearsInLessons": [
+            "Lektion 10"
+          ],
+          "page": "Arbeitsbuch p. 91 / PDF p. 87",
+          "type": "noun",
+          "source": "arbeitsbuch-lernwortschatz"
         }
       ]
     },
@@ -13607,6 +17055,429 @@
           "page": "PDF p. 63 / Book p. 70",
           "type": "verb",
           "source": "text"
+        },
+        {
+          "id": 91106,
+          "german": "aufgeben",
+          "article": null,
+          "gender": null,
+          "plural": null,
+          "meaning_en": "to give up",
+          "meaning_fa": "تسلیم شدن؛ رها کردن امید",
+          "example": "Gib die Hoffnung nicht auf.",
+          "canonicalLesson": "Lektion 11",
+          "appearsInLessons": [
+            "Lektion 11"
+          ],
+          "page": "Arbeitsbuch p. 97 / PDF p. 93",
+          "type": "verb",
+          "source": "arbeitsbuch-lernwortschatz",
+          "verb_forms": {
+            "partizip_perfekt": "aufgegeben",
+            "auxiliary": "hat",
+            "separable": true,
+            "du": "gibst auf",
+            "er/sie/es": "gibt auf"
+          }
+        },
+        {
+          "id": 91107,
+          "german": "außer/in Betrieb",
+          "article": null,
+          "gender": null,
+          "plural": null,
+          "meaning_en": "out of/in operation",
+          "meaning_fa": "خراب/در حال کار (دستگاه)",
+          "example": "Der Automat ist außer Betrieb.",
+          "canonicalLesson": "Lektion 11",
+          "appearsInLessons": [
+            "Lektion 11"
+          ],
+          "page": "Arbeitsbuch p. 97 / PDF p. 93",
+          "type": "phrase",
+          "source": "arbeitsbuch-lernwortschatz"
+        },
+        {
+          "id": 91108,
+          "german": "der Automat",
+          "article": "der",
+          "gender": "maskulin",
+          "plural": "die Automaten",
+          "meaning_en": "machine/vending machine",
+          "meaning_fa": "دستگاه خودکار",
+          "example": "Der Automat ist außer Betrieb.",
+          "canonicalLesson": "Lektion 11",
+          "appearsInLessons": [
+            "Lektion 11"
+          ],
+          "page": "Arbeitsbuch p. 97 / PDF p. 93",
+          "type": "noun",
+          "source": "arbeitsbuch-lernwortschatz"
+        },
+        {
+          "id": 91109,
+          "german": "der Bankomat",
+          "article": "der",
+          "gender": "maskulin",
+          "plural": "die Bankomaten",
+          "meaning_en": "ATM (AT/CH)",
+          "meaning_fa": "خودپرداز (اتریش/سوئیس)",
+          "example": "Der Bankomat steht am Bahnhof.",
+          "canonicalLesson": "Lektion 11",
+          "appearsInLessons": [
+            "Lektion 11"
+          ],
+          "page": "Arbeitsbuch p. 97 / PDF p. 93",
+          "type": "noun",
+          "source": "arbeitsbuch-lernwortschatz",
+          "variant": "AT/CH"
+        },
+        {
+          "id": 91110,
+          "german": "campieren",
+          "article": null,
+          "gender": null,
+          "plural": null,
+          "meaning_en": "to camp (Swiss)",
+          "meaning_fa": "کمپ زدن (سوئیسی)",
+          "example": "Wir campieren am See.",
+          "canonicalLesson": "Lektion 11",
+          "appearsInLessons": [
+            "Lektion 11"
+          ],
+          "page": "Arbeitsbuch p. 97 / PDF p. 93",
+          "type": "verb",
+          "source": "arbeitsbuch-lernwortschatz",
+          "variant": "CH",
+          "verb_forms": {
+            "partizip_perfekt": "campiert",
+            "auxiliary": "hat"
+          }
+        },
+        {
+          "id": 91111,
+          "german": "einfach",
+          "article": null,
+          "gender": null,
+          "plural": null,
+          "meaning_en": "simple/simply",
+          "meaning_fa": "ساده؛ به‌سادگی",
+          "example": "Das Leben ist einfach schön.",
+          "canonicalLesson": "Lektion 11",
+          "appearsInLessons": [
+            "Lektion 11"
+          ],
+          "page": "Arbeitsbuch p. 97 / PDF p. 93",
+          "type": "adjective",
+          "source": "arbeitsbuch-lernwortschatz"
+        },
+        {
+          "id": 91112,
+          "german": "einzig-",
+          "article": null,
+          "gender": null,
+          "plural": null,
+          "meaning_en": "only/single",
+          "meaning_fa": "تنها، یگانه",
+          "example": "Das einzige Problem sind die Mücken.",
+          "canonicalLesson": "Lektion 11",
+          "appearsInLessons": [
+            "Lektion 11"
+          ],
+          "page": "Arbeitsbuch p. 97 / PDF p. 93",
+          "type": "adjective",
+          "source": "arbeitsbuch-lernwortschatz"
+        },
+        {
+          "id": 91113,
+          "german": "entlang",
+          "article": null,
+          "gender": null,
+          "plural": null,
+          "meaning_en": "along",
+          "meaning_fa": "در امتداد",
+          "example": "Wir wandern einen Fluss entlang.",
+          "canonicalLesson": "Lektion 11",
+          "appearsInLessons": [
+            "Lektion 11"
+          ],
+          "page": "Arbeitsbuch p. 97 / PDF p. 93",
+          "type": "adverb",
+          "source": "arbeitsbuch-lernwortschatz"
+        },
+        {
+          "id": 91114,
+          "german": "das Gefühl",
+          "article": "das",
+          "gender": "neutral",
+          "plural": "die Gefühle",
+          "meaning_en": "feeling",
+          "meaning_fa": "احساس",
+          "example": "Das ist ein schönes Gefühl.",
+          "canonicalLesson": "Lektion 11",
+          "appearsInLessons": [
+            "Lektion 11"
+          ],
+          "page": "Arbeitsbuch p. 97 / PDF p. 93",
+          "type": "noun",
+          "source": "arbeitsbuch-lernwortschatz"
+        },
+        {
+          "id": 91115,
+          "german": "gegen",
+          "article": null,
+          "gender": null,
+          "plural": null,
+          "meaning_en": "against; around",
+          "meaning_fa": "در برابر، ضد؛ حدود",
+          "example": "Gegen die Mücken hilft nichts.",
+          "canonicalLesson": "Lektion 11",
+          "appearsInLessons": [
+            "Lektion 11"
+          ],
+          "page": "Arbeitsbuch p. 97 / PDF p. 93",
+          "type": "adverb",
+          "source": "arbeitsbuch-lernwortschatz"
+        },
+        {
+          "id": 91116,
+          "german": "der Gehsteig",
+          "article": "der",
+          "gender": "maskulin",
+          "plural": "die Gehsteige",
+          "meaning_en": "pavement (Austrian)",
+          "meaning_fa": "پیاده‌رو (اتریشی)",
+          "example": "Er steht auf dem Gehsteig.",
+          "canonicalLesson": "Lektion 11",
+          "appearsInLessons": [
+            "Lektion 11"
+          ],
+          "page": "Arbeitsbuch p. 97 / PDF p. 93",
+          "type": "noun",
+          "source": "arbeitsbuch-lernwortschatz",
+          "variant": "AT"
+        },
+        {
+          "id": 91117,
+          "german": "genießen",
+          "article": null,
+          "gender": null,
+          "plural": null,
+          "meaning_en": "to enjoy",
+          "meaning_fa": "لذت بردن",
+          "example": "Sie genießt die Sonne.",
+          "canonicalLesson": "Lektion 11",
+          "appearsInLessons": [
+            "Lektion 11"
+          ],
+          "page": "Arbeitsbuch p. 97 / PDF p. 93",
+          "type": "verb",
+          "source": "arbeitsbuch-lernwortschatz",
+          "verb_forms": {
+            "partizip_perfekt": "genossen",
+            "auxiliary": "hat"
+          }
+        },
+        {
+          "id": 91118,
+          "german": "halten",
+          "article": null,
+          "gender": null,
+          "plural": null,
+          "meaning_en": "to hold; to stop",
+          "meaning_fa": "نگه داشتن؛ توقف کردن",
+          "example": "Das Auto hält an der Ampel.",
+          "canonicalLesson": "Lektion 11",
+          "appearsInLessons": [
+            "Lektion 11"
+          ],
+          "page": "Arbeitsbuch p. 97 / PDF p. 93",
+          "type": "verb",
+          "source": "arbeitsbuch-lernwortschatz",
+          "verb_forms": {
+            "partizip_perfekt": "gehalten",
+            "auxiliary": "hat",
+            "du": "hältst",
+            "er/sie/es": "hält"
+          }
+        },
+        {
+          "id": 91119,
+          "german": "die Hoffnung",
+          "article": "die",
+          "gender": "feminin",
+          "plural": "die Hoffnungen",
+          "meaning_en": "hope",
+          "meaning_fa": "امید",
+          "example": "Sie hat die Hoffnung nicht aufgegeben.",
+          "canonicalLesson": "Lektion 11",
+          "appearsInLessons": [
+            "Lektion 11"
+          ],
+          "page": "Arbeitsbuch p. 97 / PDF p. 93",
+          "type": "noun",
+          "source": "arbeitsbuch-lernwortschatz"
+        },
+        {
+          "id": 91120,
+          "german": "irgendetwas/-wer",
+          "article": null,
+          "gender": null,
+          "plural": null,
+          "meaning_en": "something/someone",
+          "meaning_fa": "یک چیزی / یک کسی",
+          "example": "Irgendetwas ist anders.",
+          "canonicalLesson": "Lektion 11",
+          "appearsInLessons": [
+            "Lektion 11"
+          ],
+          "page": "Arbeitsbuch p. 97 / PDF p. 93",
+          "type": "phrase",
+          "source": "arbeitsbuch-lernwortschatz"
+        },
+        {
+          "id": 91121,
+          "german": "die Kassa",
+          "article": "die",
+          "gender": "feminin",
+          "plural": "die Kassen",
+          "meaning_en": "till (Austrian)",
+          "meaning_fa": "صندوق (اتریشی)",
+          "example": "Sie steht an der Kassa.",
+          "canonicalLesson": "Lektion 11",
+          "appearsInLessons": [
+            "Lektion 11"
+          ],
+          "page": "Arbeitsbuch p. 97 / PDF p. 93",
+          "type": "noun",
+          "source": "arbeitsbuch-lernwortschatz",
+          "variant": "AT"
+        },
+        {
+          "id": 91122,
+          "german": "die Kasse",
+          "article": "die",
+          "gender": "feminin",
+          "plural": "die Kassen",
+          "meaning_en": "till/checkout",
+          "meaning_fa": "صندوق، باجهٔ پرداخت",
+          "example": "Sie steht an der Kasse.",
+          "canonicalLesson": "Lektion 11",
+          "appearsInLessons": [
+            "Lektion 11"
+          ],
+          "page": "Arbeitsbuch p. 97 / PDF p. 93",
+          "type": "noun",
+          "source": "arbeitsbuch-lernwortschatz"
+        },
+        {
+          "id": 91123,
+          "german": "der Leser",
+          "article": "der",
+          "gender": "maskulin",
+          "plural": "die Leser",
+          "meaning_en": "reader",
+          "meaning_fa": "خواننده",
+          "example": "Liebe Leserinnen und Leser!",
+          "canonicalLesson": "Lektion 11",
+          "appearsInLessons": [
+            "Lektion 11"
+          ],
+          "page": "Arbeitsbuch p. 97 / PDF p. 93",
+          "type": "noun",
+          "source": "arbeitsbuch-lernwortschatz"
+        },
+        {
+          "id": 91124,
+          "german": "nachdem",
+          "article": null,
+          "gender": null,
+          "plural": null,
+          "meaning_en": "after",
+          "meaning_fa": "بعد از اینکه",
+          "example": "Nachdem er gegessen hatte, ging er.",
+          "canonicalLesson": "Lektion 11",
+          "appearsInLessons": [
+            "Lektion 11"
+          ],
+          "page": "Arbeitsbuch p. 97 / PDF p. 93",
+          "type": "phrase",
+          "source": "arbeitsbuch-lernwortschatz"
+        },
+        {
+          "id": 91125,
+          "german": "das Schwammerl",
+          "article": "das",
+          "gender": "neutral",
+          "plural": "die Schwammerl",
+          "meaning_en": "mushroom (Austrian)",
+          "meaning_fa": "قارچ (اتریشی)",
+          "example": "Wir suchen Schwammerl im Wald.",
+          "canonicalLesson": "Lektion 11",
+          "appearsInLessons": [
+            "Lektion 11"
+          ],
+          "page": "Arbeitsbuch p. 97 / PDF p. 93",
+          "type": "noun",
+          "source": "arbeitsbuch-lernwortschatz",
+          "variant": "AT"
+        },
+        {
+          "id": 91126,
+          "german": "der Stern",
+          "article": "der",
+          "gender": "maskulin",
+          "plural": "die Sterne",
+          "meaning_en": "star",
+          "meaning_fa": "ستاره",
+          "example": "Man sieht viele Sterne.",
+          "canonicalLesson": "Lektion 11",
+          "appearsInLessons": [
+            "Lektion 11"
+          ],
+          "page": "Arbeitsbuch p. 97 / PDF p. 93",
+          "type": "noun",
+          "source": "arbeitsbuch-lernwortschatz"
+        },
+        {
+          "id": 91127,
+          "german": "das Trottoir",
+          "article": "das",
+          "gender": "neutral",
+          "plural": "die Trottoirs",
+          "meaning_en": "pavement (Swiss)",
+          "meaning_fa": "پیاده‌رو (سوئیسی)",
+          "example": "Sie geht auf dem Trottoir.",
+          "canonicalLesson": "Lektion 11",
+          "appearsInLessons": [
+            "Lektion 11"
+          ],
+          "page": "Arbeitsbuch p. 97 / PDF p. 93",
+          "type": "noun",
+          "source": "arbeitsbuch-lernwortschatz",
+          "variant": "CH"
+        },
+        {
+          "id": 91128,
+          "german": "ziehen (lassen)",
+          "article": null,
+          "gender": null,
+          "plural": null,
+          "meaning_en": "to pull; to let steep",
+          "meaning_fa": "کشیدن؛ گذاشتن بکشد/دم بکشد (چای)",
+          "example": "Lass den Tee nicht zu lange ziehen.",
+          "canonicalLesson": "Lektion 11",
+          "appearsInLessons": [
+            "Lektion 11"
+          ],
+          "page": "Arbeitsbuch p. 97 / PDF p. 93",
+          "type": "verb",
+          "source": "arbeitsbuch-lernwortschatz",
+          "verb_forms": {
+            "partizip_perfekt": "gezogen / ziehen lassen",
+            "auxiliary": "hat",
+            "note_printed": "hat gezogen, (hat ziehen lassen)"
+          }
         }
       ]
     },
@@ -14782,6 +18653,467 @@
           "page": "PDF p. 69 / Book p. 76",
           "type": "verb",
           "source": "text"
+        },
+        {
+          "id": 91129,
+          "german": "absagen",
+          "article": null,
+          "gender": null,
+          "plural": null,
+          "meaning_en": "to cancel/decline",
+          "meaning_fa": "لغو کردن؛ رد کردن دعوت",
+          "example": "Ich muss leider absagen.",
+          "canonicalLesson": "Lektion 12",
+          "appearsInLessons": [
+            "Lektion 12"
+          ],
+          "page": "Arbeitsbuch p. 103 / PDF p. 99",
+          "type": "verb",
+          "source": "arbeitsbuch-lernwortschatz",
+          "verb_forms": {
+            "partizip_perfekt": "abgesagt",
+            "auxiliary": "hat",
+            "separable": true
+          }
+        },
+        {
+          "id": 91130,
+          "german": "bitten",
+          "article": null,
+          "gender": null,
+          "plural": null,
+          "meaning_en": "to ask/request",
+          "meaning_fa": "خواهش کردن، درخواست کردن",
+          "example": "Ich bitte Sie um eine Antwort.",
+          "canonicalLesson": "Lektion 12",
+          "appearsInLessons": [
+            "Lektion 12"
+          ],
+          "page": "Arbeitsbuch p. 103 / PDF p. 99",
+          "type": "verb",
+          "source": "arbeitsbuch-lernwortschatz",
+          "verb_forms": {
+            "partizip_perfekt": "gebeten",
+            "auxiliary": "hat"
+          }
+        },
+        {
+          "id": 91131,
+          "german": "das Boot",
+          "article": "das",
+          "gender": "neutral",
+          "plural": "die Boote",
+          "meaning_en": "boat",
+          "meaning_fa": "قایق",
+          "example": "Wir fahren mit dem Boot.",
+          "canonicalLesson": "Lektion 12",
+          "appearsInLessons": [
+            "Lektion 12"
+          ],
+          "page": "Arbeitsbuch p. 103 / PDF p. 99",
+          "type": "noun",
+          "source": "arbeitsbuch-lernwortschatz"
+        },
+        {
+          "id": 91132,
+          "german": "die Broschüre",
+          "article": "die",
+          "gender": "feminin",
+          "plural": "die Broschüren",
+          "meaning_en": "brochure",
+          "meaning_fa": "بروشور",
+          "example": "Es gibt eine neue Broschüre.",
+          "canonicalLesson": "Lektion 12",
+          "appearsInLessons": [
+            "Lektion 12"
+          ],
+          "page": "Arbeitsbuch p. 103 / PDF p. 99",
+          "type": "noun",
+          "source": "arbeitsbuch-lernwortschatz"
+        },
+        {
+          "id": 91133,
+          "german": "der/die Angehörige",
+          "article": "der/die",
+          "gender": null,
+          "plural": "die Angehörigen",
+          "meaning_en": "relative/family member",
+          "meaning_fa": "خویشاوند، عضو خانواده",
+          "example": "Mitarbeiter kommen mit ihren Angehörigen.",
+          "canonicalLesson": "Lektion 12",
+          "appearsInLessons": [
+            "Lektion 12"
+          ],
+          "page": "Arbeitsbuch p. 103 / PDF p. 99",
+          "type": "noun",
+          "source": "arbeitsbuch-lernwortschatz"
+        },
+        {
+          "id": 91134,
+          "german": "endgültig",
+          "article": null,
+          "gender": null,
+          "plural": null,
+          "meaning_en": "final/definitely",
+          "meaning_fa": "قطعی، نهایی",
+          "example": "Jetzt ist es endgültig.",
+          "canonicalLesson": "Lektion 12",
+          "appearsInLessons": [
+            "Lektion 12"
+          ],
+          "page": "Arbeitsbuch p. 103 / PDF p. 99",
+          "type": "adjective",
+          "source": "arbeitsbuch-lernwortschatz"
+        },
+        {
+          "id": 91135,
+          "german": "das Gartenrestaurant",
+          "article": "das",
+          "gender": "neutral",
+          "plural": "die Gartenrestaurants",
+          "meaning_en": "garden restaurant (Swiss)",
+          "meaning_fa": "رستوران باغی (سوئیسی)",
+          "example": "Wir essen im Gartenrestaurant.",
+          "canonicalLesson": "Lektion 12",
+          "appearsInLessons": [
+            "Lektion 12"
+          ],
+          "page": "Arbeitsbuch p. 103 / PDF p. 99",
+          "type": "noun",
+          "source": "arbeitsbuch-lernwortschatz",
+          "variant": "CH"
+        },
+        {
+          "id": 91136,
+          "german": "gelingen",
+          "article": null,
+          "gender": null,
+          "plural": null,
+          "meaning_en": "to succeed",
+          "meaning_fa": "موفق شدن، به نتیجه رسیدن",
+          "example": "Es ist ihm gelungen.",
+          "canonicalLesson": "Lektion 12",
+          "appearsInLessons": [
+            "Lektion 12"
+          ],
+          "page": "Arbeitsbuch p. 103 / PDF p. 99",
+          "type": "verb",
+          "source": "arbeitsbuch-lernwortschatz",
+          "verb_forms": {
+            "partizip_perfekt": "gelungen",
+            "auxiliary": "ist"
+          }
+        },
+        {
+          "id": 91137,
+          "german": "grüßen",
+          "article": null,
+          "gender": null,
+          "plural": null,
+          "meaning_en": "to greet/send regards",
+          "meaning_fa": "سلام رساندن",
+          "example": "Grüß die Kollegen von mir.",
+          "canonicalLesson": "Lektion 12",
+          "appearsInLessons": [
+            "Lektion 12"
+          ],
+          "page": "Arbeitsbuch p. 103 / PDF p. 99",
+          "type": "verb",
+          "source": "arbeitsbuch-lernwortschatz",
+          "verb_forms": {
+            "partizip_perfekt": "gegrüßt",
+            "auxiliary": "hat"
+          }
+        },
+        {
+          "id": 91138,
+          "german": "heutig-",
+          "article": null,
+          "gender": null,
+          "plural": null,
+          "meaning_en": "today's",
+          "meaning_fa": "امروزی",
+          "example": "Die heutige Versammlung ist wichtig.",
+          "canonicalLesson": "Lektion 12",
+          "appearsInLessons": [
+            "Lektion 12"
+          ],
+          "page": "Arbeitsbuch p. 103 / PDF p. 99",
+          "type": "adjective",
+          "source": "arbeitsbuch-lernwortschatz"
+        },
+        {
+          "id": 91139,
+          "german": "der Kreis",
+          "article": "der",
+          "gender": "maskulin",
+          "plural": "die Kreise",
+          "meaning_en": "circle",
+          "meaning_fa": "دایره؛ جمع، حلقهٔ آشنایان",
+          "example": "Im Kreis der Familie feiern wir.",
+          "canonicalLesson": "Lektion 12",
+          "appearsInLessons": [
+            "Lektion 12"
+          ],
+          "page": "Arbeitsbuch p. 103 / PDF p. 99",
+          "type": "noun",
+          "source": "arbeitsbuch-lernwortschatz"
+        },
+        {
+          "id": 91140,
+          "german": "morgig-",
+          "article": null,
+          "gender": null,
+          "plural": null,
+          "meaning_en": "tomorrow's",
+          "meaning_fa": "فردایی",
+          "example": "Der morgige Ausflug findet statt.",
+          "canonicalLesson": "Lektion 12",
+          "appearsInLessons": [
+            "Lektion 12"
+          ],
+          "page": "Arbeitsbuch p. 103 / PDF p. 99",
+          "type": "adjective",
+          "source": "arbeitsbuch-lernwortschatz"
+        },
+        {
+          "id": 91141,
+          "german": "der Pkw",
+          "article": "der",
+          "gender": "maskulin",
+          "plural": "die Pkws",
+          "meaning_en": "car (passenger car)",
+          "meaning_fa": "خودروی شخصی",
+          "example": "Sie kommt mit dem eigenen Pkw.",
+          "canonicalLesson": "Lektion 12",
+          "appearsInLessons": [
+            "Lektion 12"
+          ],
+          "page": "Arbeitsbuch p. 103 / PDF p. 99",
+          "type": "noun",
+          "source": "arbeitsbuch-lernwortschatz"
+        },
+        {
+          "id": 91142,
+          "german": "die Politik",
+          "article": "die",
+          "gender": "feminin",
+          "plural": null,
+          "meaning_en": "politics",
+          "meaning_fa": "سیاست",
+          "example": "Politik ist kein Small-Talk-Thema.",
+          "canonicalLesson": "Lektion 12",
+          "appearsInLessons": [
+            "Lektion 12"
+          ],
+          "page": "Arbeitsbuch p. 103 / PDF p. 99",
+          "type": "noun",
+          "source": "arbeitsbuch-lernwortschatz"
+        },
+        {
+          "id": 91143,
+          "german": "der PW",
+          "article": "der",
+          "gender": "maskulin",
+          "plural": "die PWs",
+          "meaning_en": "car (Swiss)",
+          "meaning_fa": "خودروی شخصی (سوئیسی)",
+          "example": "Er kommt mit dem PW.",
+          "canonicalLesson": "Lektion 12",
+          "appearsInLessons": [
+            "Lektion 12"
+          ],
+          "page": "Arbeitsbuch p. 103 / PDF p. 99",
+          "type": "noun",
+          "source": "arbeitsbuch-lernwortschatz",
+          "variant": "CH"
+        },
+        {
+          "id": 91144,
+          "german": "die Religion",
+          "article": "die",
+          "gender": "feminin",
+          "plural": "die Religionen",
+          "meaning_en": "religion",
+          "meaning_fa": "دین، مذهب",
+          "example": "Über Religion spricht man hier nicht.",
+          "canonicalLesson": "Lektion 12",
+          "appearsInLessons": [
+            "Lektion 12"
+          ],
+          "page": "Arbeitsbuch p. 103 / PDF p. 99",
+          "type": "noun",
+          "source": "arbeitsbuch-lernwortschatz"
+        },
+        {
+          "id": 91145,
+          "german": "sich melden",
+          "article": null,
+          "gender": null,
+          "plural": null,
+          "meaning_en": "to get in touch/report",
+          "meaning_fa": "تماس گرفتن، خبر دادن",
+          "example": "Ich melde mich bald.",
+          "canonicalLesson": "Lektion 12",
+          "appearsInLessons": [
+            "Lektion 12"
+          ],
+          "page": "Arbeitsbuch p. 103 / PDF p. 99",
+          "type": "verb",
+          "source": "arbeitsbuch-lernwortschatz",
+          "verb_forms": {
+            "partizip_perfekt": "sich gemeldet",
+            "auxiliary": "hat",
+            "reflexive": true
+          }
+        },
+        {
+          "id": 91146,
+          "german": "sich verkühlen",
+          "article": null,
+          "gender": null,
+          "plural": null,
+          "meaning_en": "to catch a cold (also Austrian)",
+          "meaning_fa": "سرما خوردن (اتریشی نیز)",
+          "example": "Sie hat sich verkühlt.",
+          "canonicalLesson": "Lektion 12",
+          "appearsInLessons": [
+            "Lektion 12"
+          ],
+          "page": "Arbeitsbuch p. 103 / PDF p. 99",
+          "type": "verb",
+          "source": "arbeitsbuch-lernwortschatz",
+          "variant": "AT",
+          "verb_forms": {
+            "partizip_perfekt": "sich verkühlt",
+            "auxiliary": "hat",
+            "reflexive": true
+          }
+        },
+        {
+          "id": 91147,
+          "german": "sobald",
+          "article": null,
+          "gender": null,
+          "plural": null,
+          "meaning_en": "as soon as",
+          "meaning_fa": "به محض اینکه",
+          "example": "Sobald ich in der Stadt bin, melde ich mich.",
+          "canonicalLesson": "Lektion 12",
+          "appearsInLessons": [
+            "Lektion 12"
+          ],
+          "page": "Arbeitsbuch p. 103 / PDF p. 99",
+          "type": "phrase",
+          "source": "arbeitsbuch-lernwortschatz"
+        },
+        {
+          "id": 91148,
+          "german": "trotz",
+          "article": null,
+          "gender": null,
+          "plural": null,
+          "meaning_en": "despite",
+          "meaning_fa": "با وجودِ، علی‌رغم",
+          "example": "Trotz des schlechten Wetters findet der Ausflug statt.",
+          "canonicalLesson": "Lektion 12",
+          "appearsInLessons": [
+            "Lektion 12"
+          ],
+          "page": "Arbeitsbuch p. 103 / PDF p. 99",
+          "type": "adverb",
+          "source": "arbeitsbuch-lernwortschatz",
+          "government": "trotz + Genitiv"
+        },
+        {
+          "id": 91149,
+          "german": "die Versammlung",
+          "article": "die",
+          "gender": "feminin",
+          "plural": "die Versammlungen",
+          "meaning_en": "meeting/assembly",
+          "meaning_fa": "جلسه، مجمع",
+          "example": "Die Versammlung ist um zwölf Uhr.",
+          "canonicalLesson": "Lektion 12",
+          "appearsInLessons": [
+            "Lektion 12"
+          ],
+          "page": "Arbeitsbuch p. 103 / PDF p. 99",
+          "type": "noun",
+          "source": "arbeitsbuch-lernwortschatz"
+        },
+        {
+          "id": 91150,
+          "german": "voraus",
+          "article": null,
+          "gender": null,
+          "plural": null,
+          "meaning_en": "ahead/in advance",
+          "meaning_fa": "پیشاپیش، جلوتر",
+          "example": "Vielen Dank voraus.",
+          "canonicalLesson": "Lektion 12",
+          "appearsInLessons": [
+            "Lektion 12"
+          ],
+          "page": "Arbeitsbuch p. 103 / PDF p. 99",
+          "type": "adverb",
+          "source": "arbeitsbuch-lernwortschatz"
+        },
+        {
+          "id": 91151,
+          "german": "die Wahl",
+          "article": "die",
+          "gender": "feminin",
+          "plural": "die Wahlen",
+          "meaning_en": "election/choice",
+          "meaning_fa": "انتخاب",
+          "example": "Die Wahl ist nächste Woche.",
+          "canonicalLesson": "Lektion 12",
+          "appearsInLessons": [
+            "Lektion 12"
+          ],
+          "page": "Arbeitsbuch p. 103 / PDF p. 99",
+          "type": "noun",
+          "source": "arbeitsbuch-lernwortschatz"
+        },
+        {
+          "id": 91152,
+          "german": "wieso",
+          "article": null,
+          "gender": null,
+          "plural": null,
+          "meaning_en": "why",
+          "meaning_fa": "چرا",
+          "example": "Wieso kommst du nicht?",
+          "canonicalLesson": "Lektion 12",
+          "appearsInLessons": [
+            "Lektion 12"
+          ],
+          "page": "Arbeitsbuch p. 103 / PDF p. 99",
+          "type": "adverb",
+          "source": "arbeitsbuch-lernwortschatz"
+        },
+        {
+          "id": 91153,
+          "german": "zusagen",
+          "article": null,
+          "gender": null,
+          "plural": null,
+          "meaning_en": "to accept (invitation)",
+          "meaning_fa": "قبول کردن دعوت، تأیید آمدن",
+          "example": "Sie hat zugesagt.",
+          "canonicalLesson": "Lektion 12",
+          "appearsInLessons": [
+            "Lektion 12"
+          ],
+          "page": "Arbeitsbuch p. 103 / PDF p. 99",
+          "type": "verb",
+          "source": "arbeitsbuch-lernwortschatz",
+          "verb_forms": {
+            "partizip_perfekt": "zugesagt",
+            "auxiliary": "hat",
+            "separable": true
+          }
         }
       ]
     }

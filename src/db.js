@@ -500,11 +500,12 @@ export async function initDB() {
     for (const fresh of ALL_MENSCHEN_WORDS) {
       const cur = workingWords.find(x=> x.id===fresh.id);
       if (cur && (cur.meaning_fa !== fresh.meaning_fa || cur.plural !== fresh.plural || cur.meaning_en !== fresh.meaning_en
+        || (cur.variant || null) !== (fresh.variant || null)
         || JSON.stringify(cur.appearsInLessons||[]) !== JSON.stringify(fresh.appearsInLessons||[]) || cur.canonicalLesson !== fresh.canonicalLesson)) {
         await db.words.update(fresh.id, {
           meaning_en: fresh.meaning_en, meaning_fa: fresh.meaning_fa, plural: fresh.plural, english: fresh.meaning_en,
           appearsInLessons: fresh.appearsInLessons, canonicalLesson: fresh.canonicalLesson, page: fresh.page, type: fresh.type,
-          example: fresh.example,
+          example: fresh.example, variant: fresh.variant || null, source: fresh.source || '',
         });
       }
     }
